@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 18:57",
+    "ultimo_aggiornamento": "29/11/2026 - 18:58",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -109,6 +109,18 @@
     }
   ],
   "live_blog": [
+    {
+      "ora": "18:58",
+      "tag": "DIRETTA · EL PAÍS",
+      "titolo": "Le lunghe file ai seggi elettorali fin dalla prima ora segnano la giornata di questo 29-N",
+      "testo": "Tutti i candidati alla presidenza del governo hanno già votato alle urne. Il primo è stato Pedro Sánchez e l'ultimo, Santiago Abascal"
+    },
+    {
+      "ora": "18:58",
+      "tag": "DIRETTA · EL PAÍS",
+      "titolo": "Elezioni generali 29N, in diretta | Partecipazione ore 18:00 vola al 68,1%, record storico e 15 punti sopra il 2023",
+      "testo": "A las 14.00, ya había marcado el máximo en democracia | Sánchez ve “una movilización histórica” y Feijóo pide a los españoles que “voten con memoria” | Colau: “Las mujeres hoy no van a estar calladas” | Abascal pide a los abstencionistas que acudan a los coleg"
+    },
     {
       "ora": "18:57",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
