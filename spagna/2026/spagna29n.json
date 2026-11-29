@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 18:35",
+    "ultimo_aggiornamento": "29/11/2026 - 18:39",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -16,7 +16,7 @@
     },
     {
       "fascia": "Ore 18:00",
-      "v2026": null,
+      "v2026": 68.1,
       "v2023": 53.13
     },
     {
@@ -109,6 +109,18 @@
     }
   ],
   "live_blog": [
+    {
+      "ora": "18:39",
+      "tag": "LIVE · EL PAÍS",
+      "titolo": "Las largas colas en los colegios electorales desde primera hora marcan la jornada de este 29-N",
+      "testo": "Todos los candidatos a presidir el Gobierno han depositado ya su voto en las urnas. El primero ha sido Pedro Sánchez y el último, Santiago Abascal"
+    },
+    {
+      "ora": "18:39",
+      "tag": "LIVE · EL PAÍS",
+      "titolo": "Elecciones generales 29N, en directo | La participación a las 18.00 se dispara al 68,1%, récord histórico y 15 puntos por encima de 2023",
+      "testo": "A las 14.00, ya había marcado el máximo en democracia | Sánchez ve “una movilización histórica” y Feijóo pide a los españoles que “voten con memoria” | Colau: “Las mujeres hoy no van a estar calladas” | Abascal pide a los abstencionistas que acudan a los coleg..."
+    },
     {
       "ora": "14:05",
       "tag": "AFFLUENZA UFFICIALE",
