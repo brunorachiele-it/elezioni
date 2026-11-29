@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 18:54",
+    "ultimo_aggiornamento": "29/11/2026 - 18:55",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -109,6 +109,18 @@
     }
   ],
   "live_blog": [
+    {
+      "ora": "18:55",
+      "tag": "DIRETTA · MINISTERIO / AGENZIE",
+      "titolo": "Una web y una app facilitarán el seguimiento en tiempo real de los resultados electorales del 29N",
+      "testo": "Una web y una app facilitarán el seguimiento en tiempo real de los resultados electorales del 29N ministerio-interior"
+    },
+    {
+      "ora": "18:55",
+      "tag": "DIRETTA · MINISTERIO / AGENZIE",
+      "titolo": "29N: guía básica sobre las elecciones generales y el proceso electoral",
+      "testo": "29N: guía básica sobre las elecciones generales y el proceso electoral La Moncloa. Gobierno de España"
+    },
     {
       "ora": "18:54",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
