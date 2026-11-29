@@ -2,10 +2,10 @@
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 · 29-N",
     "stato": "SPOGLIO IN CORSO",
-    "scrutinio_perc": 0.0,
+    "scrutinio_perc": 4.21,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 21:01"
+    "ultimo_aggiornamento": "29/11/2026 - 21:02"
   },
   "affluenza": [
     {
@@ -30,27 +30,27 @@
       "nome": "Partido Popular",
       "colore": "#0055A5",
       "blocco": "destra",
-      "seggi": 0,
+      "seggi": 118,
       "seggi_2023": 137,
-      "voti_perc": 0.0
+      "voti_perc": 29.65
     },
     {
       "sigla": "PSOE",
       "nome": "Partido Socialista Obrero Español",
       "colore": "#E30613",
       "blocco": "sinistra",
-      "seggi": 0,
+      "seggi": 116,
       "seggi_2023": 121,
-      "voti_perc": 0.0
+      "voti_perc": 30.57
     },
     {
       "sigla": "VOX",
       "nome": "Vox",
       "colore": "#63BE21",
       "blocco": "destra",
-      "seggi": 0,
+      "seggi": 49,
       "seggi_2023": 33,
-      "voti_perc": 0.0
+      "voti_perc": 12.75
     },
     {
       "sigla": "SUMAR",
@@ -66,36 +66,36 @@
       "nome": "Esquerra Republicana de Catalunya",
       "colore": "#FFB232",
       "blocco": "altro",
-      "seggi": 0,
+      "seggi": 11,
       "seggi_2023": 7,
-      "voti_perc": 0.0
+      "voti_perc": 1.65
     },
     {
       "sigla": "JUNTS",
       "nome": "Junts per Catalunya",
       "colore": "#00C3B2",
       "blocco": "altro",
-      "seggi": 0,
+      "seggi": 6,
       "seggi_2023": 7,
-      "voti_perc": 0.0
+      "voti_perc": 0.96
     },
     {
       "sigla": "EH BILDU",
       "nome": "Euskal Herria Bildu",
       "colore": "#B5CF18",
       "blocco": "altro",
-      "seggi": 0,
+      "seggi": 8,
       "seggi_2023": 6,
-      "voti_perc": 0.0
+      "voti_perc": 9.03
     },
     {
       "sigla": "PNV",
       "nome": "EAJ-PNV",
       "colore": "#4AAE4A",
       "blocco": "altro",
-      "seggi": 0,
+      "seggi": 4,
       "seggi_2023": 5,
-      "voti_perc": 0.0
+      "voti_perc": 5.45
     },
     {
       "sigla": "ALTRI",
