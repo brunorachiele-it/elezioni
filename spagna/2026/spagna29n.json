@@ -2,10 +2,10 @@
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 · 29-N",
     "stato": "SPOGLIO IN CORSO",
-    "scrutinio_perc": 32.73,
+    "scrutinio_perc": 36.15,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 21:39"
+    "ultimo_aggiornamento": "29/11/2026 - 21:40"
   },
   "affluenza": [
     {
@@ -21,7 +21,7 @@
     {
       "fascia": "Attuale / Finale",
       "v2023": 66.59,
-      "v2026": 79.08
+      "v2026": 79.13
     }
   ],
   "partiti": [
@@ -30,18 +30,18 @@
       "nome": "Partido Popular",
       "colore": "#0055A5",
       "blocco": "destra",
-      "seggi": 132,
+      "seggi": 133,
       "seggi_2023": 137,
-      "voti_perc": 31.14
+      "voti_perc": 31.26
     },
     {
       "sigla": "PSOE",
       "nome": "Partido Socialista Obrero Español",
       "colore": "#E30613",
       "blocco": "sinistra",
-      "seggi": 120,
+      "seggi": 119,
       "seggi_2023": 121,
-      "voti_perc": 30.01
+      "voti_perc": 29.95
     },
     {
       "sigla": "VOX",
@@ -50,7 +50,7 @@
       "blocco": "destra",
       "seggi": 49,
       "seggi_2023": 33,
-      "voti_perc": 15.14
+      "voti_perc": 15.2
     },
     {
       "sigla": "F. AMPLIO",
@@ -59,7 +59,7 @@
       "blocco": "sinistra",
       "seggi": 10,
       "seggi_2023": 31,
-      "voti_perc": 4.11
+      "voti_perc": 4.2
     },
     {
       "sigla": "ERC",
@@ -68,7 +68,7 @@
       "blocco": "altro",
       "seggi": 11,
       "seggi_2023": 7,
-      "voti_perc": 2.94
+      "voti_perc": 2.99
     },
     {
       "sigla": "EH BILDU",
@@ -77,7 +77,7 @@
       "blocco": "altro",
       "seggi": 7,
       "seggi_2023": 6,
-      "voti_perc": 3.89
+      "voti_perc": 3.69
     },
     {
       "sigla": "JUNTS",
@@ -86,7 +86,7 @@
       "blocco": "altro",
       "seggi": 5,
       "seggi_2023": 7,
-      "voti_perc": 1.52
+      "voti_perc": 1.54
     },
     {
       "sigla": "PNV",
@@ -95,7 +95,7 @@
       "blocco": "altro",
       "seggi": 3,
       "seggi_2023": 5,
-      "voti_perc": 2.16
+      "voti_perc": 2.03
     },
     {
       "sigla": "ALTRI",
