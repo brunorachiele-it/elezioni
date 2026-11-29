@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 19:02",
+    "ultimo_aggiornamento": "29/11/2026 - 19:03",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -110,10 +110,22 @@
   ],
   "live_blog": [
     {
-      "ora": "19:02",
+      "ora": "19:03",
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
       "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
+    },
+    {
+      "ora": "19:03",
+      "tag": "DIRETTA · ITALIA",
+      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle",
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle El Itagnol"
+    },
+    {
+      "ora": "19:02",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
+      "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
     },
     {
       "ora": "19:02",
@@ -125,13 +137,13 @@
       "ora": "19:00",
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
+      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
     },
     {
       "ora": "19:00",
       "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida alle parti e a tutti i secoli",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
+      "titolo": "Elezioni in Spagna dal 29 novembre 2026, guida tutte le parti e tutte le informazioni",
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e a tutti i partiti El Itagnol"
     },
     {
       "ora": "18:59",
@@ -160,14 +172,14 @@
     {
       "ora": "18:57",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Quali partiti beneficiano dell'evata partecipazione alle zioni generali del 29N",
-      "testo": "Quali partiti beneficiano dell'elevata partecipazione a tutte le elezioni generali del 29N Onda Cero"
+      "titolo": "Quali partiti beneficio dell'evata partcipazione alle zone generali del 29N",
+      "testo": "Quali partiti beneficiano dell'evata partecipazione a tutte le elezioni generali del 29N Onda Cero"
     },
     {
       "ora": "18:55",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Un sito web e un'app facilitano il monitoraggio in tempo reale dei risultati elettrici di 29N",
-      "testo": "Un sito web e un'app facilitano il monitoraggio in tempo reale dei risultati elettrici del Ministero degli Affari Interni 29N"
+      "titolo": "Un sito Web e un'app facilitano il monitoraggio in tempo reale delle uscite elettriche 29N",
+      "testo": "Un sito web e un'app facilitano il monitoraggio in tempo reale delle uscite elettriche del Ministero degli Affari Interni 29N"
     },
     {
       "ora": "18:55",
@@ -185,7 +197,7 @@
       "ora": "18:53",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
       "titolo": "Risultati delle elezioni del 29N in Spagna: ecco come sono distribuiti e 350 seggi del Congresso",
-      "testo": "Risultati delle elezioni del 29N in Spagna: quali sono le distribuzioni e i 350 secondi del Congresso El Periódico de España"
+      "testo": "Risultati delle elezioni del 29N in Spagna: quali sono le distribuzioni ed i 350 secondi del Congresso El Periódico de España"
     },
     {
       "ora": "18:52",
@@ -232,8 +244,8 @@
     {
       "ora": "18:49",
       "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna dal 29 novembre 2026, guida tutte le parti e tutte le informazioni",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e a tutti i partiti El Itagnol"
+      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e tutte le informazioni",
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guida a tutti i partiti e tutti i partiti El Itagnol"
     },
     {
       "ora": "18:48",
@@ -246,18 +258,6 @@
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
       "titolo": "Risultati delle elezioni generali 2026: verifica lo scrutinio in ogni comunità autonoma, provincia o comune",
       "testo": "Risultati delle elezioni generali 2026: verifica lo scrutinio in ogni comunità autonoma, provincia o comune Antena 3 News"
-    },
-    {
-      "ora": "18:47",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna, il futuro del Paese attraverso la continuità di Sánchez e la svolta di Feijóo",
-      "testo": "Elezioni in Spagna, il futuro del Paese attraverso la continuità di Sánchez e la svolta di Feijóo La Stampa"
-    },
-    {
-      "ora": "18:47",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "📣🏛️ Elezioni Spagna 2026, risultati e affluenza: diretta 🛑 Politica News 📆 domenica 29 novembre 2026",
-      "testo": "📣🏛️ Elezioni Spagna 2026, risultati e affluenza: diretta 🛑 Politica News 📆 domenica 29 novembre 2026 musicletter"
     }
   ]
 }
