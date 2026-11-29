@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 18:53",
+    "ultimo_aggiornamento": "29/11/2026 - 18:54",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -109,6 +109,12 @@
     }
   ],
   "live_blog": [
+    {
+      "ora": "18:54",
+      "tag": "DIRETTA · MINISTERIO / AGENZIE",
+      "titolo": "Resultado de las elecciones generales 2026 en España",
+      "testo": "Resultado de las elecciones generales 2026 en España Diario de Sevilla"
+    },
     {
       "ora": "18:53",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
