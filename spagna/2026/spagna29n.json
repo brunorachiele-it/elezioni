@@ -2,10 +2,10 @@
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 · 29-N",
     "stato": "SPOGLIO IN CORSO",
-    "scrutinio_perc": 23.19,
+    "scrutinio_perc": 26.29,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 21:31"
+    "ultimo_aggiornamento": "29/11/2026 - 21:32"
   },
   "affluenza": [
     {
@@ -21,7 +21,7 @@
     {
       "fascia": "Attuale / Finale",
       "v2023": 66.59,
-      "v2026": 78.89
+      "v2026": 78.96
     }
   ],
   "partiti": [
@@ -30,27 +30,27 @@
       "nome": "Partido Popular",
       "colore": "#0055A5",
       "blocco": "destra",
-      "seggi": 128,
+      "seggi": 131,
       "seggi_2023": 137,
-      "voti_perc": 30.78
+      "voti_perc": 30.9
     },
     {
       "sigla": "PSOE",
       "nome": "Partido Socialista Obrero Español",
       "colore": "#E30613",
       "blocco": "sinistra",
-      "seggi": 114,
+      "seggi": 115,
       "seggi_2023": 121,
-      "voti_perc": 30.16
+      "voti_perc": 30.11
     },
     {
       "sigla": "VOX",
       "nome": "Vox",
       "colore": "#5BB51C",
       "blocco": "destra",
-      "seggi": 46,
+      "seggi": 48,
       "seggi_2023": 33,
-      "voti_perc": 14.77
+      "voti_perc": 14.94
     },
     {
       "sigla": "F. AMPLIO",
@@ -59,7 +59,7 @@
       "blocco": "sinistra",
       "seggi": 11,
       "seggi_2023": 31,
-      "voti_perc": 3.88
+      "voti_perc": 3.97
     },
     {
       "sigla": "ERC",
@@ -68,7 +68,7 @@
       "blocco": "altro",
       "seggi": 10,
       "seggi_2023": 7,
-      "voti_perc": 2.74
+      "voti_perc": 2.82
     },
     {
       "sigla": "EH BILDU",
@@ -77,7 +77,7 @@
       "blocco": "altro",
       "seggi": 7,
       "seggi_2023": 6,
-      "voti_perc": 4.74
+      "voti_perc": 4.4
     },
     {
       "sigla": "JUNTS",
@@ -86,7 +86,7 @@
       "blocco": "altro",
       "seggi": 5,
       "seggi_2023": 7,
-      "voti_perc": 1.45
+      "voti_perc": 1.48
     },
     {
       "sigla": "PNV",
@@ -95,14 +95,14 @@
       "blocco": "altro",
       "seggi": 3,
       "seggi_2023": 5,
-      "voti_perc": 2.71
+      "voti_perc": 2.49
     },
     {
       "sigla": "ALTRI",
       "nome": "Adelante And., Compromís, BNG, UPN",
       "colore": "#64748B",
       "blocco": "altro",
-      "seggi": 11,
+      "seggi": 13,
       "seggi_2023": 3,
       "voti_perc": 0.0
     }
