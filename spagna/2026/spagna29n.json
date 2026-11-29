@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 19:13",
+    "ultimo_aggiornamento": "29/11/2026 - 19:14",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -110,40 +110,52 @@
   ],
   "live_blog": [
     {
-      "ora": "19:13",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna, il futuro del paese tra la continuità di Sánchez e la svolta di Feijóo",
-      "testo": "Elezioni in Spagna, il futuro del paese tra la continuità di Sánchez e la svolta di Feijóo La Stampa"
-    },
-    {
-      "ora": "19:13",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna, perché il voto del 29 novembre si chiama 29N?",
-      "testo": "Elezioni in Spagna, perché il voto del 29 novembre si chiama 29N? El Itagnol"
-    },
-    {
-      "ora": "19:12",
+      "ora": "19:14",
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
       "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
     },
     {
-      "ora": "19:12",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle El Itagnol"
+      "ora": "19:14",
+      "tag": "DIRETTA · EL PAÍS",
+      "titolo": "Le lunghe file ai seggi elettorali fin dalla prima ora segnano la giornata di questo 29-N",
+      "testo": "Tutti i candidati alla presidenza del governo hanno già votato alle urne. Il primo è stato Pedro Sánchez e l'ultimo, Santiago Abascal"
     },
     {
-      "ora": "19:11",
+      "ora": "19:13",
+      "tag": "DIRETTA · ITALIA",
+      "titolo": "Elezioni in Spagna, il futuro del Paese attraverso la continuità di Sánchez e la svolta di Feijóo",
+      "testo": "Elezioni in Spagna, il futuro del Paese attraverso la continuità di Sánchez e la svolta di Feijóo La Stampa"
+    },
+    {
+      "ora": "19:13",
+      "tag": "DIRETTA · ITALIA",
+      "titolo": "Elezioni in Spagna, perché il voto del 29 novembre si chiama 29N?",
+      "testo": "Elezioni in Spagna, perché il voto del 29 novembre si chiama 29N? L'Itagnol"
+    },
+    {
+      "ora": "19:12",
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
       "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
     },
     {
-      "ora": "19:11",
+      "ora": "19:12",
       "tag": "DIRETTA · ITALIA",
       "titolo": "Elezioni in Spagna del 29 novembre 2026, guida alle parti e a tutti i secoli",
       "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
+    },
+    {
+      "ora": "19:11",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
+      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
+    },
+    {
+      "ora": "19:11",
+      "tag": "DIRETTA · ITALIA",
+      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e a tutto e asciutto",
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e a tutti i partiti El Itagnol"
     },
     {
       "ora": "19:10",
@@ -246,18 +258,6 @@
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
       "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "19:02",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "Affluenza in Spagna al 45,5% alle 14, oltre 5 punti in più rispetto al 2023",
-      "testo": "Secondo i dati diffusi dal ministero dell'Interno"
-    },
-    {
-      "ora": "19:00",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
     }
   ]
 }
