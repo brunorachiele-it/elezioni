@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 18:39",
+    "ultimo_aggiornamento": "29/11/2026 - 18:40",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -109,6 +109,18 @@
     }
   ],
   "live_blog": [
+    {
+      "ora": "18:40",
+      "tag": "LIVE · EL PAÍS",
+      "titolo": "España dirime las elecciones más trascendentales en décadas",
+      "testo": "La campaña, seguida con un interés inusitado, apunta a una gran movilización ciudadana tras un enconado choque ideológico entre los dos bloques"
+    },
+    {
+      "ora": "18:40",
+      "tag": "LIVE · EL PAÍS",
+      "titolo": "Dos hombres y un elefante en la habitación",
+      "testo": "Feijóo sacó a Puigdemont en el bloque de vivienda, junto a Jéssica. Sánchez no contestó, pero mencionaba una y otra vez a Abascal"
+    },
     {
       "ora": "18:39",
       "tag": "LIVE · EL PAÍS",
