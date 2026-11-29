@@ -5,18 +5,18 @@
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 19:43"
+    "ultimo_aggiornamento": "29/11/2026 - 19:44"
   },
   "affluenza": [
     {
       "fascia": "Ore 14:00",
       "v2023": 40.48,
-      "v2026": 45.70
+      "v2026": 45.7
     },
     {
       "fascia": "Ore 18:00",
       "v2023": 53.13,
-      "v2026": 68.15
+      "v2026": 68.1
     },
     {
       "fascia": "Finale",
@@ -107,5 +107,18 @@
       "voti_perc": 0.0
     }
   ],
-  "live_blog": []
+  "live_blog": [
+    {
+      "ora": "19:44",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
+      "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
+    },
+    {
+      "ora": "19:44",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "Affluenza in Spagna al 45,5% alle 14, oltre 5 punti in più rispetto al 2023",
+      "testo": "Secondo i dati diffusi dal ministero dell'Interno"
+    }
+  ]
 }
