@@ -2,21 +2,21 @@
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 · 29-N",
     "stato": "SPOGLIO IN CORSO",
-    "scrutinio_perc": 0,
+    "scrutinio_perc": 0.0,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 20:21"
+    "ultimo_aggiornamento": "29/11/2026 - 20:16"
   },
   "affluenza": [
     {
       "fascia": "Ore 14:00",
       "v2023": 40.48,
-      "v2026": 45.7
+      "v2026": 45.70
     },
     {
       "fascia": "Ore 18:00",
       "v2023": 53.13,
-      "v2026": 68.1
+      "v2026": 68.15
     },
     {
       "fascia": "Finale",
@@ -32,7 +32,7 @@
       "blocco": "destra",
       "seggi": 0,
       "seggi_2023": 137,
-      "voti_perc": 0
+      "voti_perc": 0.0
     },
     {
       "sigla": "PSOE",
@@ -41,7 +41,7 @@
       "blocco": "sinistra",
       "seggi": 0,
       "seggi_2023": 121,
-      "voti_perc": 0
+      "voti_perc": 0.0
     },
     {
       "sigla": "VOX",
@@ -50,7 +50,7 @@
       "blocco": "destra",
       "seggi": 0,
       "seggi_2023": 33,
-      "voti_perc": 0
+      "voti_perc": 0.0
     },
     {
       "sigla": "SUMAR",
@@ -59,7 +59,7 @@
       "blocco": "sinistra",
       "seggi": 0,
       "seggi_2023": 31,
-      "voti_perc": 0
+      "voti_perc": 0.0
     },
     {
       "sigla": "ERC",
@@ -68,7 +68,7 @@
       "blocco": "altro",
       "seggi": 0,
       "seggi_2023": 7,
-      "voti_perc": 0
+      "voti_perc": 0.0
     },
     {
       "sigla": "JUNTS",
@@ -77,7 +77,7 @@
       "blocco": "altro",
       "seggi": 0,
       "seggi_2023": 7,
-      "voti_perc": 0
+      "voti_perc": 0.0
     },
     {
       "sigla": "EH BILDU",
@@ -86,7 +86,7 @@
       "blocco": "altro",
       "seggi": 0,
       "seggi_2023": 6,
-      "voti_perc": 0
+      "voti_perc": 0.0
     },
     {
       "sigla": "PNV",
@@ -95,7 +95,7 @@
       "blocco": "altro",
       "seggi": 0,
       "seggi_2023": 5,
-      "voti_perc": 0
+      "voti_perc": 0.0
     },
     {
       "sigla": "ALTRI",
@@ -104,159 +104,7 @@
       "blocco": "altro",
       "seggi": 0,
       "seggi_2023": 3,
-      "voti_perc": 0
-    }
-  ],
-  "live_blog": [
-    {
-      "ora": "20:21",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
-      "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
-    },
-    {
-      "ora": "20:21",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle El Itagnol"
-    },
-    {
-      "ora": "20:20",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
-    },
-    {
-      "ora": "20:20",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida alle parti e a tutti i secoli",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
-    },
-    {
-      "ora": "20:19",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:19",
-      "tag": "DIRETTA · EL PAÍS",
-      "titolo": "Il long file ai seggi elettrali fine della prima ora segnano la giornata di questo 29-N",
-      "testo": "Tutte le urne hanno votato per tutti i candidati alla presidenza del governo. Il cugino è Pedro Sánchez e l'ultimo, Santiago Abascal"
-    },
-    {
-      "ora": "20:18",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:18",
-      "tag": "DIRETTA · EL PAÍS",
-      "titolo": "Il long file ai seggi elettrali fine della prima ora segnano la giornata di questo 29-N",
-      "testo": "Tutte le urne hanno votato per tutti i candidati alla presidenza del governo. Il cugino è Pedro Sánchez e l'ultimo, Santiago Abascal"
-    },
-    {
-      "ora": "20:17",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:17",
-      "tag": "DIRETTA · EL PAÍS",
-      "titolo": "Il long file ai seggi elettrali fine della prima ora segnano la giornata di questo 29-N",
-      "testo": "Tutte le urne hanno votato per tutti i candidati alla presidenza del governo. Il cugino è Pedro Sánchez e l'ultimo, Santiago Abascal"
-    },
-    {
-      "ora": "20:16",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:16",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna il 29 novembre 2026, guida alle parti e a tutti i secoli",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
-    },
-    {
-      "ora": "20:15",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "Intention poll Spagna, per Tve Popolari-Vox verso la maggioranza assoluta",
-      "testo": "I socialisti seconda forza in parlamento"
-    },
-    {
-      "ora": "20:15",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:14",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:14",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e tutte le informazioni",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guidati a tutti e parti e tutti parti e parti L'Itagnol"
-    },
-    {
-      "ora": "20:13",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:13",
-      "tag": "DIRETTA · EL PAÍS",
-      "titolo": "Il long file ai seggi elettrali fine della prima ora segnano la giornata di questo 29-N",
-      "testo": "Tutte le urne hanno votato per tutti i candidati alla presidenza del governo. Il cugino è Pedro Sánchez e l'ultimo, Santiago Abascal"
-    },
-    {
-      "ora": "20:12",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:12",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e a tutto e asciutto",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guidati a tutti e parti e tutti parti e parti L'Itagnol"
-    },
-    {
-      "ora": "20:11",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:11",
-      "tag": "DIRETTA · EL PAÍS",
-      "titolo": "Il long file ai seggi elettrali fine della prima ora segnano la giornata di questo 29-N",
-      "testo": "Tutte le urne hanno votato per tutti i candidati alla presidenza del governo. Il cugino è Pedro Sánchez e l'ultimo, Santiago Abascal"
-    },
-    {
-      "ora": "20:10",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:10",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni Spagna 2026, diretta risultati | Come si vota, sondaggi e seggi per Governo: Feijoo sfida Sanchez",
-      "testo": "Elezioni Spagna 2026, diretta risultati | Come si vota, sondaggi e seggi per Governo: Feijoo sfida Sanchez IlSussidiario.net"
-    },
-    {
-      "ora": "20:09",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
+      "voti_perc": 0.0
     }
   ]
 }
