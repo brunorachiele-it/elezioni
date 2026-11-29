@@ -5,7 +5,7 @@
     "scrutinio_perc": 0,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 20:03"
+    "ultimo_aggiornamento": "29/11/2026 - 20:04"
   },
   "affluenza": [
     {
@@ -109,34 +109,46 @@
   ],
   "live_blog": [
     {
-      "ora": "20:03",
+      "ora": "20:04",
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
       "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
     },
     {
-      "ora": "20:03",
+      "ora": "20:04",
       "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle El Itagnol"
+      "titolo": "Elezioni in Spagna, il futuro del paese tra la continuità di Sánchez e la svolta di Feijóo",
+      "testo": "Elezioni in Spagna, il futuro del paese tra la continuità di Sánchez e la svolta di Feijóo La Stampa"
     },
     {
-      "ora": "20:00",
-      "tag": "DAL SEGGIO · MÁLAGA",
-      "titolo": "Chiusura urne a Malaga: al via lo public spoglio",
-      "testo": "Il presidente del seggio Calle Héroes de Sostoa ha appena detto il voto. Inserite il voto sballato per corrispondenza: ora avviate apertamente lo scrutinio da parte di Congresso e Senato."
-    },
-    {
-      "ora": "20:01",
+      "ora": "20:03",
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
       "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
     },
     {
-      "ora": "20:01",
+      "ora": "20:03",
       "tag": "DIRETTA · ITALIA",
       "titolo": "Elezioni in Spagna del 29 novembre 2026, guida alle parti e a tutti i secoli",
       "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
+    },
+    {
+      "ora": "20:00",
+      "tag": "DAL SEGGIO · MÁLAGA",
+      "titolo": "Chiusura urne a Malaga: al via lo public spoglio",
+      "testo": "Ha votato il presidente del seggio Calle Héroes de Sostoa. Inserisci il voto giurato per corrispondenza: ora rivedi attentamente il vaglio di Congresso e Senato."
+    },
+    {
+      "ora": "20:01",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
+      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
+    },
+    {
+      "ora": "20:01",
+      "tag": "DIRETTA · ITALIA",
+      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e a tutto e asciutto",
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e a tutti i partiti El Itagnol"
     },
     {
       "ora": "19:59",
@@ -172,7 +184,7 @@
       "ora": "19:57",
       "tag": "DIRETTA · ITALIA",
       "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e a tutto e asciutto",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guida a tutte e parti e tutte le parti e parti L'Itagnol"
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guida a tutti e parti e tutti parti e parti L'Itagnol"
     },
     {
       "ora": "19:56",
@@ -245,18 +257,6 @@
       "tag": "DIRETTA · ITALIA",
       "titolo": "Elezioni in Spagna, il futuro del Paese attraverso la continuità di Sánchez e la svolta di Feijóo",
       "testo": "Elezioni in Spagna, il futuro del Paese attraverso la continuità di Sánchez e la svolta di Feijóo La Stampa"
-    },
-    {
-      "ora": "19:49",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "19:49",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Spagna 2026 — Lo spoglio in diretta",
-      "testo": "Spagna 2026 — Lo spoglio in diretta Howl.Link"
     }
   ]
 }
