@@ -2,10 +2,10 @@
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 · 29-N",
     "stato": "SPOGLIO IN CORSO",
-    "scrutinio_perc": 5.41,
+    "scrutinio_perc": 6.79,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 21:06"
+    "ultimo_aggiornamento": "29/11/2026 - 21:07"
   },
   "affluenza": [
     {
@@ -32,25 +32,25 @@
       "blocco": "destra",
       "seggi": 121,
       "seggi_2023": 137,
-      "voti_perc": 29.54
+      "voti_perc": 29.82
     },
     {
       "sigla": "PSOE",
       "nome": "Partido Socialista Obrero Español",
       "colore": "#E30613",
       "blocco": "sinistra",
-      "seggi": 114,
+      "seggi": 115,
       "seggi_2023": 121,
-      "voti_perc": 30.61
+      "voti_perc": 30.6
     },
     {
       "sigla": "VOX",
       "nome": "Vox",
       "colore": "#63BE21",
       "blocco": "destra",
-      "seggi": 51,
+      "seggi": 50,
       "seggi_2023": 33,
-      "voti_perc": 12.99
+      "voti_perc": 13.37
     },
     {
       "sigla": "SUMAR",
@@ -68,7 +68,7 @@
       "blocco": "altro",
       "seggi": 11,
       "seggi_2023": 7,
-      "voti_perc": 1.8
+      "voti_perc": 1.89
     },
     {
       "sigla": "JUNTS",
@@ -77,7 +77,7 @@
       "blocco": "altro",
       "seggi": 5,
       "seggi_2023": 7,
-      "voti_perc": 1.02
+      "voti_perc": 1.03
     },
     {
       "sigla": "EH BILDU",
@@ -86,7 +86,7 @@
       "blocco": "altro",
       "seggi": 8,
       "seggi_2023": 6,
-      "voti_perc": 8.56
+      "voti_perc": 7.91
     },
     {
       "sigla": "PNV",
@@ -95,7 +95,7 @@
       "blocco": "altro",
       "seggi": 3,
       "seggi_2023": 5,
-      "voti_perc": 5.11
+      "voti_perc": 4.65
     },
     {
       "sigla": "ALTRI",
