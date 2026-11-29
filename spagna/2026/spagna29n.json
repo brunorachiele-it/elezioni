@@ -1,263 +1,1152 @@
-{
-  "meta": {
-    "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 19:39",
-    "stato": "URNE APERTE",
-    "scrutinio_perc": 0.0,
-    "seggi_totali": 350,
-    "maggioranza": 176,
-    "fonte": "Ministerio del Interior (Dati provvisori)"
-  },
-  "affluenza": [
-    {
-      "fascia": "Ore 14:00",
-      "v2026": 45.7,
-      "v2023": 40.48
-    },
-    {
-      "fascia": "Ore 18:00",
-      "v2026": 68.1,
-      "v2023": 53.13
-    },
-    {
-      "fascia": "Finale",
-      "v2026": null,
-      "v2023": 66.59
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>brunorachiele.it — Regia Live Elezioni Spagna 29-N & Málaga</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen pb-24">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- TOP HEADER REGIA -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur border-b border-slate-800 shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 bg-red-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md tracking-wider uppercase shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+          REGIA 29-N
+        </span>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">
+            brunorachiele.it <span class="text-slate-400 font-medium hidden sm:inline">· Elezioni Spagna &amp; Málaga</span>
+          </h1>
+          <p class="text-[11px] text-slate-400" id="header-sync-status">Pronto · Fuso Europe/Madrid</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleGithubDrawer()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span id="gh-badge-text">Configura GitHub</span>
+        </button>
+        <button type="button" onclick="saveToGitHub()" id="btn-top-publish" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white shadow transition flex items-center gap-1.5">
+          <span>Pubblica Dati</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PANNELLO CONFIGURAZIONE GITHUB API (COLLASSABILE) -->
+    <div id="github-settings-drawer" class="hidden border-t border-slate-800 bg-slate-900/98">
+      <div class="max-w-5xl mx-auto px-4 py-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-blue-400">Connessione Diretta GitHub REST API</h2>
+          <span class="text-[11px] text-slate-400">Salvataggio locale nel browser (localStorage)</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Owner / Org</label>
+            <input type="text" id="gh-owner" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:border-blue-500 focus:outline-none" value="brunorachiele-it" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Repository</label>
+            <input type="text" id="gh-repo" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:border-blue-500 focus:outline-none" value="elezioni" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Percorso File JSON</label>
+            <input type="text" id="gh-path" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:border-blue-500 focus:outline-none" value="spagna/2026/spagna29n.json" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Branch</label>
+            <input type="text" id="gh-branch" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:border-blue-500 focus:outline-none" value="main" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">GitHub PAT Token</label>
+            <input type="password" id="gh-token" placeholder="github_pat_..." class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:border-blue-500 focus:outline-none" />
+          </div>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="saveGitHubConfig()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition">
+              Salva Impostazioni
+            </button>
+            <button type="button" onclick="loadFromGitHub()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white transition">
+              Carica JSON da GitHub
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            Senza token puoi comunque modificare i dati e usare <strong>Copia JSON</strong> per incollarlo su GitHub.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARRA TAB NAVIGAZIONE RAPIDA -->
+    <nav class="bg-slate-950/90 border-t border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-2 sm:px-4 grid grid-cols-3 gap-1 py-1.5">
+        <button type="button" onclick="switchTab('tab-nazionale')" id="nav-tab-nazionale" class="tab-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold text-center transition bg-blue-600 text-white shadow">
+          1. Dati Nazionali &amp; JSON
+        </button>
+        <button type="button" onclick="switchTab('tab-malaga')" id="nav-tab-malaga" class="tab-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold text-center transition text-slate-400 hover:text-white hover:bg-slate-800/70">
+          2. Cronaca Málaga (Blogger)
+        </button>
+        <button type="button" onclick="switchTab('tab-anteprima')" id="nav-tab-anteprima" class="tab-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold text-center transition text-slate-400 hover:text-white hover:bg-slate-800/70">
+          3. Anteprima &amp; Codice
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: DATI NAZIONALI, AFFLUENZA E PARTITI (GITHUB JSON)            -->
+    <!-- =================================================================== -->
+    <section id="tab-nazionale" class="tab-panel space-y-6">
+
+      <!-- BARRA AZIONI RAPIDE GITHUB -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">File target: <code class="text-blue-400" id="display-target-path">spagna/2026/spagna29n.json</code></div>
+          <div class="text-xs text-slate-400 mt-0.5">Ultimo aggiornamento JSON: <strong class="text-slate-200" id="display-last-updated">--/--/2026 - --:--</strong></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <button type="button" onclick="loadFromGitHub()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white transition">
+            ↻ Scarica da GitHub
+          </button>
+          <button type="button" onclick="copyJsonFallback()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-amber-300 transition">
+            📋 Copia JSON
+          </button>
+          <button type="button" onclick="saveToGitHub()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-extrabold text-white shadow-lg shadow-blue-600/20 transition">
+            🚀 Salva e Pubblica su GitHub
+          </button>
+        </div>
+      </div>
+
+      <!-- STATO DIRETTA & AVANZAMENTO SCRUTINIO -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Stato della Diretta</label>
+          <select id="meta-stato" onchange="updateJsonStateFromUI()" class="w-full px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 text-sm font-bold text-white focus:border-blue-500 focus:outline-none">
+            <option value="URNE APERTE">🔴 URNE APERTE (fino alle 20:00)</option>
+            <option value="SPOGLIO IN CORSO">📊 SPOGLIO IN CORSO (dopo le 20:00)</option>
+            <option value="RISULTATI DEFINITIVI">✅ RISULTATI DEFINITIVI</option>
+          </select>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-400">Avanzamento Scrutinio (%)</label>
+            <div class="flex gap-1">
+              <button type="button" onclick="setScrutinioQuick(0)" class="px-2 py-0.5 text-[11px] font-bold rounded bg-slate-800 hover:bg-slate-700 text-slate-300">0%</button>
+              <button type="button" onclick="setScrutinioQuick(25)" class="px-2 py-0.5 text-[11px] font-bold rounded bg-slate-800 hover:bg-slate-700 text-slate-300">25%</button>
+              <button type="button" onclick="setScrutinioQuick(50)" class="px-2 py-0.5 text-[11px] font-bold rounded bg-slate-800 hover:bg-slate-700 text-slate-300">50%</button>
+              <button type="button" onclick="setScrutinioQuick(100)" class="px-2 py-0.5 text-[11px] font-bold rounded bg-slate-800 hover:bg-slate-700 text-slate-300">100%</button>
+            </div>
+          </div>
+          <input type="number" step="0.01" min="0" max="100" id="meta-scrutinio" oninput="updateJsonStateFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-lg font-extrabold text-blue-400 focus:border-blue-500 focus:outline-none" value="0" />
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Box JSON Live Blog</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/60">Anti-Duplicato</span>
+          </div>
+          <label class="mt-2 flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" id="keep-json-liveblog-empty" checked onchange="updateJsonStateFromUI()" class="mt-1 w-4 h-4 rounded accent-blue-600" />
+            <span class="text-xs text-slate-300 leading-snug">
+              Mantieni <code class="text-blue-400">live_blog: []</code> vuoto nel JSON (così pubblichi la cronaca direttamente nell'HTML di Blogger per indicizzarla meglio).
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- AFFLUENZA ALLE URNE (29-N 2026 vs 23-J 2023) -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-extrabold text-white">Affluenza alle Urne — Rilevamenti Ufficiali</h2>
+            <p class="text-xs text-slate-400">Confronto automatico 29-N 2026 vs 23-J 2023 (lascia vuoto o 0 per mostrare "In attesa")</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="affluenza-cards-container">
+          <!-- Popolato da JS -->
+        </div>
+      </div>
+
+      <!-- PARTITI & TERMOMETRO MAGGIORANZA CONGRESO (350 SEGGI) -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-extrabold text-white">Congreso de los Diputados (350 Seggi · Maggioranza 176)</h2>
+            <p class="text-xs text-slate-400">Aggiorna seggi e percentuali di voto man mano che avanza lo spoglio</p>
+          </div>
+          <div class="flex items-center gap-3 bg-slate-950 border border-slate-800 px-3.5 py-2 rounded-xl">
+            <span class="text-xs font-semibold text-slate-400">Totale Seggi Assegnati:</span>
+            <span id="total-seats-counter" class="text-base font-black text-white">0 / 350</span>
+          </div>
+        </div>
+
+        <!-- BARRA TERMOMETRO MAGGIORANZA -->
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+          <div class="flex justify-between text-[11px] font-bold text-slate-400 mb-1.5">
+            <span>Distribuzione Seggi</span>
+            <span class="text-amber-400">Soglia Maggioranza Assoluta: 176</span>
+          </div>
+          <div class="relative w-full h-5 bg-slate-900 rounded-lg overflow-hidden flex" id="majority-bar"></div>
+          <div class="relative w-full h-2">
+            <div class="absolute top-0 bottom-0 w-0.5 bg-amber-400" style="left: 50.28%;" title="176 seggi"></div>
+          </div>
+        </div>
+
+        <!-- TABELLA PARTITI RESPONSIVE -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <th class="py-2.5 px-2">Partito</th>
+                <th class="py-2.5 px-2 w-28 sm:w-36">Seggi (0-350)</th>
+                <th class="py-2.5 px-2 w-28 sm:w-36">Voti (%)</th>
+                <th class="py-2.5 px-2 hidden sm:table-cell">Controllo Rapido Seggi</th>
+              </tr>
+            </thead>
+            <tbody id="parties-table-body" class="divide-y divide-slate-800/80 text-sm">
+              <!-- Popolato da JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: CRONACA LIVE INVIATO A MÁLAGA (PER BLOGGER)                   -->
+    <!-- =================================================================== -->
+    <section id="tab-malaga" class="tab-panel hidden space-y-6">
+
+      <!-- FORM NUOVO LANCIO DAL SEGGIO -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <span class="inline-block bg-red-600/20 text-red-400 border border-red-600/40 text-[11px] font-extrabold px-2.5 py-0.5 rounded uppercase tracking-wider">
+              Inviato sul campo · Málaga
+            </span>
+            <h2 class="text-base sm:text-lg font-extrabold text-white mt-1" id="blog-form-title">Nuovo Aggiornamento dal Seggio (Calle Héroes de Sostoa)</h2>
+          </div>
+          <button type="button" onclick="resetBlogForm()" id="btn-cancel-edit" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-slate-300 hover:text-white">
+            Annulla Modifica
+          </button>
+        </div>
+
+        <input type="hidden" id="edit-post-id" value="" />
+
+        <!-- RIGA ORA + TAG RAPIDI -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-400 mb-1">Orario (Madrid)</label>
+            <div class="flex gap-1.5">
+              <input type="text" id="post-ora" placeholder="20:00" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-bold text-white focus:border-blue-500 focus:outline-none" />
+              <button type="button" onclick="setNowMadridInput()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-blue-400 whitespace-nowrap" title="Imposta ora attuale di Madrid">
+                Adesso
+              </button>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-400 mb-1">Etichetta / Luogo</label>
+            <input type="text" id="post-tag" value="DAL SEGGIO DI MÁLAGA · CALLE HÉROES DE SOSTOA" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-bold text-red-400 focus:border-blue-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- PILLOLE RAPIDE TAG -->
+        <div>
+          <span class="block text-[11px] font-semibold text-slate-400 mb-1.5">Tag rapidi a 1 tocco:</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setQuickTag('DAL SEGGIO DI MÁLAGA · CALLE HÉROES DE SOSTOA')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700">📍 Seggio Málaga</button>
+            <button type="button" onclick="setQuickTag('CHIUSURA URNE · MÁLAGA')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-red-300 border border-slate-700">🔴 Chiusura Urne</button>
+            <button type="button" onclick="setQuickTag('SPOGLIO PUBBLICO · DIRETTA MÁLAGA')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-blue-300 border border-slate-700">🗳️ Spoglio Pubblico</button>
+            <button type="button" onclick="setQuickTag('DATO SEGGIO MÁLAGA vs NAZIONALE')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-300 border border-slate-700">📊 Dato Seggio Málaga</button>
+            <button type="button" onclick="setQuickTag('AFFLUENZA · RILEVAMENTO UFFICIALE')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-amber-300 border border-slate-700">📈 Affluenza</button>
+          </div>
+        </div>
+
+        <!-- TEMPLATE RAPIDI CRONACA DAL CAMPO -->
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-blue-400 mb-2">Template pronti dal campo (tocca per compilare e personalizzare):</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" onclick="applyBlogTemplate('chiusura')" class="text-left p-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 transition">
+              <div class="text-xs font-bold text-white">1. Ore 20:00 — Chiusura urne e voto por correo</div>
+              <div class="text-[11px] text-slate-400 truncate">Il presidente dichiara chiusa la votazione e inserisce le buste postali...</div>
+            </button>
+            <button type="button" onclick="applyBlogTemplate('spoglio_aperto')" class="text-left p-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 transition">
+              <div class="text-xs font-bold text-white">2. Ore 20:10 — Lo spoglio a porte aperte (curiosità)</div>
+              <div class="text-[11px] text-slate-400 truncate">In Spagna i cittadini entrano in aula ad assistere allo scrutinio...</div>
+            </button>
+            <button type="button" onclick="applyBlogTemplate('prime_schede')" class="text-left p-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 transition">
+              <div class="text-xs font-bold text-white">3. Ore 20:30 — Prime schede Congreso (busta bianca)</div>
+              <div class="text-[11px] text-slate-400 truncate">Il presidente legge ad alta voce ogni scheda tra i rappresentanti di lista...</div>
+            </button>
+            <button type="button" onclick="applyBlogTemplate('risultato_seggio')" class="text-left p-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 transition">
+              <div class="text-xs font-bold text-white">4. Ore 21:00 — Risultato definitivo del seggio di Málaga</div>
+              <div class="text-[11px] text-slate-400 truncate">I voti reali usciti dall'urna di Calle Héroes de Sostoa a confronto...</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- TITOLO E TESTO -->
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-400 mb-1">Titolo del lancio (indicizzato su Google)</label>
+            <input type="text" id="post-titolo" placeholder="Es. Chiusura delle urne a Málaga: al via lo spoglio pubblico in Calle Héroes de Sostoa" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-bold text-white focus:border-blue-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-400 mb-1">Testo cronaca (2-4 frasi chiare e dirette)</label>
+            <textarea id="post-testo" rows="4" placeholder="Scrivi qui cosa sta succedendo al seggio di Málaga..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100 leading-relaxed focus:border-blue-500 focus:outline-none"></textarea>
+          </div>
+        </div>
+
+        <!-- AZIONI FORM -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button type="button" onclick="addOrUpdateBlogPost(true)" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-red-600/20 transition">
+            ➕ Pubblica nel Live Blog &amp; Copia HTML Blogger
+          </button>
+          <button type="button" onclick="addOrUpdateBlogPost(false)" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition">
+            Salva nella Lista
+          </button>
+        </div>
+      </div>
+
+      <!-- ELENCO LANCI SALVATI -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-white">Timeline Cronaca Live (<span id="posts-count-badge">0</span> lanci)</h3>
+            <p class="text-xs text-slate-400">Ordinati dal più recente in alto · Tocca "Copia HTML Blogger" per incollare su Blogger</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="copyFullBloggerHtml()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-extrabold text-white shadow transition">
+              📋 Copia HTML Completo per Blogger
+            </button>
+          </div>
+        </div>
+
+        <div id="blog-posts-list" class="space-y-3">
+          <!-- Popolato da JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: ANTEPRIMA LIVE & CODICE PRONTO PER BLOGGER / GITHUB           -->
+    <!-- =================================================================== -->
+    <section id="tab-anteprima" class="tab-panel hidden space-y-6">
+
+      <!-- EXPORT CODICE HTML PER BLOGGER -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-extrabold text-white">Codice HTML Pronto per Blogger (Visualizzazione HTML)</h2>
+            <p class="text-xs text-slate-400">Senza doppi Schema.org · Ottimizzato per l'indicizzazione immediata su Google</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="copyLatestUpdateOnlyHtml()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-amber-300 transition">
+              Copia Solo Ultimo Lancio
+            </button>
+            <button type="button" onclick="copyFullBloggerHtml()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-extrabold text-white shadow transition">
+              📋 Copia Tutto il Box Live Blog
+            </button>
+          </div>
+        </div>
+
+        <textarea id="blogger-html-output" rows="9" readonly class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-emerald-300 focus:outline-none"></textarea>
+      </div>
+
+      <!-- ANTEPRIMA VISIVA IDENTICA A BLOGGER -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-300">Anteprima Reale su brunorachiele.it</h3>
+          <span class="text-[11px] text-slate-400">Sfondo chiaro articolo Blogger</span>
+        </div>
+        <div class="bg-slate-100 p-3 sm:p-6 rounded-xl border border-slate-300 overflow-hidden" id="blogger-live-preview">
+          <!-- Render HTML identico a Blogger -->
+        </div>
+      </div>
+
+      <!-- ISPEZIONE JSON NAZIONALE (GITHUB) -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-300">Anteprima File JSON GitHub (spagna/2026/spagna29n.json)</h3>
+            <p class="text-xs text-slate-400">Usato in automatico se vuoi fare copia-incolla manuale su GitHub senza PAT token</p>
+          </div>
+          <button type="button" onclick="copyJsonFallback()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white transition">
+            📋 Copia JSON Completo
+          </button>
+        </div>
+        <textarea id="json-preview-output" rows="10" readonly class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-blue-300 focus:outline-none"></textarea>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // STATO INIZIALE & CONFIGURAZIONE
+    // =========================================================================
+    const STORAGE_KEYS = {
+      GH_CONFIG: 'br_regia_29n_gh_config',
+      ELECTION_DATA: 'br_regia_29n_election_data',
+      MALAGA_POSTS: 'br_regia_29n_malaga_posts'
+    };
+
+    const DEFAULT_ELECTION_DATA = {
+      meta: {
+        titolo: "Elezioni Generali Spagna 2026 (29-N)",
+        stato: "URNE APERTE",
+        scrutinio_perc: 0,
+        maggioranza_assoluta: 176,
+        seggi_totali: 350,
+        ultimo_aggiornamento: "29/11/2026 - 19:40"
+      },
+      affluenza: [
+        { fascia: "Ore 14:00", v2026: 45.70, v2023: 40.48 },
+        { fascia: "Ore 18:00", v2026: 68.15, v2023: 53.13 },
+        { fascia: "Finale", v2026: null, v2023: 66.59 }
+      ],
+      partiti: [
+        { sigla: "PP", nome: "Partido Popular", colore: "#0056A7", seggi: 0, voti_perc: 0 },
+        { sigla: "PSOE", nome: "PSOE", colore: "#E30613", seggi: 0, voti_perc: 0 },
+        { sigla: "VOX", nome: "Vox", colore: "#63BE21", seggi: 0, voti_perc: 0 },
+        { sigla: "SUMAR", nome: "Sumar", colore: "#E51C55", seggi: 0, voti_perc: 0 },
+        { sigla: "ERC", nome: "Esquerra Republicana", colore: "#FFB232", seggi: 0, voti_perc: 0 },
+        { sigla: "JUNTS", nome: "Junts per Catalunya", colore: "#00C3B2", seggi: 0, voti_perc: 0 },
+        { sigla: "EH BILDU", nome: "EH Bildu", colore: "#B5CF18", seggi: 0, voti_perc: 0 },
+        { sigla: "PNV", nome: "EAJ-PNV", colore: "#4AAE4A", seggi: 0, voti_perc: 0 },
+        { sigla: "ALTRI", nome: "Altri partiti", colore: "#64748B", seggi: 0, voti_perc: 0 }
+      ],
+      live_blog: []
+    };
+
+    const DEFAULT_MALAGA_POSTS = [
+      {
+        id: "init-1940",
+        ora: "19:40",
+        tag: "DAL SEGGIO DI MÁLAGA · CALLE HÉROES DE SOSTOA",
+        titolo: "Ultimi 20 minuti di voto a Málaga: affluenza altissima nei seggi di Calle Héroes de Sostoa",
+        testo: "In diretta dal plesso scolastico di Calle Héroes de Sostoa (quartiere Huelin, Málaga): flusso costante di elettori negli ultimi minuti prima della chiusura delle urne alle 20:00. L'affluenza nazionale delle 18:00 al 68,15% (+15,02 punti rispetto al 2023) si riflette anche qui in Andalusia, dove le sezioni hanno lavorato a ritmo serrato per tutto il pomeriggio."
+      }
+    ];
+
+    let currentFileSha = null;
+    let electionData = JSON.parse(JSON.stringify(DEFAULT_ELECTION_DATA));
+    let malagaPosts = JSON.parse(JSON.stringify(DEFAULT_MALAGA_POSTS));
+
+    // =========================================================================
+    // UTILITY DATA/ORA MADRID, TOAST & CLIPBOARD
+    // =========================================================================
+    function getMadridTimeParts() {
+      const now = new Date();
+      const formatter = new Intl.DateTimeFormat('it-IT', {
+        timeZone: 'Europe/Madrid',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      });
+      const parts = {};
+      formatter.formatToParts(now).forEach(p => { parts[p.type] = p.value; });
+      return {
+        hhmm: `${parts.hour}:${parts.minute}`,
+        full: `${parts.day}/${parts.month}/${parts.year} - ${parts.hour}:${parts.minute}`
+      };
     }
-  ],
-  "partiti": [
-    {
-      "sigla": "PP",
-      "nome": "Partido Popular",
-      "blocco": "destra",
-      "colore": "#0056A7",
-      "voti_perc": 0.0,
-      "seggi": 0,
-      "seggi_2023": 137
-    },
-    {
-      "sigla": "PSOE",
-      "nome": "Partido Socialista Obrero Español",
-      "blocco": "sinistra",
-      "colore": "#E30613",
-      "voti_perc": 0.0,
-      "seggi": 0,
-      "seggi_2023": 121
-    },
-    {
-      "sigla": "VOX",
-      "nome": "Vox",
-      "blocco": "destra",
-      "colore": "#63BE21",
-      "voti_perc": 0.0,
-      "seggi": 0,
-      "seggi_2023": 33
-    },
-    {
-      "sigla": "SUMAR",
-      "nome": "Sumar",
-      "blocco": "sinistra",
-      "colore": "#E51C55",
-      "voti_perc": 0.0,
-      "seggi": 0,
-      "seggi_2023": 31
-    },
-    {
-      "sigla": "ERC",
-      "nome": "Esquerra Republicana de Catalunya",
-      "blocco": "sinistra",
-      "colore": "#FFB232",
-      "voti_perc": 0.0,
-      "seggi": 0,
-      "seggi_2023": 7
-    },
-    {
-      "sigla": "JUNTS",
-      "nome": "Junts per Catalunya",
-      "blocco": "altri",
-      "colore": "#00C3B2",
-      "voti_perc": 0.0,
-      "seggi": 0,
-      "seggi_2023": 7
-    },
-    {
-      "sigla": "EH BILDU",
-      "nome": "Euskal Herria Bildu",
-      "blocco": "sinistra",
-      "colore": "#B5CF18",
-      "voti_perc": 0.0,
-      "seggi": 0,
-      "seggi_2023": 6
-    },
-    {
-      "sigla": "PNV",
-      "nome": "EAJ-PNV",
-      "blocco": "sinistra",
-      "colore": "#008000",
-      "voti_perc": 0.0,
-      "seggi": 0,
-      "seggi_2023": 5
-    },
-    {
-      "sigla": "ALTRI",
-      "nome": "BNG, CC, UPN e altri",
-      "blocco": "altri",
-      "colore": "#64748b",
-      "voti_perc": 0.0,
-      "seggi": 0,
-      "seggi_2023": 3
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500 text-emerald-100',
+        error: 'bg-red-950/95 border-red-500 text-red-100',
+        info: 'bg-slate-900/95 border-blue-500 text-slate-100'
+      };
+      toast.className = `pointer-events-auto border-l-4 px-4 py-3 rounded-xl shadow-2xl text-xs font-bold backdrop-blur transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
     }
-  ],
-  "live_blog": [
-    {
-      "ora": "19:39",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
-      "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
-    },
-    {
-      "ora": "19:39",
-      "tag": "DIRETTA · EL PAÍS",
-      "titolo": "Le lunghe file ai seggi elettorali fin dalla prima ora segnano la giornata di questo 29-N",
-      "testo": "Tutti i candidati alla presidenza del governo hanno già votato alle urne. Il primo è stato Pedro Sánchez e l'ultimo, Santiago Abascal"
-    },
-    {
-      "ora": "19:38",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
-    },
-    {
-      "ora": "19:38",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida alle parti e a tutti i secoli",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
-    },
-    {
-      "ora": "19:37",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "19:37",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna dal 29 novembre 2026, guida tutte le parti e tutte le informazioni",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e a tutti i partiti El Itagnol"
-    },
-    {
-      "ora": "19:36",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "19:36",
-      "tag": "DIRETTA · EL PAÍS",
-      "titolo": "Il long file ai seggi elettrali fine della prima ora segnano la giornata di questo 29-N",
-      "testo": "Tutte le urne hanno votato per tutti i candidati alla presidenza del governo. Il cugino è Pedro Sánchez e l'ultimo, Santiago Abascal"
-    },
-    {
-      "ora": "19:35",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "19:35",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna il 29 novembre 2026, guida alle parti e a tutti i secoli",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
-    },
-    {
-      "ora": "19:34",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "19:34",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni Spagna 2026, diretta risultati | Come si vota, sondaggi e seggi per Governo: Feijoo sfida Sanchez",
-      "testo": "Elezioni Spagna 2026, diretta risultati | Come si vota, sondaggi e seggi per Governo: Feijoo sfida Sanchez IlSussidiario.net"
-    },
-    {
-      "ora": "19:33",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "19:33",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e a tutto e asciutto",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guidate a tutti e parti e tutti parti e parti L'Itagnol"
-    },
-    {
-      "ora": "19:32",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "19:32",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "📣🏛️ Elezioni Spagna 2026, risultati e affluenza: diretta 🛑 Politica News 📆 domenica 29 novembre 2026",
-      "testo": "📣🏛️ Elezioni Spagna 2026, risultati e affluenza: diretta 🛑 Politica News 📆 domenica 29 novembre 2026 musicletter"
-    },
-    {
-      "ora": "19:31",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "19:31",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna il 29 novembre 2026, guida alle parti e a tutti i secoli",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
-    },
-    {
-      "ora": "19:30",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "19:30",
-      "tag": "DIRETTA · EL PAÍS",
-      "titolo": "Il long file ai seggi elettrali fine della prima ora segnano la giornata di questo 29-N",
-      "testo": "Tutte le urne hanno votato per tutti i candidati alla presidenza del governo. Il cugino è Pedro Sánchez e l'ultimo, Santiago Abascal"
-    },
-    {
-      "ora": "19:29",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "19:29",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Spagna 2026 — Lo spoglio in diretta",
-      "testo": "Spagna 2026 — Lo spoglio in diretta Howl.Link"
-    },
-    {
-      "ora": "19:28",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "19:28",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "Affluenza in Spagna al 45,5% alle 14, oltre 5 punti in più rispetto al 2023",
-      "testo": "Secondo i dati diffusi dal ministero dell'Interno"
-    },
-    {
-      "ora": "19:27",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
+
+    function copyTextToClipboard(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copiato negli appunti!', 'success');
+      } catch (err) {
+        showToast('Impossibile copiare automaticamente. Seleziona il testo manualmente.', 'error');
+      }
+      document.body.removeChild(temp);
     }
-  ]
-}
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // NAVIGAZIONE TAB & DRAWER GITHUB
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-blue-600', 'text-white', 'shadow');
+        btn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-slate-800/70');
+      });
+      const activeBtn = document.getElementById('nav-' + tabId);
+      activeBtn.classList.add('bg-blue-600', 'text-white', 'shadow');
+      activeBtn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-slate-800/70');
+
+      if (tabId === 'tab-anteprima') {
+        refreshPreviewAndOutputs();
+      }
+    }
+
+    function toggleGithubDrawer() {
+      const drawer = document.getElementById('github-settings-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // GESTIONE CONFIGURAZIONE & API GITHUB (GET / PUT)
+    // =========================================================================
+    function getGitHubConfig() {
+      return {
+        owner: document.getElementById('gh-owner').value.trim() || 'brunorachiele-it',
+        repo: document.getElementById('gh-repo').value.trim() || 'elezioni',
+        path: document.getElementById('gh-path').value.trim() || 'spagna/2026/spagna29n.json',
+        branch: document.getElementById('gh-branch').value.trim() || 'main',
+        token: document.getElementById('gh-token').value.trim()
+      };
+    }
+
+    function saveGitHubConfig() {
+      const cfg = getGitHubConfig();
+      localStorage.setItem(STORAGE_KEYS.GH_CONFIG, JSON.stringify(cfg));
+      document.getElementById('display-target-path').textContent = cfg.path;
+      updateGitHubBadge();
+      showToast('Impostazioni GitHub salvate nel browser.', 'success');
+      document.getElementById('github-settings-drawer').classList.add('hidden');
+    }
+
+    function loadSavedGitHubConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.GH_CONFIG);
+        if (raw) {
+          const cfg = JSON.parse(raw);
+          if (cfg.owner) document.getElementById('gh-owner').value = cfg.owner;
+          if (cfg.repo) document.getElementById('gh-repo').value = cfg.repo;
+          if (cfg.path) document.getElementById('gh-path').value = cfg.path;
+          if (cfg.branch) document.getElementById('gh-branch').value = cfg.branch;
+          if (cfg.token) document.getElementById('gh-token').value = cfg.token;
+          document.getElementById('display-target-path').textContent = cfg.path || 'spagna/2026/spagna29n.json';
+        }
+      } catch (e) {}
+      updateGitHubBadge();
+    }
+
+    function updateGitHubBadge() {
+      const cfg = getGitHubConfig();
+      const badge = document.getElementById('gh-badge-text');
+      if (cfg.token) {
+        badge.textContent = 'GitHub Connesso';
+        badge.classList.add('text-emerald-400');
+      } else {
+        badge.textContent = 'Configura GitHub';
+        badge.classList.remove('text-emerald-400');
+      }
+    }
+
+    function encodeBase64Unicode(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function decodeBase64Unicode(b64) {
+      return decodeURIComponent(escape(atob(b64.replace(/\s/g, ''))));
+    }
+
+    async function loadFromGitHub() {
+      const cfg = getGitHubConfig();
+      const headers = {
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      };
+      if (cfg.token) {
+        headers['Authorization'] = `Bearer ${cfg.token}`;
+      }
+
+      const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
+      document.getElementById('header-sync-status').textContent = 'Caricamento da GitHub in corso...';
+
+      try {
+        const res = await fetch(url, { headers });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status} (${res.statusText})`);
+        }
+        const payload = await res.json();
+        currentFileSha = payload.sha;
+        const decoded = decodeBase64Unicode(payload.content);
+        const parsed = JSON.parse(decoded);
+
+        if (parsed && parsed.meta && parsed.partiti && parsed.affluenza) {
+          electionData = parsed;
+          localStorage.setItem(STORAGE_KEYS.ELECTION_DATA, JSON.stringify(electionData));
+          renderElectionUI();
+          document.getElementById('header-sync-status').textContent = `Sincronizzato con GitHub · SHA ${currentFileSha.slice(0, 7)}`;
+          showToast('JSON scaricato e sincronizzato da GitHub!', 'success');
+        } else {
+          throw new Error('Struttura JSON non riconosciuta.');
+        }
+      } catch (err) {
+        document.getElementById('header-sync-status').textContent = 'Errore lettura GitHub (verifica repo/token)';
+        showToast(`Errore caricamento GitHub: ${err.message}`, 'error');
+      }
+    }
+
+    async function saveToGitHub() {
+      const cfg = getGitHubConfig();
+      updateJsonStateFromUI();
+
+      if (!cfg.token) {
+        toggleGithubDrawer();
+        showToast('Inserisci il GitHub PAT Token per pubblicare direttamente, oppure usa "Copia JSON".', 'info');
+        return;
+      }
+
+      const madridNow = getMadridTimeParts();
+      electionData.meta.ultimo_aggiornamento = madridNow.full;
+
+      const btnTop = document.getElementById('btn-top-publish');
+      const oldText = btnTop.innerHTML;
+      btnTop.disabled = true;
+      btnTop.innerHTML = '<span>Salvataggio...</span>';
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path}`;
+        const headers = {
+          'Authorization': `Bearer ${cfg.token}`,
+          'Accept': 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+          'Content-Type': 'application/json'
+        };
+
+        // Recupera lo SHA più aggiornato prima del PUT per evitare conflitti 409
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers });
+        if (getRes.ok) {
+          const currentMeta = await getRes.json();
+          currentFileSha = currentMeta.sha;
+        }
+
+        const jsonFormatted = JSON.stringify(electionData, null, 2);
+        const body = {
+          message: `Aggiornamento diretta Spagna 29-N (${madridNow.full})`,
+          content: encodeBase64Unicode(jsonFormatted),
+          branch: cfg.branch
+        };
+        if (currentFileSha) {
+          body.sha = currentFileSha;
+        }
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(body)
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `HTTP ${putRes.status}`);
+        }
+
+        const putResult = await putRes.json();
+        currentFileSha = putResult.content?.sha || currentFileSha;
+        localStorage.setItem(STORAGE_KEYS.ELECTION_DATA, JSON.stringify(electionData));
+        renderElectionUI();
+        document.getElementById('header-sync-status').textContent = `Pubblicato su GitHub alle ${madridNow.hhmm}`;
+        showToast(`Pubblicato su GitHub! Online su brunorachiele.it tra ~40 sec.`, 'success');
+      } catch (err) {
+        showToast(`Errore pubblicazione GitHub: ${err.message}`, 'error');
+      } finally {
+        btnTop.disabled = false;
+        btnTop.innerHTML = oldText;
+      }
+    }
+
+    function copyJsonFallback() {
+      updateJsonStateFromUI();
+      const madridNow = getMadridTimeParts();
+      electionData.meta.ultimo_aggiornamento = madridNow.full;
+      renderElectionUI();
+      copyTextToClipboard(JSON.stringify(electionData, null, 2), 'JSON completo copiato! Incollalo su GitHub.');
+    }
+
+    // =========================================================================
+    // RENDERING & AGGIORNAMENTO DATI NAZIONALI (AFFLUENZA + PARTITI)
+    // =========================================================================
+    function renderElectionUI() {
+      document.getElementById('meta-stato').value = electionData.meta.stato || 'URNE APERTE';
+      document.getElementById('meta-scrutinio').value = electionData.meta.scrutinio_perc ?? 0;
+      document.getElementById('display-last-updated').textContent = electionData.meta.ultimo_aggiornamento || '--';
+
+      // Render Affluenza
+      const affContainer = document.getElementById('affluenza-cards-container');
+      affContainer.innerHTML = '';
+      electionData.affluenza.forEach((item, idx) => {
+        const v26 = (item.v2026 !== null && item.v2026 !== undefined && item.v2026 !== '' && Number(item.v2026) > 0)
+          ? Number(item.v2026)
+          : null;
+        const v23 = Number(item.v2023 || 0);
+        let diffHtml = `<span class="text-xs font-semibold text-slate-500">In attesa dato 2026</span>`;
+        if (v26 !== null) {
+          const diff = +(v26 - v23).toFixed(2);
+          const sign = diff > 0 ? '+' : '';
+          const colorCls = diff >= 0 ? 'text-emerald-400' : 'text-red-400';
+          diffHtml = `<span class="text-xs font-extrabold ${colorCls}">${sign}${diff.toFixed(2).replace('.', ',')} punti vs 2023</span>`;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-400">${escapeHtml(item.fascia)}</span>
+            <span class="text-[11px] font-semibold text-slate-400">2023: ${v23.toFixed(2).replace('.', ',')}%</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input
+              type="number"
+              step="0.01"
+              min="0"
+              max="100"
+              placeholder="In attesa..."
+              value="${v26 !== null ? v26 : ''}"
+              oninput="onAffluenzaChange(${idx}, this.value)"
+              class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-base font-black text-white focus:border-blue-500 focus:outline-none"
+            />
+            <span class="text-sm font-bold text-slate-400">%</span>
+          </div>
+          <div>${diffHtml}</div>
+        `;
+        affContainer.appendChild(card);
+      });
+
+      // Render Partiti
+      const tbody = document.getElementById('parties-table-body');
+      tbody.innerHTML = '';
+      electionData.partiti.forEach((p, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-800/40 transition';
+        tr.innerHTML = `
+          <td class="py-2.5 px-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3.5 h-3.5 rounded-full flex-shrink-0" style="background:${escapeHtml(p.colore)}"></span>
+              <div>
+                <div class="font-extrabold text-white text-xs sm:text-sm">${escapeHtml(p.sigla)}</div>
+                <div class="text-[11px] text-slate-400 hidden sm:block">${escapeHtml(p.nome)}</div>
+              </div>
+            </div>
+          </td>
+          <td class="py-2.5 px-2">
+            <input
+              type="number"
+              min="0"
+              max="350"
+              value="${p.seggi || 0}"
+              oninput="onPartyChange(${idx}, 'seggi', this.value)"
+              class="w-full px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm font-extrabold text-white focus:border-blue-500 focus:outline-none"
+            />
+          </td>
+          <td class="py-2.5 px-2">
+            <input
+              type="number"
+              step="0.01"
+              min="0"
+              max="100"
+              value="${p.voti_perc || 0}"
+              oninput="onPartyChange(${idx}, 'voti_perc', this.value)"
+              class="w-full px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm font-bold text-slate-200 focus:border-blue-500 focus:outline-none"
+            />
+          </td>
+          <td class="py-2.5 px-2 hidden sm:table-cell">
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="stepPartySeats(${idx}, -5)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">-5</button>
+              <button type="button" onclick="stepPartySeats(${idx}, -1)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">-1</button>
+              <button type="button" onclick="stepPartySeats(${idx}, 1)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold text-emerald-400">+1</button>
+              <button type="button" onclick="stepPartySeats(${idx}, 5)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold text-emerald-400">+5</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      updateSeatsSummaryAndBar();
+      refreshPreviewAndOutputs();
+    }
+
+    function onAffluenzaChange(idx, rawVal) {
+      const trimmed = String(rawVal).trim();
+      electionData.affluenza[idx].v2026 = (trimmed === '' || Number(trimmed) <= 0) ? null : parseFloat(trimmed);
+      localStorage.setItem(STORAGE_KEYS.ELECTION_DATA, JSON.stringify(electionData));
+      renderElectionUI();
+    }
+
+    function onPartyChange(idx, field, rawVal) {
+      const num = parseFloat(rawVal);
+      if (field === 'seggi') {
+        electionData.partiti[idx].seggi = isNaN(num) ? 0 : Math.max(0, Math.min(350, Math.round(num)));
+      } else {
+        electionData.partiti[idx].voti_perc = isNaN(num) ? 0 : Math.max(0, Math.min(100, num));
+      }
+      localStorage.setItem(STORAGE_KEYS.ELECTION_DATA, JSON.stringify(electionData));
+      updateSeatsSummaryAndBar();
+      refreshPreviewAndOutputs();
+    }
+
+    function stepPartySeats(idx, delta) {
+      const current = Number(electionData.partiti[idx].seggi || 0);
+      electionData.partiti[idx].seggi = Math.max(0, Math.min(350, current + delta));
+      localStorage.setItem(STORAGE_KEYS.ELECTION_DATA, JSON.stringify(electionData));
+      renderElectionUI();
+    }
+
+    function setScrutinioQuick(val) {
+      document.getElementById('meta-scrutinio').value = val;
+      if (val > 0 && val < 100 && document.getElementById('meta-stato').value === 'URNE APERTE') {
+        document.getElementById('meta-stato').value = 'SPOGLIO IN CORSO';
+      } else if (val >= 100) {
+        document.getElementById('meta-stato').value = 'RISULTATI DEFINITIVI';
+      }
+      updateJsonStateFromUI();
+    }
+
+    function updateJsonStateFromUI() {
+      electionData.meta.stato = document.getElementById('meta-stato').value;
+      const scrut = parseFloat(document.getElementById('meta-scrutinio').value);
+      electionData.meta.scrutinio_perc = isNaN(scrut) ? 0 : Math.max(0, Math.min(100, scrut));
+
+      if (document.getElementById('keep-json-liveblog-empty').checked) {
+        electionData.live_blog = [];
+      }
+      localStorage.setItem(STORAGE_KEYS.ELECTION_DATA, JSON.stringify(electionData));
+      refreshPreviewAndOutputs();
+    }
+
+    function updateSeatsSummaryAndBar() {
+      const totalAssigned = electionData.partiti.reduce((acc, p) => acc + (Number(p.seggi) || 0), 0);
+      const counterEl = document.getElementById('total-seats-counter');
+      counterEl.textContent = `${totalAssigned} / 350`;
+      counterEl.className = totalAssigned === 350
+        ? 'text-base font-black text-emerald-400'
+        : totalAssigned > 350
+          ? 'text-base font-black text-red-400'
+          : 'text-base font-black text-white';
+
+      const bar = document.getElementById('majority-bar');
+      bar.innerHTML = '';
+      electionData.partiti.forEach(p => {
+        const seats = Number(p.seggi) || 0;
+        if (seats > 0) {
+          const pct = (seats / 350) * 100;
+          const seg = document.createElement('div');
+          seg.style.width = `${pct}%`;
+          seg.style.backgroundColor = p.colore;
+          seg.title = `${p.sigla}: ${seats} seggi`;
+          seg.className = 'h-full transition-all duration-300 border-r border-slate-950/40';
+          bar.appendChild(seg);
+        }
+      });
+    }
+
+    // =========================================================================
+    // GESTIONE CRONACA LIVE MÁLAGA (BLOGGER HTML GENERATOR)
+    // =========================================================================
+    function setNowMadridInput() {
+      document.getElementById('post-ora').value = getMadridTimeParts().hhmm;
+    }
+
+    function setQuickTag(tagText) {
+      document.getElementById('post-tag').value = tagText;
+    }
+
+    function applyBlogTemplate(key) {
+      const nowStr = getMadridTimeParts().hhmm;
+      document.getElementById('post-ora').value = nowStr;
+
+      const templates = {
+        chiusura: {
+          tag: "CHIUSURA URNE · MÁLAGA",
+          titolo: "Urne chiuse a Málaga: inseriti i voti per corrispondenza, al via lo spoglio",
+          testo: "In diretta dal seggio di Calle Héroes de Sostoa a Málaga: alle 20:00 in punto il presidente della mesa electoral ha dichiarato chiuse le votazioni. Dopo l'inserimento nell'urna delle buste del voto por correo, inizia ora lo scrutinio delle schede per il Congreso de los Diputados."
+        },
+        spoglio_aperto: {
+          tag: "SPOGLIO PUBBLICO · DIRETTA MÁLAGA",
+          titolo: "In Spagna lo spoglio è a porte aperte: cittadini e rappresentanti in aula accanto alle urne",
+          testo: "A differenza dell'Italia, in Spagna lo scrutinio nei seggi è rigorosamente pubblico: qui nel plesso di Calle Héroes de Sostoa cittadini, osservatori e rappresentanti di lista assistono direttamente in aula mentre il presidente estrae una ad una le schede dalle urne leggendo ad alta voce il voto."
+        },
+        prime_schede: {
+          tag: "SPOGLIO IN CORSO · SEGGIO DI MÁLAGA",
+          titolo: "Prime schede scrutinate per il Congreso: testa a testa nella sezione di Calle Héroes de Sostoa",
+          testo: "Procede a ritmo spedito lo scrutinio delle buste bianche (Congreso de los Diputados) nel seggio di Málaga in cui stiamo seguendo le operazioni. Scrutatori e presidenti verificano ogni scheda davanti ai delegati dei partiti prima di passare alle buste color seppia del Senado."
+        },
+        risultato_seggio: {
+          tag: "DATO SEGGIO MÁLAGA vs NAZIONALE",
+          titolo: "Concluso lo spoglio nel nostro seggio a Málaga: ecco i numeri reali usciti dall'urna",
+          testo: "Scrutinio completato nella sezione di Calle Héroes de Sostoa (Málaga): i voti reali raccolti nell'urna confermano l'alta partecipazione registrata per tutta la giornata in Andalusia. Confronta nella tabella sopra i dati nazionali aggiornati in tempo reale dal Ministerio del Interior."
+        }
+      };
+
+      const tpl = templates[key];
+      if (tpl) {
+        document.getElementById('post-tag').value = tpl.tag;
+        document.getElementById('post-titolo').value = tpl.titolo;
+        document.getElementById('post-testo').value = tpl.testo;
+      }
+    }
+
+    function addOrUpdateBlogPost(andCopyHtml) {
+      const ora = document.getElementById('post-ora').value.trim() || getMadridTimeParts().hhmm;
+      const tag = document.getElementById('post-tag').value.trim() || 'DAL SEGGIO DI MÁLAGA · CALLE HÉROES DE SOSTOA';
+      const titolo = document.getElementById('post-titolo').value.trim();
+      const testo = document.getElementById('post-testo').value.trim();
+      const editId = document.getElementById('edit-post-id').value;
+
+      if (!titolo || !testo) {
+        showToast('Inserisci almeno titolo e testo del lancio.', 'error');
+        return;
+      }
+
+      if (editId) {
+        const idx = malagaPosts.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          malagaPosts[idx] = { id: editId, ora, tag, titolo, testo };
+        }
+        showToast('Aggiornamento modificato!', 'success');
+      } else {
+        malagaPosts.unshift({
+          id: 'post-' + Date.now(),
+          ora,
+          tag,
+          titolo,
+          testo
+        });
+        showToast('Nuovo lancio aggiunto in cima al Live Blog!', 'success');
+      }
+
+      localStorage.setItem(STORAGE_KEYS.MALAGA_POSTS, JSON.stringify(malagaPosts));
+      resetBlogForm();
+      renderMalagaPostsList();
+      refreshPreviewAndOutputs();
+
+      if (andCopyHtml) {
+        copyFullBloggerHtml();
+      }
+    }
+
+    function editBlogPost(id) {
+      const post = malagaPosts.find(p => p.id === id);
+      if (!post) return;
+      document.getElementById('edit-post-id').value = post.id;
+      document.getElementById('post-ora').value = post.ora;
+      document.getElementById('post-tag').value = post.tag;
+      document.getElementById('post-titolo').value = post.titolo;
+      document.getElementById('post-testo').value = post.testo;
+      document.getElementById('blog-form-title').textContent = 'Modifica Lancio Esistente';
+      document.getElementById('btn-cancel-edit').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteBlogPost(id) {
+      malagaPosts = malagaPosts.filter(p => p.id !== id);
+      localStorage.setItem(STORAGE_KEYS.MALAGA_POSTS, JSON.stringify(malagaPosts));
+      renderMalagaPostsList();
+      refreshPreviewAndOutputs();
+      showToast('Lancio rimosso dalla timeline.', 'info');
+    }
+
+    function moveBlogPost(idx, dir) {
+      const targetIdx = idx + dir;
+      if (targetIdx < 0 || targetIdx >= malagaPosts.length) return;
+      const temp = malagaPosts[idx];
+      malagaPosts[idx] = malagaPosts[targetIdx];
+      malagaPosts[targetIdx] = temp;
+      localStorage.setItem(STORAGE_KEYS.MALAGA_POSTS, JSON.stringify(malagaPosts));
+      renderMalagaPostsList();
+      refreshPreviewAndOutputs();
+    }
+
+    function resetBlogForm() {
+      document.getElementById('edit-post-id').value = '';
+      document.getElementById('post-ora').value = getMadridTimeParts().hhmm;
+      document.getElementById('post-titolo').value = '';
+      document.getElementById('post-testo').value = '';
+      document.getElementById('blog-form-title').textContent = 'Nuovo Aggiornamento dal Seggio (Calle Héroes de Sostoa)';
+      document.getElementById('btn-cancel-edit').classList.add('hidden');
+    }
+
+    function renderMalagaPostsList() {
+      const container = document.getElementById('blog-posts-list');
+      document.getElementById('posts-count-badge').textContent = malagaPosts.length;
+      container.innerHTML = '';
+
+      if (!malagaPosts.length) {
+        container.innerHTML = `<div class="text-xs text-slate-400 bg-slate-950 border border-slate-800 rounded-xl p-4 text-center">Nessun lancio presente. Usa il modulo qui sopra per pubblicare dal seggio di Málaga.</div>`;
+        return;
+      }
+
+      malagaPosts.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-600/30 text-[11px] font-extrabold">ORE ${escapeHtml(p.ora)}</span>
+              <span class="text-[11px] font-bold text-slate-400 uppercase">${escapeHtml(p.tag)}</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="moveBlogPost(${idx}, -1)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300" title="Sposta su">↑</button>
+              <button type="button" onclick="moveBlogPost(${idx}, 1)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300" title="Sposta giù">↓</button>
+              <button type="button" onclick="editBlogPost('${escapeHtml(p.id)}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-blue-400">Modifica</button>
+              <button type="button" onclick="deleteBlogPost('${escapeHtml(p.id)}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-red-950 text-xs font-semibold text-red-400">Elimina</button>
+            </div>
+          </div>
+          <h4 class="text-sm font-extrabold text-white">${escapeHtml(p.titolo)}</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(p.testo)}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // GENERAZIONE CODICE HTML PULITO PER BLOGGER (SENZA DOPPI SCHEMA.ORG)
+    // =========================================================================
+    function buildSingleEntryHtml(post, isLatest) {
+      const accent = isLatest ? '#dc2626' : '#0b4a9f';
+      return `    <!-- ORE ${escapeHtml(post.ora)} -->
+    <div style="border-left: 3px solid ${accent}; padding-left: 14px; margin-bottom: 20px;">
+      <div style="font-size: 12px; font-weight: 800; color: ${accent}; margin-bottom: 4px; letter-spacing: 0.3px;">ORE ${escapeHtml(post.ora)} · ${escapeHtml(post.tag)}</div>
+      <h3 style="margin: 0 0 6px 0; font-size: 16px; font-weight: 800; color: #0f172a; line-height: 1.35;">${escapeHtml(post.titolo)}</h3>
+      <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #334155;">${escapeHtml(post.testo)}</p>
+    </div>`;
+    }
+
+    function generateFullBloggerHtml() {
+      const madridNow = getMadridTimeParts();
+      const entriesHtml = malagaPosts.map((p, idx) => buildSingleEntryHtml(p, idx === 0)).join('\n\n');
+
+      return `<!-- LIVE BLOG INVIATO A MÁLAGA - brunorachiele.it -->
+<div id="liveblog-malaga" style="margin: 26px 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; background: #ffffff; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);">
+  <div style="background: #0f172a; color: #ffffff; padding: 15px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+    <div>
+      <span style="background: #dc2626; color: #ffffff; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.5px; text-transform: uppercase;">&#9679; INVIATO SUL CAMPO</span>
+      <h2 style="margin: 6px 0 0 0; font-size: 18px; font-weight: 800; color: #ffffff; line-height: 1.3;">Cronaca live dal seggio di Málaga (Calle Héroes de Sostoa)</h2>
+    </div>
+    <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">Agg. ${escapeHtml(madridNow.full)}</span>
+  </div>
+
+  <div style="padding: 18px 18px 4px 18px;">
+${entriesHtml}
+  </div>
+</div>`;
+    }
+
+    function copyFullBloggerHtml() {
+      const htmlCode = generateFullBloggerHtml();
+      document.getElementById('blogger-html-output').value = htmlCode;
+      copyTextToClipboard(htmlCode, 'HTML completo del Live Blog copiato! Incollalo su Blogger.');
+    }
+
+    function copyLatestUpdateOnlyHtml() {
+      if (!malagaPosts.length) {
+        showToast('Nessun lancio presente da copiare.', 'error');
+        return;
+      }
+      const singleHtml = buildSingleEntryHtml(malagaPosts[0], true);
+      copyTextToClipboard(singleHtml, 'Ultimo blocco HTML copiato! Incollalo in cima al live blog su Blogger.');
+    }
+
+    function refreshPreviewAndOutputs() {
+      const fullHtml = generateFullBloggerHtml();
+      const htmlOut = document.getElementById('blogger-html-output');
+      if (htmlOut) htmlOut.value = fullHtml;
+
+      const previewEl = document.getElementById('blogger-live-preview');
+      if (previewEl) previewEl.innerHTML = fullHtml;
+
+      const jsonOut = document.getElementById('json-preview-output');
+      if (jsonOut) jsonOut.value = JSON.stringify(electionData, null, 2);
+    }
+
+    // =========================================================================
+    // BOOTSTRAP INIZIALE
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedGitHubConfig();
+
+      try {
+        const savedData = localStorage.getItem(STORAGE_KEYS.ELECTION_DATA);
+        if (savedData) {
+          electionData = JSON.parse(savedData);
+        }
+      } catch (e) {}
+
+      try {
+        const savedPosts = localStorage.getItem(STORAGE_KEYS.MALAGA_POSTS);
+        if (savedPosts) {
+          malagaPosts = JSON.parse(savedPosts);
+        }
+      } catch (e) {}
+
+      setNowMadridInput();
+      renderElectionUI();
+      renderMalagaPostsList();
+      refreshPreviewAndOutputs();
+
+      // Se il token GitHub è già configurato, sincronizza subito all'apertura
+      if (getGitHubConfig().token) {
+        loadFromGitHub();
+      }
+    });
+  </script>
+</body>
+</html>
