@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 18:49",
+    "ultimo_aggiornamento": "29/11/2026 - 18:50",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -109,6 +109,18 @@
     }
   ],
   "live_blog": [
+    {
+      "ora": "18:50",
+      "tag": "DIRETTA · ITALIA",
+      "titolo": "Elezioni in Spagna, perché il voto del 29 novembre si chiama 29N?",
+      "testo": "Elezioni in Spagna, perché il voto del 29 novembre si chiama 29N? El Itagnol"
+    },
+    {
+      "ora": "18:50",
+      "tag": "DIRETTA · ITALIA",
+      "titolo": "Come si vota alle Elezioni Spagna 2026 | Orari spoglio e operazioni di voto: quando si sanno i risultati",
+      "testo": "Come si vota alle Elezioni Spagna 2026 | Orari spoglio e operazioni di voto: quando si sanno i risultati IlSussidiario.net"
+    },
     {
       "ora": "18:49",
       "tag": "DIRETTA · ITALIA",
