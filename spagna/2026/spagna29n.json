@@ -1,84 +1,26 @@
-import json
-import socket
-import datetime
-import zoneinfo
-import urllib.request
-
-socket.setdefaulttimeout(12)
-
-JSON_PATH = "spagna/2026/spagna29n.json"
-TZ_MADRID = zoneinfo.ZoneInfo("Europe/Madrid")
-URL_RISULTATI = "https://resultados-elecciones.rtve.es/datos/congreso/2026/11/resultados/2026-resultados.json"
-
-MAPPA_ID = {
-    "PP": {"pp"},
-    "PSOE": {"psoe"},
-    "VOX": {"vox"},
-    "SUMAR": {"fa", "sumar"},
-    "F. AMPLIO": {"fa", "sumar"},
-    "ERC": {"erc"},
-    "JUNTS": {"jxcat"},
-    "EH BILDU": {"eh-bildu"},
-    "PNV": {"eaj-pnv"},
+{
+  "meta": {
+    "titolo": "Elezioni Generali Spagna 2026 · 29-N",
+    "stato": "SPOGLIO IN CORSO",
+    "scrutinio_perc": 0.0,
+    "seggi_totali": 350,
+    "maggioranza_assoluta": 176,
+    "ultimo_aggiornamento": "29/11/2026 - 21:20"
+  },
+  "affluenza": [
+    { "fascia": "Ore 14:00", "v2023": 40.48, "v2026": 45.70 },
+    { "fascia": "Ore 18:00", "v2023": 53.13, "v2026": 68.15 },
+    { "fascia": "Attuale / Finale", "v2023": 66.59, "v2026": null }
+  ],
+  "partiti": [
+    { "sigla": "PP", "nome": "Partido Popular", "colore": "#0055A5", "blocco": "destra", "seggi": 0, "seggi_2023": 137, "voti_perc": 0.0 },
+    { "sigla": "PSOE", "nome": "Partido Socialista Obrero Español", "colore": "#E30613", "blocco": "sinistra", "seggi": 0, "seggi_2023": 121, "voti_perc": 0.0 },
+    { "sigla": "VOX", "nome": "Vox", "colore": "#5BB51C", "blocco": "destra", "seggi": 0, "seggi_2023": 33, "voti_perc": 0.0 },
+    { "sigla": "F. AMPLIO", "nome": "Frente Amplio (ex Sumar)", "colore": "#E51C55", "blocco": "sinistra", "seggi": 0, "seggi_2023": 31, "voti_perc": 0.0 },
+    { "sigla": "ERC", "nome": "Esquerra Republicana de Catalunya", "colore": "#F59E0B", "blocco": "altro", "seggi": 0, "seggi_2023": 7, "voti_perc": 0.0 },
+    { "sigla": "EH BILDU", "nome": "Euskal Herria Bildu", "colore": "#84CC16", "blocco": "altro", "seggi": 0, "seggi_2023": 6, "voti_perc": 0.0 },
+    { "sigla": "JUNTS", "nome": "Junts per Catalunya", "colore": "#06B6D4", "blocco": "altro", "seggi": 0, "seggi_2023": 7, "voti_perc": 0.0 },
+    { "sigla": "PNV", "nome": "EAJ-PNV", "colore": "#16A34A", "blocco": "altro", "seggi": 0, "seggi_2023": 5, "voti_perc": 0.0 },
+    { "sigla": "ALTRI", "nome": "Adelante And., Compromís, BNG, UPN", "colore": "#64748B", "blocco": "altro", "seggi": 0, "seggi_2023": 3, "voti_perc": 0.0 }
+  ]
 }
-
-def main():
-    with open(JSON_PATH, "r", encoding="utf-8") as f:
-        dati = json.load(f)
-
-    ora_attuale = datetime.datetime.now(TZ_MADRID)
-    data_ora_str = ora_attuale.strftime("%d/%m/%Y - %H:%M")
-
-    req = urllib.request.Request(
-        f"{URL_RISULTATI}?t={int(ora_attuale.timestamp())}",
-        headers={"User-Agent": "Mozilla/5.0 (compatible; BrunoRachieleBot/1.0)"}
-    )
-    with urllib.request.urlopen(req, timeout=10) as resp:
-        raw = json.loads(resp.read().decode("utf-8", errors="ignore"))
-
-    ris = raw.get("resultados", raw)
-    scrut = float(ris.get("escrutado", 0))
-    part_finale = ris.get("participacion")
-    lista_rtve = ris.get("partidos", [])
-
-    dati["meta"]["scrutinio_perc"] = round(scrut, 2)
-    if scrut >= 99.0:
-        dati["meta"]["stato"] = "RISULTATI DEFINITIVI"
-    elif scrut > 0:
-        dati["meta"]["stato"] = "SPOGLIO IN CORSO"
-
-    if part_finale is not None and scrut > 0:
-        for item in dati.get("affluenza", []):
-            if "finale" in item.get("fascia", "").lower():
-                item["v2026"] = round(float(part_finale), 2)
-
-    somma_noti = 0
-    for p in dati.get("partiti", []):
-        sigla = p.get("sigla", "").upper()
-        if sigla == "ALTRI":
-            continue
-        if sigla == "SUMAR":
-            p["sigla"] = "F. AMPLIO"
-            p["nome"] = "Frente Amplio (ex Sumar)"
-
-        target_ids = MAPPA_ID.get(sigla, {sigla.lower()})
-        trovato = next((x for x in lista_rtve if x.get("id_partido_n") in target_ids), None)
-        if trovato:
-            p["seggi"] = int(trovato.get("escanos", 0))
-            p["voti_perc"] = round(float(trovato.get("porcentaje", 0)), 2)
-        somma_noti += p.get("seggi", 0)
-
-    tot_rtve = sum(int(x.get("escanos", 0)) for x in lista_rtve)
-    for p in dati.get("partiti", []):
-        if p.get("sigla", "").upper() == "ALTRI":
-            p["seggi"] = max(0, tot_rtve - somma_noti)
-
-    dati["meta"]["ultimo_aggiornamento"] = data_ora_str
-
-    with open(JSON_PATH, "w", encoding="utf-8") as f:
-        json.dump(dati, f, ensure_ascii=False, indent=2)
-
-    print(f"OK {data_ora_str} | Scrutinio: {scrut}% | Affluenza: {part_finale}%", flush=True)
-
-if __name__ == "__main__":
-    main()
