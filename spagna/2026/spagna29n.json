@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 18:56",
+    "ultimo_aggiornamento": "29/11/2026 - 18:57",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -109,6 +109,12 @@
     }
   ],
   "live_blog": [
+    {
+      "ora": "18:57",
+      "tag": "DIRETTA · MINISTERIO / AGENZIE",
+      "titolo": "Qué partidos salen beneficiados de la alta participación en las elecciones generales del 29N",
+      "testo": "Qué partidos salen beneficiados de la alta participación en las elecciones generales del 29N Onda Cero"
+    },
     {
       "ora": "18:55",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
