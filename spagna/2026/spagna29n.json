@@ -5,7 +5,7 @@
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 20:23"
+    "ultimo_aggiornamento": "29/11/2026 - 20:24"
   },
   "affluenza": [
     {
@@ -109,6 +109,18 @@
   ],
   "live_blog": [
     {
+      "ora": "20:24",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
+      "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
+    },
+    {
+      "ora": "20:24",
+      "tag": "DIRETTA · ITALIA",
+      "titolo": "Elezioni Spagna 2026, gli exit poll: Pp in testa con il 31,8% dei voti, segue Psoe al 30,9% %, Vox al 18,1%",
+      "testo": "Elezioni Spagna 2026, gli exit poll: Pp in testa con il 31,8% dei voti, segue Psoe al 30,9% %, Vox al 18,1% Il Giornale d'Italia"
+    },
+    {
       "ora": "20:23",
       "tag": "DIRETTA · ANSA",
       "titolo": "Intention poll Spagna, per Tve Popolari-Vox verso la maggioranza assoluta",
@@ -117,8 +129,8 @@
     {
       "ora": "20:23",
       "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
-      "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
+      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
+      "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
     }
   ]
 }
