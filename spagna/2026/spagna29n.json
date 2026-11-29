@@ -2,10 +2,10 @@
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 · 29-N",
     "stato": "SPOGLIO IN CORSO",
-    "scrutinio_perc": 95.5,
+    "scrutinio_perc": 95.99,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 23:16"
+    "ultimo_aggiornamento": "29/11/2026 - 23:17"
   },
   "affluenza": [
     {
@@ -77,7 +77,7 @@
       "blocco": "altro",
       "seggi": 7,
       "seggi_2023": 6,
-      "voti_perc": 1.88
+      "voti_perc": 1.87
     },
     {
       "sigla": "JUNTS",
