@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 18:58",
+    "ultimo_aggiornamento": "29/11/2026 - 18:59",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -109,6 +109,18 @@
     }
   ],
   "live_blog": [
+    {
+      "ora": "18:59",
+      "tag": "DIRETTA · EL PAÍS",
+      "titolo": "La Spagna decide le elezioni più importanti degli ultimi decenni",
+      "testo": "La campagna, seguita con insolito interesse, preannuncia una grande mobilitazione cittadina dopo un aspro scontro ideologico tra i due blocchi"
+    },
+    {
+      "ora": "18:59",
+      "tag": "DIRETTA · MINISTERIO / AGENZIE",
+      "titolo": "Elezioni 2026, oggi in diretta last minute | Palo",
+      "testo": "Elezioni 2026, oggi in diretta last minute | Partecipazione a RTVE.es"
+    },
     {
       "ora": "18:58",
       "tag": "DIRETTA · EL PAÍS",
@@ -276,12 +288,6 @@
       "tag": "AFFLUENZA UFFICIALE",
       "titolo": "Record storico alle 14:00: partecipazione al 45,7% (+5,2 punti sul 2023)",
       "testo": "Secondo i dati ufficiali del Ministerio del Interior, alle 14:00 ha votato il 45,7% degli aventi diritto, superando il precedente primato del 1993 (41,8%). Crescita netta a Madrid (45,9%) e Barcellona (quasi 45%). Prossimo rilevamento ufficiale alle 18:00."
-    },
-    {
-      "ora": "09:00",
-      "tag": "APERTURA URNE",
-      "titolo": "Iniziate le operazioni di voto in tutta la Spagna",
-      "testo": "Urne aperte nella Spagna peninsulare e alle Baleari (alle 10:00 alle Canarie) fino alle 20:00. Chiamati al voto oltre 38,6 milioni di elettori per eleggere 350 deputati al Congresso e i membri del Senato."
     }
   ]
 }
