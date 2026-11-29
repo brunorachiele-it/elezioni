@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 18:59",
+    "ultimo_aggiornamento": "29/11/2026 - 19:00",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -110,6 +110,18 @@
   ],
   "live_blog": [
     {
+      "ora": "19:00",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
+      "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
+    },
+    {
+      "ora": "19:00",
+      "tag": "DIRETTA · ITALIA",
+      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle",
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle El Itagnol"
+    },
+    {
       "ora": "18:59",
       "tag": "DIRETTA · EL PAÍS",
       "titolo": "La Spagna decide le elezioni più importanti degli ultimi decenni",
@@ -124,74 +136,74 @@
     {
       "ora": "18:58",
       "tag": "DIRETTA · EL PAÍS",
-      "titolo": "Le lunghe file ai seggi elettorali fin dalla prima ora segnano la giornata di questo 29-N",
-      "testo": "Tutti i candidati alla presidenza del governo hanno già votato alle urne. Il primo è stato Pedro Sánchez e l'ultimo, Santiago Abascal"
+      "titolo": "Il lungo file ai seggi elettrali fine della prima ora segnano la giornata di questo 29-N",
+      "testo": "All'urna hanno votato tutti i candidati alla presidenza del governo. Il primo è Pedro Sánchez e l'ultimo, Santiago Abascal"
     },
     {
       "ora": "18:58",
       "tag": "DIRETTA · EL PAÍS",
-      "titolo": "Elezioni generali 29N, in diretta | Partecipazione ore 18:00 vola al 68,1%, record storico e 15 punti sopra il 2023",
-      "testo": "A las 14.00, ya había marcado el máximo en democracia | Sánchez ve “una movilización histórica” y Feijóo pide a los españoles que “voten con memoria” | Colau: “Las mujeres hoy no van a estar calladas” | Abascal pide a los abstencionistas que acudan a los coleg"
+      "titolo": "Elezioni generali 29N, in directta | La partecipazione alle 18:00 vola al 68,1%, record storico e 15 punti fino al 2023",
+      "testo": "Alle 14 si era già segnato il massimo della democrazia | Sánchez vede “una mobilitazione storica” e Feijóo chiede agli spagnoli di “votare con la memoria” | Colau: “Le donne oggi non stanno in silenzio” | Abascal chiede agli astensionisti di rivolgersi ai colleghi"
     },
     {
       "ora": "18:57",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Qué partidos salen beneficiados de la alta participación en las elecciones generales del 29N",
-      "testo": "Qué partidos salen beneficiados de la alta participación en las elecciones generales del 29N Onda Cero"
+      "titolo": "Quali partiti beneficiano dell'elevata partecipazione alle elezioni generali del 29N",
+      "testo": "Quali partiti beneficiano dell'elevata partecipazione alle elezioni generali del 29N Onda Cero"
     },
     {
       "ora": "18:55",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Una web y una app facilitarán el seguimiento en tiempo real de los resultados electorales del 29N",
-      "testo": "Una web y una app facilitarán el seguimiento en tiempo real de los resultados electorales del 29N ministerio-interior"
+      "titolo": "Un sito web e un’app faciliteranno il monitoraggio in tempo reale dei risultati elettorali del 29N",
+      "testo": "Un sito web e un'app faciliteranno il monitoraggio in tempo reale dei risultati elettorali del Ministero dell'Interno 29N"
     },
     {
       "ora": "18:55",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "29N: guía básica sobre las elecciones generales y el proceso electoral",
-      "testo": "29N: guía básica sobre las elecciones generales y el proceso electoral La Moncloa. Gobierno de España"
+      "titolo": "29N: guida di base alle elezioni generali e al processo elettorale",
+      "testo": "29N: guida di base alle elezioni generali e al processo elettorale di La Moncloa. Governo della Spagna"
     },
     {
       "ora": "18:54",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Resultado de las elecciones generales 2026 en España",
-      "testo": "Resultado de las elecciones generales 2026 en España Diario de Sevilla"
+      "titolo": "Risultato delle elezioni generali del 2026 in Spagna",
+      "testo": "Risultato delle elezioni generali del 2026 in Spagna Diario de Sevilla"
     },
     {
       "ora": "18:53",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Resultados de las elecciones 29N en España: así se reparten los 350 escaños del Congreso",
-      "testo": "Resultados de las elecciones 29N en España: así se reparten los 350 escaños del Congreso El Periódico de España"
+      "titolo": "Risultati delle elezioni del 29N in Spagna: ecco come sono distribuiti i 350 seggi del Congresso",
+      "testo": "Risultati delle elezioni del 29N in Spagna: ecco come sono distribuiti i 350 seggi del Congresso El Periódico de España"
     },
     {
       "ora": "18:52",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Resultados elecciones generales 2026 en Cantabria: quién gana el 29N y cuántos votos consigue cada partido",
-      "testo": "Resultados elecciones generales 2026 en Cantabria: quién gana el 29N y cuántos votos consigue cada partido El Periódico de España"
+      "titolo": "Risultati delle elezioni generali del 2026 in Cantabria: chi vince su 29N e quanti voti ottiene ciascun partito",
+      "testo": "Risultati delle elezioni generali del 2026 in Cantabria: chi vince su 29N e quanti voti ottiene ciascun partito El Periódico de España"
     },
     {
       "ora": "18:52",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Diez números para seguir el escrutinio de las elecciones de este 29-N",
-      "testo": "Diez números para seguir el escrutinio de las elecciones de este 29-N EL PAÍS"
+      "titolo": "Dieci numeri per seguire lo scrutinio delle elezioni di questo 29-N",
+      "testo": "Dieci numeri per seguire lo scrutinio delle elezioni di questo 29-N EL PAÍS"
     },
     {
       "ora": "18:51",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Elecciones generales 29-N: resultados en directo",
-      "testo": "Elecciones generales 29-N: resultados en directo Datadista"
+      "titolo": "Elezioni generali 29-N: risultati in tempo reale",
+      "testo": "Elezioni generali 29-N: risultati in tempo reale Datadista"
     },
     {
       "ora": "18:51",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "La batalla por los escaños decisivos, un Congreso fragmentado y la movilización del electorado: las claves del 29N",
-      "testo": "La batalla por los escaños decisivos, un Congreso fragmentado y la movilización del electorado: las claves del 29N RTVE.es"
+      "titolo": "La battaglia per i seggi decisivi, un Congresso frammentato e la mobilitazione dell'elettorato: le chiavi del 29N",
+      "testo": "La battaglia per i seggi decisivi, un Congresso frammentato e la mobilitazione dell'elettorato: le chiavi di 29N RTVE.es"
     },
     {
       "ora": "18:50",
       "tag": "DIRETTA · ITALIA",
       "titolo": "Elezioni in Spagna, perché il voto del 29 novembre si chiama 29N?",
-      "testo": "Elezioni in Spagna, perché il voto del 29 novembre si chiama 29N? El Itagnol"
+      "testo": "Elezioni in Spagna, perché il voto del 29 novembre si chiama 29N? L'Itagnol"
     },
     {
       "ora": "18:50",
@@ -208,8 +220,8 @@
     {
       "ora": "18:49",
       "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle El Itagnol"
+      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida alle parti e a tutti i secoli",
+      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
     },
     {
       "ora": "18:48",
@@ -220,14 +232,14 @@
     {
       "ora": "18:48",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Resultados Elecciones Generales 2026: consulta el escrutinio en cada Comunidad Autónoma, provincia o municipio",
-      "testo": "Resultados Elecciones Generales 2026: consulta el escrutinio en cada Comunidad Autónoma, provincia o municipio Antena 3 Noticias"
+      "titolo": "Risultati delle elezioni generali 2026: verifica lo scrutinio in ogni comunità autonoma, provincia o comune",
+      "testo": "Risultati delle elezioni generali 2026: verifica lo scrutinio in ogni comunità autonoma, provincia o comune Antena 3 News"
     },
     {
       "ora": "18:47",
       "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna, il futuro del paese tra la continuità di Sánchez e la svolta di Feijóo",
-      "testo": "Elezioni in Spagna, il futuro del paese tra la continuità di Sánchez e la svolta di Feijóo La Stampa"
+      "titolo": "Elezioni in Spagna, il futuro del Paese attraverso la continuità di Sánchez e la svolta di Feijóo",
+      "testo": "Elezioni in Spagna, il futuro del Paese attraverso la continuità di Sánchez e la svolta di Feijóo La Stampa"
     },
     {
       "ora": "18:47",
@@ -238,56 +250,14 @@
     {
       "ora": "18:46",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Elecciones 2026, en directo hoy última hora | Participación",
-      "testo": "Elecciones 2026, en directo hoy última hora | Participación RTVE.es"
+      "titolo": "Elezioni 2026, oggi in diretta last minute | Palo",
+      "testo": "Elezioni 2026, oggi in diretta last minute | Partecipazione a RTVE.es"
     },
     {
       "ora": "18:46",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Escrutinio en directo: siga el recuento de las elecciones generales en vivo",
-      "testo": "Escrutinio en directo: siga el recuento de las elecciones generales en vivo Agenda Pública"
-    },
-    {
-      "ora": "18:46",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
-      "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
-    },
-    {
-      "ora": "18:46",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "Affluenza in Spagna al 45,5% alle 14, oltre 5 punti in più rispetto al 2023",
-      "testo": "Secondo i dati diffusi dal ministero dell'Interno"
-    },
-    {
-      "ora": "18:40",
-      "tag": "LIVE · EL PAÍS",
-      "titolo": "España dirime las elecciones más trascendentales en décadas",
-      "testo": "La campaña, seguida con un interés inusitado, apunta a una gran movilización ciudadana tras un enconado choque ideológico entre los dos bloques"
-    },
-    {
-      "ora": "18:40",
-      "tag": "LIVE · EL PAÍS",
-      "titolo": "Dos hombres y un elefante en la habitación",
-      "testo": "Feijóo sacó a Puigdemont en el bloque de vivienda, junto a Jéssica. Sánchez no contestó, pero mencionaba una y otra vez a Abascal"
-    },
-    {
-      "ora": "18:39",
-      "tag": "LIVE · EL PAÍS",
-      "titolo": "Las largas colas en los colegios electorales desde primera hora marcan la jornada de este 29-N",
-      "testo": "Todos los candidatos a presidir el Gobierno han depositado ya su voto en las urnas. El primero ha sido Pedro Sánchez y el último, Santiago Abascal"
-    },
-    {
-      "ora": "18:39",
-      "tag": "LIVE · EL PAÍS",
-      "titolo": "Elecciones generales 29N, en directo | La participación a las 18.00 se dispara al 68,1%, récord histórico y 15 puntos por encima de 2023",
-      "testo": "A las 14.00, ya había marcado el máximo en democracia | Sánchez ve “una movilización histórica” y Feijóo pide a los españoles que “voten con memoria” | Colau: “Las mujeres hoy no van a estar calladas” | Abascal pide a los abstencionistas que acudan a los coleg..."
-    },
-    {
-      "ora": "14:05",
-      "tag": "AFFLUENZA UFFICIALE",
-      "titolo": "Record storico alle 14:00: partecipazione al 45,7% (+5,2 punti sul 2023)",
-      "testo": "Secondo i dati ufficiali del Ministerio del Interior, alle 14:00 ha votato il 45,7% degli aventi diritto, superando il precedente primato del 1993 (41,8%). Crescita netta a Madrid (45,9%) e Barcellona (quasi 45%). Prossimo rilevamento ufficiale alle 18:00."
+      "titolo": "Conteggio in tempo reale: segui il conteggio delle elezioni generali in diretta",
+      "testo": "Scrutinio in diretta: segui lo spoglio delle elezioni generali in diretta Agenda pubblica"
     }
   ]
 }
