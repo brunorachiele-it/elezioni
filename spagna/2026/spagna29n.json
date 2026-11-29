@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 18:40",
+    "ultimo_aggiornamento": "29/11/2026 - 18:46",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -109,6 +109,18 @@
     }
   ],
   "live_blog": [
+    {
+      "ora": "18:46",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
+      "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
+    },
+    {
+      "ora": "18:46",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "Affluenza in Spagna al 45,5% alle 14, oltre 5 punti in più rispetto al 2023",
+      "testo": "Secondo i dati diffusi dal ministero dell'Interno"
+    },
     {
       "ora": "18:40",
       "tag": "LIVE · EL PAÍS",
