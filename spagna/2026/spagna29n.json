@@ -1,22 +1,22 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 · 29-N",
-    "stato": "PROIEZIONI / EXIT POLL",
+    "stato": "SPOGLIO IN CORSO",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 20:48"
+    "ultimo_aggiornamento": "29/11/2026 - 20:50"
   },
   "affluenza": [
     {
       "fascia": "Ore 14:00",
       "v2023": 40.48,
-      "v2026": 45.7
+      "v2026": 45.70
     },
     {
       "fascia": "Ore 18:00",
       "v2023": 53.13,
-      "v2026": 68.1
+      "v2026": 68.15
     },
     {
       "fascia": "Finale",
@@ -25,238 +25,14 @@
     }
   ],
   "partiti": [
-    {
-      "sigla": "PP",
-      "nome": "Partido Popular",
-      "colore": "#0055A5",
-      "blocco": "destra",
-      "seggi": 175,
-      "seggi_2023": 137,
-      "voti_perc": 0.0
-    },
-    {
-      "sigla": "PSOE",
-      "nome": "Partido Socialista Obrero Español",
-      "colore": "#E30613",
-      "blocco": "sinistra",
-      "seggi": 0,
-      "seggi_2023": 121,
-      "voti_perc": 0.0
-    },
-    {
-      "sigla": "VOX",
-      "nome": "Vox",
-      "colore": "#63BE21",
-      "blocco": "destra",
-      "seggi": 29,
-      "seggi_2023": 33,
-      "voti_perc": 0.0
-    },
-    {
-      "sigla": "SUMAR",
-      "nome": "Movimiento Sumar",
-      "colore": "#E51C55",
-      "blocco": "sinistra",
-      "seggi": 0,
-      "seggi_2023": 31,
-      "voti_perc": 0.0
-    },
-    {
-      "sigla": "ERC",
-      "nome": "Esquerra Republicana de Catalunya",
-      "colore": "#FFB232",
-      "blocco": "altro",
-      "seggi": 0,
-      "seggi_2023": 7,
-      "voti_perc": 0.0
-    },
-    {
-      "sigla": "JUNTS",
-      "nome": "Junts per Catalunya",
-      "colore": "#00C3B2",
-      "blocco": "altro",
-      "seggi": 0,
-      "seggi_2023": 7,
-      "voti_perc": 0.0
-    },
-    {
-      "sigla": "EH BILDU",
-      "nome": "Euskal Herria Bildu",
-      "colore": "#B5CF18",
-      "blocco": "altro",
-      "seggi": 0,
-      "seggi_2023": 6,
-      "voti_perc": 0.0
-    },
-    {
-      "sigla": "PNV",
-      "nome": "EAJ-PNV",
-      "colore": "#4AAE4A",
-      "blocco": "altro",
-      "seggi": 0,
-      "seggi_2023": 5,
-      "voti_perc": 0.0
-    },
-    {
-      "sigla": "ALTRI",
-      "nome": "BNG, CC, UPN e altri",
-      "colore": "#64748B",
-      "blocco": "altro",
-      "seggi": 0,
-      "seggi_2023": 3,
-      "voti_perc": 0.0
-    }
-  ],
-  "live_blog": [
-    {
-      "ora": "20:42",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
-      "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
-    },
-    {
-      "ora": "20:42",
-      "tag": "DIRETTA · EL PAÍS",
-      "titolo": "Le lunghe file ai seggi elettorali fin dalla prima ora segnano la giornata di questo 29-N",
-      "testo": "Tutti i candidati alla presidenza del governo hanno già votato alle urne. Il primo è stato Pedro Sánchez e l'ultimo, Santiago Abascal"
-    },
-    {
-      "ora": "20:41",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
-    },
-    {
-      "ora": "20:41",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida alle parti e a tutti i secoli",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
-    },
-    {
-      "ora": "20:40",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:40",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna il 29 novembre 2026, guida alle parti e a tutti i secoli",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
-    },
-    {
-      "ora": "20:39",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:39",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna il 29 novembre 2026, guida alle parti e a tutti i secoli",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
-    },
-    {
-      "ora": "20:38",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:38",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna il 29 novembre 2026, guida alle parti e a tutti i secoli",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
-    },
-    {
-      "ora": "20:37",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "Intention poll Spagna, per Tve Popolari-Vox verso la maggioranza assoluta",
-      "testo": "I socialisti seconda forza in parlamento"
-    },
-    {
-      "ora": "20:37",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:36",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:36",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e tutte le informazioni",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guidate a tutti e parti e tutti parti e parti L'Itagnol"
-    },
-    {
-      "ora": "20:35",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:35",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna il 29 novembre 2026, guida alle parti e a tutti i secoli",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
-    },
-    {
-      "ora": "20:34",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:34",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e a tutto e asciutto",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guidati a tutti e parti e tutti parti e parti L'Itagnol"
-    },
-    {
-      "ora": "20:33",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:33",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e tutte le informazioni",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guidati a tutti e parti e tutti parti e parti L'Itagnol"
-    },
-    {
-      "ora": "20:32",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:32",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna, il futuro del Paese attraverso la continuità di Sánchez e la svolta di Feijóo",
-      "testo": "Elezioni in Spagna, il futuro del Paese attraverso la continuità di Sánchez e la svolta di Feijóo La Stampa"
-    },
-    {
-      "ora": "20:31",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:31",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna il 29 novembre 2026, guida alle parti e a tutti i secoli",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
-    },
-    {
-      "ora": "20:30",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    }
+    { "sigla": "PP", "nome": "Partido Popular", "colore": "#0055A5", "blocco": "destra", "seggi": 0, "seggi_2023": 137, "voti_perc": 0.0 },
+    { "sigla": "PSOE", "nome": "Partido Socialista Obrero Español", "colore": "#E30613", "blocco": "sinistra", "seggi": 0, "seggi_2023": 121, "voti_perc": 0.0 },
+    { "sigla": "VOX", "nome": "Vox", "colore": "#63BE21", "blocco": "destra", "seggi": 0, "seggi_2023": 33, "voti_perc": 0.0 },
+    { "sigla": "SUMAR", "nome": "Movimiento Sumar", "colore": "#E51C55", "blocco": "sinistra", "seggi": 0, "seggi_2023": 31, "voti_perc": 0.0 },
+    { "sigla": "ERC", "nome": "Esquerra Republicana de Catalunya", "colore": "#FFB232", "blocco": "altro", "seggi": 0, "seggi_2023": 7, "voti_perc": 0.0 },
+    { "sigla": "JUNTS", "nome": "Junts per Catalunya", "colore": "#00C3B2", "blocco": "altro", "seggi": 0, "seggi_2023": 7, "voti_perc": 0.0 },
+    { "sigla": "EH BILDU", "nome": "Euskal Herria Bildu", "colore": "#B5CF18", "blocco": "altro", "seggi": 0, "seggi_2023": 6, "voti_perc": 0.0 },
+    { "sigla": "PNV", "nome": "EAJ-PNV", "colore": "#4AAE4A", "blocco": "altro", "seggi": 0, "seggi_2023": 5, "voti_perc": 0.0 },
+    { "sigla": "ALTRI", "nome": "BNG, CC, UPN e altri", "colore": "#64748B", "blocco": "altro", "seggi": 0, "seggi_2023": 3, "voti_perc": 0.0 }
   ]
 }
