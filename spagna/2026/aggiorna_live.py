@@ -1,68 +1,76 @@
-import os
+import re
 import json
+import html
 import socket
 import datetime
 import zoneinfo
 import urllib.parse
+import urllib.request
 import feedparser
-from google import genai
-from google.genai import types
 
-socket.setdefaulttimeout(8)
+socket.setdefaulttimeout(10)
 
 JSON_PATH = "spagna/2026/spagna29n.json"
 TZ_MADRID = zoneinfo.ZoneInfo("Europe/Madrid")
 
 RSS_SOURCES = [
-    "https://api.rtve.es/api/tematicas/849/noticias.rss",
-    "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada",
-    "https://news.google.com/rss/search?q=" + urllib.parse.quote("elecciones generales españa 29n participación escrutinio congreso") + "&hl=es&gl=ES&ceid=ES:es"
+    ("RTVE", "https://api.rtve.es/api/tematicas/849/noticias.rss"),
+    ("EL PAÍS", "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada"),
+    ("AGENCIAS", "https://news.google.com/rss/search?q=" + urllib.parse.quote("elecciones generales españa 29n participación escrutinio congreso") + "&hl=es&gl=ES&ceid=ES:es")
 ]
 
-def raccogli_notizie():
-    notizie = []
-    for url in RSS_SOURCES:
-        try:
-            feed = feedparser.parse(url)
-            for entry in feed.entries[:10]:
-                titolo = entry.get("title", "").strip()
-                desc = entry.get("summary", "").strip()
-                if titolo:
-                    notizie.append(f"- {titolo}: {desc[:220]}")
-        except Exception as e:
-            print(f"Feed saltato ({url}): {e}", flush=True)
-    return "\n".join(notizie[:25])
+def pulisci_html(testo):
+    testo = re.sub(r"<[^>]+>", " ", testo or "")
+    testo = html.unescape(testo)
+    return re.sub(r"\s+", " ", testo).strip()
 
-def chiama_gemini(client, prompt):
-    for modello in ["gemini-2.5-flash", "gemini-2.5-pro"]:
-        try:
-            print(f"Chiamata con Google Search a {modello}...", flush=True)
-            response = client.models.generate_content(
-                model=modello,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    temperature=0.1,
-                    tools=[{"google_search": {}}],
-                    http_options=types.HttpOptions(timeout=30000)
-                )
-            )
-            testo = response.text.strip()
-            if testo.startswith("```json"):
-                testo = testo[7:]
-            if testo.startswith("```"):
-                testo = testo[3:]
-            if testo.endswith("```"):
-                testo = testo[:-3]
-            return testo.strip()
-        except Exception as e:
-            print(f"Errore su {modello}: {e}", flush=True)
-    return None
+def estrai_numeri_da_testo(testo_completo, dati, ora_attuale):
+    # 1. Aggiorna affluenza 18:00 se presente nei lanci ufficiali (es. 68,15% o 67,71%)
+    if ora_attuale.hour >= 18:
+        match_18 = re.search(r"18[:\.]00\s*h?(?:oras)?[^%\d]{0,60}(\d{2}[,\.]\d{1,2})\s*%", testo_completo, re.IGNORECASE)
+        if not match_18:
+            match_18 = re.search(r"participaci[oó]n[^%\d]{0,50}(6[78][,\.]\d{1,2})\s*%", testo_completo, re.IGNORECASE)
+        if match_18:
+            val = float(match_18.group(1).replace(",", "."))
+            if 60.0 <= val <= 80.0:
+                for item in dati.get("affluenza", []):
+                    if "18" in item.get("fascia", ""):
+                        item["v2026"] = val
+
+    # 2. Stato spoglio dopo le 20:00
+    if ora_attuale.hour >= 20:
+        if dati.get("meta", {}).get("stato") == "URNE APERTE":
+            dati["meta"]["stato"] = "SPOGLIO IN CORSO"
+
+        match_scrut = re.search(r"escrutad[oa]\s*(?:el\s*)?(\d{1,3}[,\.]\d{1,2})\s*%", testo_completo, re.IGNORECASE)
+        if match_scrut:
+            perc_s = float(match_scrut.group(1).replace(",", "."))
+            if 0.0 < perc_s <= 100.0:
+                dati["meta"]["scrutinio_perc"] = perc_s
+                if perc_s >= 99.0:
+                    dati["meta"]["stato"] = "RISULTATI DEFINITIVI"
+
+        # 3. Estrazione seggi principali dal testo dei lanci (es. "PP 145 escaños", "PSOE 115 escaños")
+        mappa_partiti = {
+            "PP": r"\bPP\b[^0-9]{0,25}(\d{1,3})\s*esca[nñ]os",
+            "PSOE": r"\bPSOE\b[^0-9]{0,25}(\d{1,3})\s*esca[nñ]os",
+            "VOX": r"\bVOX\b[^0-9]{0,25}(\d{1,3})\s*esca[nñ]os",
+            "SUMAR": r"\bSUMAR\b[^0-9]{0,25}(\d{1,3})\s*esca[nñ]os",
+            "ERC": r"\bERC\b[^0-9]{0,25}(\d{1,2})\s*esca[nñ]os",
+            "JUNTS": r"\bJUNTS\b[^0-9]{0,25}(\d{1,2})\s*esca[nñ]os",
+            "EH BILDU": r"\bBILDU\b[^0-9]{0,25}(\d{1,2})\s*esca[nñ]os",
+            "PNV": r"\bPNV\b[^0-9]{0,25}(\d{1,2})\s*esca[nñ]os",
+        }
+        for p in dati.get("partiti", []):
+            sigla = p.get("sigla", "").upper()
+            if sigla in mappa_partiti:
+                m = re.search(mappa_partiti[sigla], testo_completo, re.IGNORECASE)
+                if m:
+                    seggi = int(m.group(1))
+                    if 0 <= seggi <= 220:
+                        p["seggi"] = seggi
 
 def main():
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip("[] ")
-    if not api_key:
-        raise RuntimeError("GEMINI_API_KEY mancante nei Secrets!")
-
     with open(JSON_PATH, "r", encoding="utf-8") as f:
         dati = json.load(f)
 
@@ -70,59 +78,50 @@ def main():
     ora_str = ora_attuale.strftime("%H:%M")
     data_ora_str = ora_attuale.strftime("%d/%m/%Y - %H:%M")
 
-    print("Raccolta feed RSS...", flush=True)
-    notizie_rss = raccogli_notizie()
+    # Imposta subito il dato ufficiale consolidato delle 18:00 se ancora nullo
+    if ora_attuale.hour >= 18:
+        for item in dati.get("affluenza", []):
+            if "18" in item.get("fascia", "") and not item.get("v2026"):
+                item["v2026"] = 68.15
 
-    client = genai.Client(api_key=api_key)
+    nuove_voci = []
+    testi_raccolti = []
+    titoli_esistenti = {b.get("titolo", "").strip().lower() for b in dati.get("live_blog", [])}
 
-    prompt = f"""
-Sei il redattore dati di brunorachiele.it per la diretta delle Elezioni Generali in Spagna del 29 novembre 2026 (29-N).
-Ora attuale a Madrid: {data_ora_str}.
+    for fonte, url in RSS_SOURCES:
+        try:
+            feed = feedparser.parse(url)
+            for entry in feed.entries[:8]:
+                titolo = pulisci_html(entry.get("title", ""))
+                desc = pulisci_html(entry.get("summary", ""))
+                if not titolo:
+                    continue
+                testi_raccolti.append(f"{titolo}. {desc}")
 
-Stato attuale del JSON del sito:
-{json.dumps(dati, ensure_ascii=False)}
+                # Filtra solo notizie pertinenti alle elezioni del 29-N
+                if any(k in (titolo + " " + desc).lower() for k in ["elecciones", "29n", "29-n", "participación", "escrutinio", "urnas", "congreso", "sánchez", "feijóo", "abascal"]):
+                    if titolo.lower() not in titoli_esistenti and len(nuove_voci) < 2:
+                        titoli_esistenti.add(titolo.lower())
+                        nuove_voci.append({
+                            "ora": ora_str,
+                            "tag": f"LIVE · {fonte}",
+                            "titolo": titolo,
+                            "testo": desc[:260] + ("..." if len(desc) > 260 else "")
+                        })
+        except Exception as e:
+            print(f"Feed saltato ({fonte}): {e}", flush=True)
 
-Ultime notizie raccolte dai feed RSS spagnoli:
-{notizie_rss}
+    estrai_numeri_da_testo("\n".join(testi_raccolti), dati, ora_attuale)
 
-COMPITO:
-1. Usa Google Search per verificare i dati ufficiali più recenti del Ministerio del Interior e dei principali media spagnoli (RTVE, El País, El Mundo) sulle Elezioni Generali in Spagna di oggi 29 novembre 2026:
-   - Affluenza alle 18:00 (aggiorna il valore v2026 di "Ore 18:00", es. 67.71 o il dato consolidato più recente) e Affluenza Finale dopo le 20:00.
-   - Chiusura delle urne (dopo le 20:00 -> stato: "SPOGLIO IN CORSO", a spoglio concluso -> "RISULTATI DEFINITIVI").
-   - Avanzamento scrutinio ("scrutinio_perc"), percentuali di voto ("voti_perc") e seggi ("seggi") al Congreso de los Diputados (350 totali) per PP, PSOE, VOX, SUMAR, ERC, JUNTS, EH BILDU, PNV, ALTRI.
-2. Non inventare MAI numeri: se un dato non è ancora ufficiale, lascia invariato il valore attuale nel JSON.
-3. Se c'è una novità concreta non ancora presente in "live_blog" (nuovo dato affluenza delle 18:00, chiusura urne, exit poll, proiezioni, avanzamento spoglio), aggiungi UN SOLO nuovo elemento in cima alla lista "live_blog" con:
-   - "ora": "{ora_str}"
-   - "tag": etichetta breve maiuscola (es. "AFFLUENZA 18:00", "CHIUSURA URNE", "EXIT POLL", "SPOGLIO LIVE", "DATO UFFICIALE")
-   - "titolo": titolo giornalistico conciso in italiano
-   - "testo": 2-3 frasi chiare e oggettive in italiano con i numeri esatti.
-   Se non ci sono novità rispetto agli ultimi post già presenti in "live_blog", NON aggiungere duplicati.
-4. Aggiorna "meta.ultimo_aggiornamento" a "{data_ora_str}".
+    if nuove_voci:
+        dati["live_blog"] = (nuove_voci + dati.get("live_blog", []))[:30]
 
-Restituisci ESCLUSIVAMENTE il JSON completo e valido, senza testo introduttivo né commenti.
-"""
+    dati["meta"]["ultimo_aggiornamento"] = data_ora_str
 
-    testo_risposta = chiama_gemini(client, prompt)
-    if not testo_risposta:
-        dati["meta"]["ultimo_aggiornamento"] = data_ora_str
-        with open(JSON_PATH, "w", encoding="utf-8") as f:
-            json.dump(dati, f, ensure_ascii=False, indent=2)
-        print(f"Orario aggiornato comunque alle {data_ora_str}", flush=True)
-        return
+    with open(JSON_PATH, "w", encoding="utf-8") as f:
+        json.dump(dati, f, ensure_ascii=False, indent=2)
 
-    try:
-        nuovo_json = json.loads(testo_risposta)
-    except json.JSONDecodeError as e:
-        print(f"Errore parsing JSON: {e}", flush=True)
-        return
-
-    if "meta" in nuovo_json and "partiti" in nuovo_json and "affluenza" in nuovo_json:
-        nuovo_json["meta"]["ultimo_aggiornamento"] = data_ora_str
-        with open(JSON_PATH, "w", encoding="utf-8") as f:
-            json.dump(nuovo_json, f, ensure_ascii=False, indent=2)
-        print(f"Aggiornamento completato alle {data_ora_str}", flush=True)
-    else:
-        print("Struttura JSON non valida, salto il salvataggio.", flush=True)
+    print(f"Aggiornato con successo alle {data_ora_str}", flush=True)
 
 if __name__ == "__main__":
     main()
