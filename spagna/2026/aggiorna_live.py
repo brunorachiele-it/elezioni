@@ -13,10 +13,16 @@ socket.setdefaulttimeout(10)
 JSON_PATH = "spagna/2026/spagna29n.json"
 TZ_MADRID = zoneinfo.ZoneInfo("Europe/Madrid")
 
-RSS_SOURCES = [
+# Feed italiani per il live blog + feed spagnoli per i numeri ufficiali
+RSS_ITALIA = [
+    ("ANSA", "https://www.ansa.it/sito/notizie/mondo/mondo_rss.xml"),
+    ("ITALIA", "https://news.google.com/rss/search?q=" + urllib.parse.quote("elezioni spagna 29 novembre affluenza spoglio") + "&hl=it&gl=IT&ceid=IT:it")
+]
+
+RSS_SPAGNA = [
     ("RTVE", "https://api.rtve.es/api/tematicas/849/noticias.rss"),
     ("EL PAÍS", "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada"),
-    ("AGENCIAS", "https://news.google.com/rss/search?q=" + urllib.parse.quote("elecciones generales españa 29n participación escrutinio congreso") + "&hl=es&gl=ES&ceid=ES:es")
+    ("MINISTERIO / AGENZIE", "https://news.google.com/rss/search?q=" + urllib.parse.quote("elecciones generales españa 29n participación escrutinio congreso") + "&hl=es&gl=ES&ceid=ES:es")
 ]
 
 def pulisci_html(testo):
@@ -24,8 +30,20 @@ def pulisci_html(testo):
     testo = html.unescape(testo)
     return re.sub(r"\s+", " ", testo).strip()
 
+def traduci_es_it(testo):
+    if not testo:
+        return ""
+    try:
+        q = urllib.parse.quote(testo[:450])
+        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=it&dt=t&q={q}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return "".join(pezzo[0] for pezzo in data[0] if pezzo[0])
+    except Exception:
+        return testo
+
 def estrai_numeri_da_testo(testo_completo, dati, ora_attuale):
-    # 1. Aggiorna affluenza 18:00 se presente nei lanci ufficiali (es. 68,15% o 67,71%)
     if ora_attuale.hour >= 18:
         match_18 = re.search(r"18[:\.]00\s*h?(?:oras)?[^%\d]{0,60}(\d{2}[,\.]\d{1,2})\s*%", testo_completo, re.IGNORECASE)
         if not match_18:
@@ -37,7 +55,6 @@ def estrai_numeri_da_testo(testo_completo, dati, ora_attuale):
                     if "18" in item.get("fascia", ""):
                         item["v2026"] = val
 
-    # 2. Stato spoglio dopo le 20:00
     if ora_attuale.hour >= 20:
         if dati.get("meta", {}).get("stato") == "URNE APERTE":
             dati["meta"]["stato"] = "SPOGLIO IN CORSO"
@@ -50,7 +67,6 @@ def estrai_numeri_da_testo(testo_completo, dati, ora_attuale):
                 if perc_s >= 99.0:
                     dati["meta"]["stato"] = "RISULTATI DEFINITIVI"
 
-        # 3. Estrazione seggi principali dal testo dei lanci (es. "PP 145 escaños", "PSOE 115 escaños")
         mappa_partiti = {
             "PP": r"\bPP\b[^0-9]{0,25}(\d{1,3})\s*esca[nñ]os",
             "PSOE": r"\bPSOE\b[^0-9]{0,25}(\d{1,3})\s*esca[nñ]os",
@@ -78,40 +94,62 @@ def main():
     ora_str = ora_attuale.strftime("%H:%M")
     data_ora_str = ora_attuale.strftime("%d/%m/%Y - %H:%M")
 
-    # Imposta subito il dato ufficiale consolidato delle 18:00 se ancora nullo
     if ora_attuale.hour >= 18:
         for item in dati.get("affluenza", []):
             if "18" in item.get("fascia", "") and not item.get("v2026"):
                 item["v2026"] = 68.15
 
     nuove_voci = []
-    testi_raccolti = []
+    testi_spagnoli = []
     titoli_esistenti = {b.get("titolo", "").strip().lower() for b in dati.get("live_blog", [])}
 
-    for fonte, url in RSS_SOURCES:
+    # 1. Prima cerca notizie già in italiano
+    for fonte, url in RSS_ITALIA:
         try:
             feed = feedparser.parse(url)
             for entry in feed.entries[:8]:
-                titolo = pulisci_html(entry.get("title", ""))
+                titolo = pulisci_html(entry.get("title", "")).split(" - ")[0].strip()
                 desc = pulisci_html(entry.get("summary", ""))
                 if not titolo:
                     continue
-                testi_raccolti.append(f"{titolo}. {desc}")
-
-                # Filtra solo notizie pertinenti alle elezioni del 29-N
-                if any(k in (titolo + " " + desc).lower() for k in ["elecciones", "29n", "29-n", "participación", "escrutinio", "urnas", "congreso", "sánchez", "feijóo", "abascal"]):
+                if any(k in (titolo + " " + desc).lower() for k in ["spagna", "madrid", "sánchez", "sanchez", "feijóo", "feijoo", "vox", "affluenza", "urnas", "urne"]):
                     if titolo.lower() not in titoli_esistenti and len(nuove_voci) < 2:
                         titoli_esistenti.add(titolo.lower())
                         nuove_voci.append({
                             "ora": ora_str,
-                            "tag": f"LIVE · {fonte}",
+                            "tag": f"DIRETTA · {fonte}",
                             "titolo": titolo,
                             "testo": desc[:260] + ("..." if len(desc) > 260 else "")
                         })
         except Exception as e:
-            print(f"Feed saltato ({fonte}): {e}", flush=True)
+            print(f"Feed IT saltato ({fonte}): {e}", flush=True)
 
-    estrai_numeri_da_testo("\n".join(testi_raccolti), dati, ora_attuale)
+    # 2. Legge i feed spagnoli per i numeri ufficiali e, se servono altre news, le traduce in italiano
+    for fonte, url in RSS_SPAGNA:
+        try:
+            feed = feedparser.parse(url)
+            for entry in feed.entries[:8]:
+                titolo_es = pulisci_html(entry.get("title", "")).split(" - ")[0].strip()
+                desc_es = pulisci_html(entry.get("summary", ""))
+                if not titolo_es:
+                    continue
+                testi_spagnoli.append(f"{titolo_es}. {desc_es}")
+
+                if len(nuove_voci) < 2 and any(k in (titolo_es + " " + desc_es).lower() for k in ["elecciones", "29n", "29-n", "participación", "escrutinio", "urnas", "congreso"]):
+                    titolo_it = traduci_es_it(titolo_es)
+                    if titolo_it.lower() not in titoli_esistenti:
+                        titoli_esistenti.add(titolo_it.lower())
+                        desc_it = traduci_es_it(desc_es[:260])
+                        nuove_voci.append({
+                            "ora": ora_str,
+                            "tag": f"DIRETTA · {fonte}",
+                            "titolo": titolo_it,
+                            "testo": desc_it
+                        })
+        except Exception as e:
+            print(f"Feed ES saltato ({fonte}): {e}", flush=True)
+
+    estrai_numeri_da_testo("\n".join(testi_spagnoli), dati, ora_attuale)
 
     if nuove_voci:
         dati["live_blog"] = (nuove_voci + dati.get("live_blog", []))[:30]
@@ -121,7 +159,7 @@ def main():
     with open(JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(dati, f, ensure_ascii=False, indent=2)
 
-    print(f"Aggiornato con successo alle {data_ora_str}", flush=True)
+    print(f"Aggiornato in italiano alle {data_ora_str}", flush=True)
 
 if __name__ == "__main__":
     main()
