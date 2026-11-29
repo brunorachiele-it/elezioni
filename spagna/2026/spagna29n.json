@@ -5,7 +5,7 @@
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 20:32"
+    "ultimo_aggiornamento": "29/11/2026 - 20:33"
   },
   "affluenza": [
     {
@@ -109,22 +109,34 @@
   ],
   "live_blog": [
     {
-      "ora": "20:32",
+      "ora": "20:33",
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
       "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
     },
     {
+      "ora": "20:33",
+      "tag": "DIRETTA · ITALIA",
+      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle",
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle El Itagnol"
+    },
+    {
+      "ora": "20:32",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
+      "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
+    },
+    {
       "ora": "20:32",
       "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna, il futuro del paese tra la continuità di Sánchez e la svolta di Feijóo",
-      "testo": "Elezioni in Spagna, il futuro del paese tra la continuità di Sánchez e la svolta di Feijóo La Stampa"
+      "titolo": "Elezioni in Spagna, il futuro del Paese attraverso la continuità di Sánchez e la svolta di Feijóo",
+      "testo": "Elezioni in Spagna, il futuro del Paese attraverso la continuità di Sánchez e la svolta di Feijóo La Stampa"
     },
     {
       "ora": "20:31",
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
+      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
     },
     {
       "ora": "20:31",
@@ -154,7 +166,7 @@
       "ora": "20:29",
       "tag": "DIRETTA · ITALIA",
       "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e a tutto e asciutto",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guida a tutti i partiti e tutti i partiti El Itagnol"
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guida a tutte e parti e tutte le parti e parti L'Itagnol"
     },
     {
       "ora": "20:28",
