@@ -11,12 +11,12 @@
     {
       "fascia": "Ore 14:00",
       "v2023": 40.48,
-      "v2026": 45.70
+      "v2026": 45.7
     },
     {
       "fascia": "Ore 18:00",
       "v2023": 53.13,
-      "v2026": 68.15
+      "v2026": 68.1
     },
     {
       "fascia": "Finale",
@@ -25,14 +25,86 @@
     }
   ],
   "partiti": [
-    { "sigla": "PP", "nome": "Partido Popular", "colore": "#0055A5", "blocco": "destra", "seggi": 0, "seggi_2023": 137, "voti_perc": 0.0 },
-    { "sigla": "PSOE", "nome": "Partido Socialista Obrero Español", "colore": "#E30613", "blocco": "sinistra", "seggi": 0, "seggi_2023": 121, "voti_perc": 0.0 },
-    { "sigla": "VOX", "nome": "Vox", "colore": "#63BE21", "blocco": "destra", "seggi": 0, "seggi_2023": 33, "voti_perc": 0.0 },
-    { "sigla": "SUMAR", "nome": "Movimiento Sumar", "colore": "#E51C55", "blocco": "sinistra", "seggi": 0, "seggi_2023": 31, "voti_perc": 0.0 },
-    { "sigla": "ERC", "nome": "Esquerra Republicana de Catalunya", "colore": "#FFB232", "blocco": "altro", "seggi": 0, "seggi_2023": 7, "voti_perc": 0.0 },
-    { "sigla": "JUNTS", "nome": "Junts per Catalunya", "colore": "#00C3B2", "blocco": "altro", "seggi": 0, "seggi_2023": 7, "voti_perc": 0.0 },
-    { "sigla": "EH BILDU", "nome": "Euskal Herria Bildu", "colore": "#B5CF18", "blocco": "altro", "seggi": 0, "seggi_2023": 6, "voti_perc": 0.0 },
-    { "sigla": "PNV", "nome": "EAJ-PNV", "colore": "#4AAE4A", "blocco": "altro", "seggi": 0, "seggi_2023": 5, "voti_perc": 0.0 },
-    { "sigla": "ALTRI", "nome": "BNG, CC, UPN e altri", "colore": "#64748B", "blocco": "altro", "seggi": 0, "seggi_2023": 3, "voti_perc": 0.0 }
+    {
+      "sigla": "PP",
+      "nome": "Partido Popular",
+      "colore": "#0055A5",
+      "blocco": "destra",
+      "seggi": 0,
+      "seggi_2023": 137,
+      "voti_perc": 0.0
+    },
+    {
+      "sigla": "PSOE",
+      "nome": "Partido Socialista Obrero Español",
+      "colore": "#E30613",
+      "blocco": "sinistra",
+      "seggi": 0,
+      "seggi_2023": 121,
+      "voti_perc": 0.0
+    },
+    {
+      "sigla": "VOX",
+      "nome": "Vox",
+      "colore": "#63BE21",
+      "blocco": "destra",
+      "seggi": 0,
+      "seggi_2023": 33,
+      "voti_perc": 0.0
+    },
+    {
+      "sigla": "SUMAR",
+      "nome": "Movimiento Sumar",
+      "colore": "#E51C55",
+      "blocco": "sinistra",
+      "seggi": 0,
+      "seggi_2023": 31,
+      "voti_perc": 0.0
+    },
+    {
+      "sigla": "ERC",
+      "nome": "Esquerra Republicana de Catalunya",
+      "colore": "#FFB232",
+      "blocco": "altro",
+      "seggi": 0,
+      "seggi_2023": 7,
+      "voti_perc": 0.0
+    },
+    {
+      "sigla": "JUNTS",
+      "nome": "Junts per Catalunya",
+      "colore": "#00C3B2",
+      "blocco": "altro",
+      "seggi": 0,
+      "seggi_2023": 7,
+      "voti_perc": 0.0
+    },
+    {
+      "sigla": "EH BILDU",
+      "nome": "Euskal Herria Bildu",
+      "colore": "#B5CF18",
+      "blocco": "altro",
+      "seggi": 0,
+      "seggi_2023": 6,
+      "voti_perc": 0.0
+    },
+    {
+      "sigla": "PNV",
+      "nome": "EAJ-PNV",
+      "colore": "#4AAE4A",
+      "blocco": "altro",
+      "seggi": 0,
+      "seggi_2023": 5,
+      "voti_perc": 0.0
+    },
+    {
+      "sigla": "ALTRI",
+      "nome": "BNG, CC, UPN e altri",
+      "colore": "#64748B",
+      "blocco": "altro",
+      "seggi": 0,
+      "seggi_2023": 3,
+      "voti_perc": 0.0
+    }
   ]
 }
