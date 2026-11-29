@@ -1,5 +1,6 @@
 import os
 import json
+import time
 import datetime
 import zoneinfo
 import urllib.parse
@@ -13,7 +14,8 @@ TZ_MADRID = zoneinfo.ZoneInfo("Europe/Madrid")
 RSS_SOURCES = [
     "https://api.rtve.es/api/tematicas/849/noticias.rss",
     "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada",
-    "https://news.google.com/rss/search?q=" + urllib.parse.quote("elecciones generales españa 29n participación escrutinio congreso") + "&hl=es&gl=ES&ceid=ES:es"
+    "https://news.google.com/rss/search?q=" + urllib.parse.quote("elecciones generales españa 29n participación escrutinio congreso ministerio interior") + "&hl=es&gl=ES&ceid=ES:es",
+    "https://news.google.com/rss/search?q=" + urllib.parse.quote("participación 18:00 elecciones españa 29n") + "&hl=es&gl=ES&ceid=ES:es"
 ]
 
 def raccogli_notizie():
@@ -21,14 +23,37 @@ def raccogli_notizie():
     for url in RSS_SOURCES:
         try:
             feed = feedparser.parse(url)
-            for entry in feed.entries[:10]:
+            for entry in feed.entries[:12]:
                 titolo = entry.get("title", "").strip()
                 desc = entry.get("summary", "").strip()
                 if titolo:
-                    notizie.append(f"- {titolo}: {desc[:220]}")
+                    notizie.append(f"- {titolo}: {desc[:250]}")
         except Exception as e:
             print(f"Errore feed {url}: {e}")
-    return "\n".join(notizie[:25])
+    return "\n".join(notizie[:30])
+
+def chiama_gemini(client, prompt):
+    modelli = ["gemini-3.8-flash", "gemini-3.8-flash-lite"]
+    for modello in modelli:
+        for tentativo in range(1, 3):
+            try:
+                print(f"Chiamata a {modello} (tentativo {tentativo})...")
+                response = client.models.generate_content(
+                    model=modello,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        temperature=0.1,
+                        response_mime_type="application/json"
+                    )
+                )
+                return response.text
+            except Exception as e:
+                print(f"Avviso su {modello}: {e}")
+                if "429" in str(e):
+                    time.sleep(12)
+                else:
+                    break
+    return None
 
 def main():
     api_key = os.environ.get("GEMINI_API_KEY", "").strip("[] ")
@@ -49,19 +74,19 @@ def main():
 Sei il redattore dati di brunorachiele.it per la diretta delle Elezioni Generali in Spagna del 29 novembre 2026 (29-N).
 Ora attuale a Madrid: {data_ora_str}.
 
-Ecco lo stato attuale del file JSON del sito:
+Stato attuale del JSON del sito:
 {json.dumps(dati, ensure_ascii=False)}
 
-Ecco le ultime notizie raccolte dai feed spagnoli e da Google Search:
+Ultime notizie raccolte in tempo reale dai feed RSS spagnoli (RTVE, El País, Google News España):
 {notizie_rss}
 
 COMPITO:
-1. Verifica tramite Google Search e le notizie sopra se ci sono NUOVI dati ufficiali del Ministerio del Interior su:
+1. Analizza le notizie RSS sopra e verifica se riportano NUOVI dati ufficiali del Ministerio del Interior su:
    - Affluenza alle 18:00 (v2026 in "Ore 18:00") o Finale.
    - Chiusura delle urne (dopo le 20:00 -> stato: "SPOGLIO IN CORSO", a spoglio concluso -> "RISULTATI DEFINITIVI").
    - Avanzamento scrutinio ("scrutinio_perc"), percentuali di voto ("voti_perc") e seggi ("seggi") al Congreso de los Diputados (350 totali) per PP, PSOE, VOX, SUMAR, ERC, JUNTS, EH BILDU, PNV, ALTRI.
-2. Non inventare MAI numeri: se un dato (es. affluenza delle 18:00 o scrutinio) non è ancora ufficiale, lascia invariato il valore attuale nel JSON.
-3. Se c'è una novità concreta e verificata non ancora presente in "live_blog" (es. nuovo dato affluenza, chiusura urne, exit poll, primi risultati dello spoglio, dichiarazioni importanti), aggiungi UN SOLO nuovo elemento in cima alla lista "live_blog" con:
+2. Non inventare MAI numeri: se un dato non è ancora ufficiale nelle notizie, lascia invariato il valore attuale nel JSON.
+3. Se nelle notizie c'è una novità concreta non ancora presente in "live_blog" (nuovo dato affluenza, chiusura urne, exit poll, proiezioni, dichiarazioni dei leader), aggiungi UN SOLO nuovo elemento in cima alla lista "live_blog" con:
    - "ora": "{ora_str}"
    - "tag": etichetta breve maiuscola (es. "AFFLUENZA 18:00", "CHIUSURA URNE", "EXIT POLL", "SPOGLIO LIVE", "DATO UFFICIALE")
    - "titolo": titolo giornalistico conciso in italiano
@@ -72,19 +97,13 @@ COMPITO:
 Restituisci ESCLUSIVAMENTE il JSON completo e valido, senza markdown né testo aggiuntivo.
 """
 
-    response = client.models.generate_content(
-        model="gemini-3.8-flash",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            tools=[{"google_search": {}}],
-            temperature=0.1,
-            response_mime_type="application/json"
-        )
-    )
+    testo_risposta = chiama_gemini(client, prompt)
+    if not testo_risposta:
+        print("Quota momentaneamente occupata, salto questo ciclo senza bloccare il workflow.")
+        return
 
-    nuovo_json = json.loads(response.text)
+    nuovo_json = json.loads(testo_risposta)
 
-    # Controllo di sicurezza sulla struttura prima di salvare
     if "meta" in nuovo_json and "partiti" in nuovo_json and "affluenza" in nuovo_json:
         with open(JSON_PATH, "w", encoding="utf-8") as f:
             json.dump(nuovo_json, f, ensure_ascii=False, indent=2)
