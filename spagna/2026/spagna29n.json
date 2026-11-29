@@ -1,11 +1,11 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 · 29-N",
-    "stato": "SPOGLIO IN CORSO",
-    "scrutinio_perc": 98.99,
+    "stato": "RISULTATI DEFINITIVI",
+    "scrutinio_perc": 99.09,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 23:58"
+    "ultimo_aggiornamento": "29/11/2026 - 23:59"
   },
   "affluenza": [
     {
@@ -68,7 +68,7 @@
       "blocco": "altro",
       "seggi": 11,
       "seggi_2023": 7,
-      "voti_perc": 3.01
+      "voti_perc": 3.0
     },
     {
       "sigla": "EH BILDU",
