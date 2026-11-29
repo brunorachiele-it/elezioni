@@ -1,0 +1,41 @@
+name: Live Elezioni Spagna 29-N (Auto-Update)
+
+on:
+  schedule:
+    # Esegue automaticamente ogni 5 minuti
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-live:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install feedparser google-genai
+
+      - name: Esegui aggiornamento dati e live blog
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python spagna/2026/aggiorna_live.py
+
+      - name: Commit e Push su GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add spagna/2026/spagna29n.json
+          git commit -m "Aggiornamento live Spagna 29-N" || exit 0
+          git push
