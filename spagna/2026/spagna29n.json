@@ -5,7 +5,7 @@
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 19:47"
+    "ultimo_aggiornamento": "29/11/2026 - 19:48"
   },
   "affluenza": [
     {
@@ -109,10 +109,22 @@
   ],
   "live_blog": [
     {
-      "ora": "19:47",
+      "ora": "19:48",
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
       "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
+    },
+    {
+      "ora": "19:48",
+      "tag": "DIRETTA · EL PAÍS",
+      "titolo": "Le lunghe file ai seggi elettorali fin dalla prima ora segnano la giornata di questo 29-N",
+      "testo": "Tutti i candidati alla presidenza del governo hanno già votato alle urne. Il primo è stato Pedro Sánchez e l'ultimo, Santiago Abascal"
+    },
+    {
+      "ora": "19:47",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
+      "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
     },
     {
       "ora": "19:47",
@@ -124,7 +136,7 @@
       "ora": "19:46",
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
+      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
     },
     {
       "ora": "19:46",
