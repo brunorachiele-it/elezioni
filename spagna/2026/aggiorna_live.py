@@ -34,21 +34,28 @@ def raccogli_notizie():
     return "\n".join(notizie[:25])
 
 def chiama_gemini(client, prompt):
-    for modello in ["gemini-3.8-flash", "gemini-3.8-pro"]:
+    for modello in ["gemini-2.5-flash", "gemini-2.5-pro"]:
         try:
-            print(f"Chiamata rapida a {modello}...", flush=True)
+            print(f"Chiamata con Google Search a {modello}...", flush=True)
             response = client.models.generate_content(
                 model=modello,
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     temperature=0.1,
-                    response_mime_type="application/json",
-                    http_options=types.HttpOptions(timeout=20000)
+                    tools=[{"google_search": {}}],
+                    http_options=types.HttpOptions(timeout=30000)
                 )
             )
-            return response.text
+            testo = response.text.strip()
+            if testo.startswith("```json"):
+                testo = testo[7:]
+            if testo.startswith("```"):
+                testo = testo[3:]
+            if testo.endswith("```"):
+                testo = testo[:-3]
+            return testo.strip()
         except Exception as e:
-            print(f"Risposta non disponibile su {modello}: {e}", flush=True)
+            print(f"Errore su {modello}: {e}", flush=True)
     return None
 
 def main():
@@ -79,12 +86,12 @@ Ultime notizie raccolte dai feed RSS spagnoli:
 {notizie_rss}
 
 COMPITO:
-1. Analizza le notizie RSS e verifica se riportano NUOVI dati ufficiali del Ministerio del Interior su:
-   - Affluenza alle 18:00 (v2026 in "Ore 18:00") o Finale.
+1. Usa Google Search per verificare i dati ufficiali più recenti del Ministerio del Interior e dei principali media spagnoli (RTVE, El País, El Mundo) sulle Elezioni Generali in Spagna di oggi 29 novembre 2026:
+   - Affluenza alle 18:00 (aggiorna il valore v2026 di "Ore 18:00", es. 67.71 o il dato consolidato più recente) e Affluenza Finale dopo le 20:00.
    - Chiusura delle urne (dopo le 20:00 -> stato: "SPOGLIO IN CORSO", a spoglio concluso -> "RISULTATI DEFINITIVI").
    - Avanzamento scrutinio ("scrutinio_perc"), percentuali di voto ("voti_perc") e seggi ("seggi") al Congreso de los Diputados (350 totali) per PP, PSOE, VOX, SUMAR, ERC, JUNTS, EH BILDU, PNV, ALTRI.
-2. Non inventare MAI numeri: se un dato non è ancora ufficiale nelle notizie, lascia invariato il valore attuale nel JSON.
-3. Se c'è una novità concreta non ancora presente in "live_blog" (nuovo dato affluenza, chiusura urne, exit poll, proiezioni, dichiarazioni dei leader), aggiungi UN SOLO nuovo elemento in cima alla lista "live_blog" con:
+2. Non inventare MAI numeri: se un dato non è ancora ufficiale, lascia invariato il valore attuale nel JSON.
+3. Se c'è una novità concreta non ancora presente in "live_blog" (nuovo dato affluenza delle 18:00, chiusura urne, exit poll, proiezioni, avanzamento spoglio), aggiungi UN SOLO nuovo elemento in cima alla lista "live_blog" con:
    - "ora": "{ora_str}"
    - "tag": etichetta breve maiuscola (es. "AFFLUENZA 18:00", "CHIUSURA URNE", "EXIT POLL", "SPOGLIO LIVE", "DATO UFFICIALE")
    - "titolo": titolo giornalistico conciso in italiano
@@ -92,7 +99,7 @@ COMPITO:
    Se non ci sono novità rispetto agli ultimi post già presenti in "live_blog", NON aggiungere duplicati.
 4. Aggiorna "meta.ultimo_aggiornamento" a "{data_ora_str}".
 
-Restituisci ESCLUSIVAMENTE il JSON completo e valido.
+Restituisci ESCLUSIVAMENTE il JSON completo e valido, senza testo introduttivo né commenti.
 """
 
     testo_risposta = chiama_gemini(client, prompt)
@@ -103,7 +110,11 @@ Restituisci ESCLUSIVAMENTE il JSON completo e valido.
         print(f"Orario aggiornato comunque alle {data_ora_str}", flush=True)
         return
 
-    nuovo_json = json.loads(testo_risposta)
+    try:
+        nuovo_json = json.loads(testo_risposta)
+    except json.JSONDecodeError as e:
+        print(f"Errore parsing JSON: {e}", flush=True)
+        return
 
     if "meta" in nuovo_json and "partiti" in nuovo_json and "affluenza" in nuovo_json:
         nuovo_json["meta"]["ultimo_aggiornamento"] = data_ora_str
