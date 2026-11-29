@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 18:50",
+    "ultimo_aggiornamento": "29/11/2026 - 18:51",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -109,6 +109,18 @@
     }
   ],
   "live_blog": [
+    {
+      "ora": "18:51",
+      "tag": "DIRETTA · MINISTERIO / AGENZIE",
+      "titolo": "Elecciones generales 29-N: resultados en directo",
+      "testo": "Elecciones generales 29-N: resultados en directo Datadista"
+    },
+    {
+      "ora": "18:51",
+      "tag": "DIRETTA · MINISTERIO / AGENZIE",
+      "titolo": "La batalla por los escaños decisivos, un Congreso fragmentado y la movilización del electorado: las claves del 29N",
+      "testo": "La batalla por los escaños decisivos, un Congreso fragmentado y la movilización del electorado: las claves del 29N RTVE.es"
+    },
     {
       "ora": "18:50",
       "tag": "DIRETTA · ITALIA",
