@@ -414,5 +414,19 @@
   caricaDati();
   setInterval(caricaDati, 45000);
 </script>
+
+  <script>
+  function inviaAltezza() {
+    var h = document.documentElement.scrollHeight || document.body.scrollHeight;
+    window.parent.postMessage({ type: "br-spagna-resize", height: h }, "*");
+  }
+  window.addEventListener("load", inviaAltezza);
+  window.addEventListener("resize", inviaAltezza);
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(inviaAltezza).observe(document.body);
+  }
+  setInterval(inviaAltezza, 1500);
+</script>
+  
 </body>
 </html>
