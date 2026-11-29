@@ -31,7 +31,7 @@ def raccogli_notizie():
     return "\n".join(notizie[:25])
 
 def main():
-    api_key = os.environ.get("GEMINI_API_KEY")
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip("[] ")
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY mancante nei Secrets!")
 
@@ -73,7 +73,7 @@ Restituisci ESCLUSIVAMENTE il JSON completo e valido, senza markdown né testo a
 """
 
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.8-flash",
         contents=prompt,
         config=types.GenerateContentConfig(
             tools=[{"google_search": {}}],
