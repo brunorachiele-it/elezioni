@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 19:12",
+    "ultimo_aggiornamento": "29/11/2026 - 19:13",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -109,6 +109,18 @@
     }
   ],
   "live_blog": [
+    {
+      "ora": "19:13",
+      "tag": "DIRETTA · ITALIA",
+      "titolo": "Elezioni in Spagna, il futuro del paese tra la continuità di Sánchez e la svolta di Feijóo",
+      "testo": "Elezioni in Spagna, il futuro del paese tra la continuità di Sánchez e la svolta di Feijóo La Stampa"
+    },
+    {
+      "ora": "19:13",
+      "tag": "DIRETTA · ITALIA",
+      "titolo": "Elezioni in Spagna, perché il voto del 29 novembre si chiama 29N?",
+      "testo": "Elezioni in Spagna, perché il voto del 29 novembre si chiama 29N? El Itagnol"
+    },
     {
       "ora": "19:12",
       "tag": "DIRETTA · ANSA",
@@ -246,18 +258,6 @@
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
       "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "19:00",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e tutte le informazioni",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guidati a tutti e parti e tutti parti e parti L'Itagnol"
-    },
-    {
-      "ora": "18:59",
-      "tag": "DIRETTA · EL PAÍS",
-      "titolo": "La Spagna decide le elezioni più importanti degli ultimi decenni",
-      "testo": "La campagna, seguita con insolito interesse, preannuncia una grande mobilitazione cittadina dopo un aspro scontro ideologico tra i due blocchi"
     }
   ]
 }
