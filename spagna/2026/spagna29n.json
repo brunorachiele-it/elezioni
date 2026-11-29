@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 19:00",
+    "ultimo_aggiornamento": "29/11/2026 - 19:02",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -110,16 +110,28 @@
   ],
   "live_blog": [
     {
-      "ora": "19:00",
+      "ora": "19:02",
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
       "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
     },
     {
+      "ora": "19:02",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "Affluenza in Spagna al 45,5% alle 14, oltre 5 punti in più rispetto al 2023",
+      "testo": "Secondo i dati diffusi dal ministero dell'Interno"
+    },
+    {
+      "ora": "19:00",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
+      "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
+    },
+    {
       "ora": "19:00",
       "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle El Itagnol"
+      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida alle parti e a tutti i secoli",
+      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
     },
     {
       "ora": "18:59",
@@ -136,8 +148,8 @@
     {
       "ora": "18:58",
       "tag": "DIRETTA · EL PAÍS",
-      "titolo": "Il lungo file ai seggi elettrali fine della prima ora segnano la giornata di questo 29-N",
-      "testo": "All'urna hanno votato tutti i candidati alla presidenza del governo. Il primo è Pedro Sánchez e l'ultimo, Santiago Abascal"
+      "titolo": "Il long file ai seggi elettrali fine della prima ora segnano la giornata di questo 29-N",
+      "testo": "Tutte le urne hanno votato per tutti i candidati alla presidenza del governo. Il cugino è Pedro Sánchez e l'ultimo, Santiago Abascal"
     },
     {
       "ora": "18:58",
@@ -148,14 +160,14 @@
     {
       "ora": "18:57",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Quali partiti beneficiano dell'elevata partecipazione alle elezioni generali del 29N",
-      "testo": "Quali partiti beneficiano dell'elevata partecipazione alle elezioni generali del 29N Onda Cero"
+      "titolo": "Quali partiti beneficiano dell'evata partecipazione alle zioni generali del 29N",
+      "testo": "Quali partiti beneficiano dell'elevata partecipazione a tutte le elezioni generali del 29N Onda Cero"
     },
     {
       "ora": "18:55",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Un sito web e un’app faciliteranno il monitoraggio in tempo reale dei risultati elettorali del 29N",
-      "testo": "Un sito web e un'app faciliteranno il monitoraggio in tempo reale dei risultati elettorali del Ministero dell'Interno 29N"
+      "titolo": "Un sito web e un'app facilitano il monitoraggio in tempo reale dei risultati elettrici di 29N",
+      "testo": "Un sito web e un'app facilitano il monitoraggio in tempo reale dei risultati elettrici del Ministero degli Affari Interni 29N"
     },
     {
       "ora": "18:55",
@@ -172,14 +184,14 @@
     {
       "ora": "18:53",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Risultati delle elezioni del 29N in Spagna: ecco come sono distribuiti i 350 seggi del Congresso",
-      "testo": "Risultati delle elezioni del 29N in Spagna: ecco come sono distribuiti i 350 seggi del Congresso El Periódico de España"
+      "titolo": "Risultati delle elezioni del 29N in Spagna: ecco come sono distribuiti e 350 seggi del Congresso",
+      "testo": "Risultati delle elezioni del 29N in Spagna: quali sono le distribuzioni e i 350 secondi del Congresso El Periódico de España"
     },
     {
       "ora": "18:52",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Risultati delle elezioni generali del 2026 in Cantabria: chi vince su 29N e quanti voti ottiene ciascun partito",
-      "testo": "Risultati delle elezioni generali del 2026 in Cantabria: chi vince su 29N e quanti voti ottiene ciascun partito El Periódico de España"
+      "titolo": "Risultati delle elezioni generali del 2026 in Cantabria: chi vince i suoi 29N e quanti voti riceve a partito",
+      "testo": "Risultati delle elezioni generali del 2026 in Cantabria: chi vince il suo 29N e quanti voti riceve sono partito El Periódico de España"
     },
     {
       "ora": "18:52",
@@ -196,8 +208,8 @@
     {
       "ora": "18:51",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "La battaglia per i seggi decisivi, un Congresso frammentato e la mobilitazione dell'elettorato: le chiavi del 29N",
-      "testo": "La battaglia per i seggi decisivi, un Congresso frammentato e la mobilitazione dell'elettorato: le chiavi di 29N RTVE.es"
+      "titolo": "La battaglia per i seggi decisivi, un Congresso frammentato e la mobilitazione dell'ettorato: le chiavi del 29N",
+      "testo": "La battaglia per i seggi decisivi, un Congresso frammentato e la mobilitazione dell'ettorato: le chiavi di 29N RTVE.es"
     },
     {
       "ora": "18:50",
@@ -220,8 +232,8 @@
     {
       "ora": "18:49",
       "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida alle parti e a tutti i secoli",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
+      "titolo": "Elezioni in Spagna dal 29 novembre 2026, guida tutte le parti e tutte le informazioni",
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e a tutti i partiti El Itagnol"
     },
     {
       "ora": "18:48",
@@ -246,18 +258,6 @@
       "tag": "DIRETTA · ITALIA",
       "titolo": "📣🏛️ Elezioni Spagna 2026, risultati e affluenza: diretta 🛑 Politica News 📆 domenica 29 novembre 2026",
       "testo": "📣🏛️ Elezioni Spagna 2026, risultati e affluenza: diretta 🛑 Politica News 📆 domenica 29 novembre 2026 musicletter"
-    },
-    {
-      "ora": "18:46",
-      "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Elezioni 2026, oggi in diretta last minute | Palo",
-      "testo": "Elezioni 2026, oggi in diretta last minute | Partecipazione a RTVE.es"
-    },
-    {
-      "ora": "18:46",
-      "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Conteggio in tempo reale: segui il conteggio delle elezioni generali in diretta",
-      "testo": "Scrutinio in diretta: segui lo spoglio delle elezioni generali in diretta Agenda pubblica"
     }
   ]
 }
