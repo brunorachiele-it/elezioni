@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
+    "ultimo_aggiornamento": "29/11/2026 - 15:00",
+    "stato": "URNE APERTE",
+    "scrutinio_perc": 0.0,
+    "seggi_totali": 350,
+    "maggioranza": 176,
+    "fonte": "Ministerio del Interior (Dati provvisori)"
+  },
+  "affluenza": [
+    { "fascia": "Ore 14:00", "v2026": 45.7, "v2023": 40.48 },
+    { "fascia": "Ore 18:00", "v2026": null, "v2023": 53.13 },
+    { "fascia": "Finale", "v2026": null, "v2023": 66.59 }
+  ],
+  "partiti": [
+    { "sigla": "PP", "nome": "Partido Popular", "blocco": "destra", "colore": "#0056A7", "voti_perc": 0.0, "seggi": 0, "seggi_2023": 137 },
+    { "sigla": "PSOE", "nome": "Partido Socialista Obrero Español", "blocco": "sinistra", "colore": "#E30613", "voti_perc": 0.0, "seggi": 0, "seggi_2023": 121 },
+    { "sigla": "VOX", "nome": "Vox", "blocco": "destra", "colore": "#63BE21", "voti_perc": 0.0, "seggi": 0, "seggi_2023": 33 },
+    { "sigla": "SUMAR", "nome": "Sumar", "blocco": "sinistra", "colore": "#E51C55", "voti_perc": 0.0, "seggi": 0, "seggi_2023": 31 },
+    { "sigla": "ERC", "nome": "Esquerra Republicana de Catalunya", "blocco": "sinistra", "colore": "#FFB232", "voti_perc": 0.0, "seggi": 0, "seggi_2023": 7 },
+    { "sigla": "JUNTS", "nome": "Junts per Catalunya", "blocco": "altri", "colore": "#00C3B2", "voti_perc": 0.0, "seggi": 0, "seggi_2023": 7 },
+    { "sigla": "EH BILDU", "nome": "Euskal Herria Bildu", "blocco": "sinistra", "colore": "#B5CF18", "voti_perc": 0.0, "seggi": 0, "seggi_2023": 6 },
+    { "sigla": "PNV", "nome": "EAJ-PNV", "blocco": "sinistra", "colore": "#008000", "voti_perc": 0.0, "seggi": 0, "seggi_2023": 5 },
+    { "sigla": "ALTRI", "nome": "BNG, CC, UPN e altri", "blocco": "altri", "colore": "#64748b", "voti_perc": 0.0, "seggi": 0, "seggi_2023": 3 }
+  ],
+  "live_blog": [
+    {
+      "ora": "14:05",
+      "tag": "AFFLUENZA UFFICIALE",
+      "titolo": "Boom di partecipazione alle 14:00: tocca il 45,7%",
+      "testo": "Il primo rilevamento ufficiale del Ministerio del Interior segna il 45,7% degli aventi diritto alle urne alle 14:00, il dato più alto della serie storica a quest'ora e in netto aumento rispetto al 40,48% del 2023."
+    },
+    {
+      "ora": "09:00",
+      "tag": "APERTURA URNE",
+      "titolo": "Iniziate le operazioni di voto in tutta la Spagna",
+      "testo": "Seggi aperti nella Spagna peninsulare e alle Baleari (alle 10:00 ora locale alle Canarie). Si vota per eleggere i 350 membri del Congreso de los Diputados e 208 senatori."
+    }
+  ]
+}
