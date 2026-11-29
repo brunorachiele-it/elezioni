@@ -5,7 +5,7 @@
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 20:37"
+    "ultimo_aggiornamento": "29/11/2026 - 20:38"
   },
   "affluenza": [
     {
@@ -109,6 +109,18 @@
   ],
   "live_blog": [
     {
+      "ora": "20:38",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
+      "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
+    },
+    {
+      "ora": "20:38",
+      "tag": "DIRETTA · ITALIA",
+      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle",
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e alle sigle El Itagnol"
+    },
+    {
       "ora": "20:37",
       "tag": "DIRETTA · ANSA",
       "titolo": "Intention poll Spagna, per Tve Popolari-Vox verso la maggioranza assoluta",
@@ -117,20 +129,20 @@
     {
       "ora": "20:37",
       "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
-      "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
-    },
-    {
-      "ora": "20:36",
-      "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
       "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
     },
     {
       "ora": "20:36",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
+      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
+    },
+    {
+      "ora": "20:36",
       "tag": "DIRETTA · ITALIA",
-      "titolo": "Elezioni in Spagna del 29 novembre 2026, guida alle parti e a tutti i secoli",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guida ai partiti e a tutti i secoli El Itagnol"
+      "titolo": "Elezioni in Spagna dal 29 novembre 2026, guida tutte le parti e tutte le informazioni",
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e a tutti i partiti El Itagnol"
     },
     {
       "ora": "20:35",
@@ -154,7 +166,7 @@
       "ora": "20:34",
       "tag": "DIRETTA · ITALIA",
       "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e a tutto e asciutto",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guida a tutti i partiti e tutti i partiti El Itagnol"
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guida a tutte e parti e tutte le parti e parti L'Itagnol"
     },
     {
       "ora": "20:33",
@@ -166,7 +178,7 @@
       "ora": "20:33",
       "tag": "DIRETTA · ITALIA",
       "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e tutte le informazioni",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guida a tutte e parti e tutte le parti e parti L'Itagnol"
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guida a tutti e parti e tutti parti e parti L'Itagnol"
     },
     {
       "ora": "20:32",
@@ -245,18 +257,6 @@
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
       "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
-    },
-    {
-      "ora": "20:26",
-      "tag": "DIRETTA · ITALIA",
-      "titolo": "📣🏛️ Elezioni Spagna 2026, risultati e affluenza: diretta 🛑 Politica News 📆 domenica 29 novembre 2026",
-      "testo": "📣🏛️ Elezioni Spagna 2026, risultati e affluenza: diretta 🛑 Politica News 📆 domenica 29 novembre 2026 musicletter"
-    },
-    {
-      "ora": "20:25",
-      "tag": "DIRETTA · ANSA",
-      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso mancano solo 14,8 punti per tutte le elezioni del 2023"
     }
   ]
 }
