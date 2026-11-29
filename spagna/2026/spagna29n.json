@@ -2,10 +2,10 @@
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 · 29-N",
     "stato": "SPOGLIO IN CORSO",
-    "scrutinio_perc": 78.94,
+    "scrutinio_perc": 80.78,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 22:28"
+    "ultimo_aggiornamento": "29/11/2026 - 22:29"
   },
   "affluenza": [
     {
@@ -32,7 +32,7 @@
       "blocco": "destra",
       "seggi": 133,
       "seggi_2023": 137,
-      "voti_perc": 32.25
+      "voti_perc": 32.3
     },
     {
       "sigla": "PSOE",
@@ -41,7 +41,7 @@
       "blocco": "sinistra",
       "seggi": 117,
       "seggi_2023": 121,
-      "voti_perc": 29.15
+      "voti_perc": 29.12
     },
     {
       "sigla": "VOX",
@@ -50,7 +50,7 @@
       "blocco": "destra",
       "seggi": 51,
       "seggi_2023": 33,
-      "voti_perc": 15.86
+      "voti_perc": 15.89
     },
     {
       "sigla": "F. AMPLIO",
@@ -59,7 +59,7 @@
       "blocco": "sinistra",
       "seggi": 10,
       "seggi_2023": 31,
-      "voti_perc": 4.92
+      "voti_perc": 4.95
     },
     {
       "sigla": "ERC",
@@ -68,7 +68,7 @@
       "blocco": "altro",
       "seggi": 11,
       "seggi_2023": 7,
-      "voti_perc": 3.17
+      "voti_perc": 3.16
     },
     {
       "sigla": "EH BILDU",
@@ -77,7 +77,7 @@
       "blocco": "altro",
       "seggi": 7,
       "seggi_2023": 6,
-      "voti_perc": 2.16
+      "voti_perc": 2.12
     },
     {
       "sigla": "JUNTS",
@@ -86,7 +86,7 @@
       "blocco": "altro",
       "seggi": 5,
       "seggi_2023": 7,
-      "voti_perc": 1.62
+      "voti_perc": 1.61
     },
     {
       "sigla": "PNV",
@@ -95,7 +95,7 @@
       "blocco": "altro",
       "seggi": 3,
       "seggi_2023": 5,
-      "voti_perc": 1.09
+      "voti_perc": 1.07
     },
     {
       "sigla": "ALTRI",
