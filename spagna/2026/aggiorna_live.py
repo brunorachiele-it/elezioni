@@ -33,9 +33,9 @@ def raccogli_notizie():
     return "\n".join(notizie[:30])
 
 def chiama_gemini(client, prompt):
-    modelli = ["gemini-3.8-flash", "gemini-3.8-flash-lite"]
+    modelli = ["gemini-3.8-flash", "gemini-3.8-pro"]
     for modello in modelli:
-        for tentativo in range(1, 3):
+        for tentativo in range(1, 4):
             try:
                 print(f"Chiamata a {modello} (tentativo {tentativo})...")
                 response = client.models.generate_content(
@@ -49,8 +49,8 @@ def chiama_gemini(client, prompt):
                 return response.text
             except Exception as e:
                 print(f"Avviso su {modello}: {e}")
-                if "429" in str(e):
-                    time.sleep(12)
+                if "429" in str(e) or "503" in str(e) or "UNAVAILABLE" in str(e):
+                    time.sleep(10)
                 else:
                     break
     return None
@@ -99,12 +99,16 @@ Restituisci ESCLUSIVAMENTE il JSON completo e valido, senza markdown né testo a
 
     testo_risposta = chiama_gemini(client, prompt)
     if not testo_risposta:
-        print("Quota momentaneamente occupata, salto questo ciclo senza bloccare il workflow.")
+        dati["meta"]["ultimo_aggiornamento"] = data_ora_str
+        with open(JSON_PATH, "w", encoding="utf-8") as f:
+            json.dump(dati, f, ensure_ascii=False, indent=2)
+        print(f"API temporaneamente occupata: orario aggiornato comunque alle {data_ora_str}")
         return
 
     nuovo_json = json.loads(testo_risposta)
 
     if "meta" in nuovo_json and "partiti" in nuovo_json and "affluenza" in nuovo_json:
+        nuovo_json["meta"]["ultimo_aggiornamento"] = data_ora_str
         with open(JSON_PATH, "w", encoding="utf-8") as f:
             json.dump(nuovo_json, f, ensure_ascii=False, indent=2)
         print(f"Aggiornamento completato alle {data_ora_str}")
