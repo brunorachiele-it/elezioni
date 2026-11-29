@@ -2,10 +2,10 @@
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 · 29-N",
     "stato": "RISULTATI DEFINITIVI",
-    "scrutinio_perc": 99.71,
+    "scrutinio_perc": 99.73,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "30/11/2026 - 00:34"
+    "ultimo_aggiornamento": "30/11/2026 - 00:35"
   },
   "affluenza": [
     {
@@ -21,7 +21,7 @@
     {
       "fascia": "Attuale / Finale",
       "v2023": 66.59,
-      "v2026": 79.53
+      "v2026": 79.52
     }
   ],
   "partiti": [
