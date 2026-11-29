@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 18:47",
+    "ultimo_aggiornamento": "29/11/2026 - 18:48",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -109,6 +109,18 @@
     }
   ],
   "live_blog": [
+    {
+      "ora": "18:48",
+      "tag": "DIRETTA · ITALIA",
+      "titolo": "Elezioni Spagna 2026, diretta risultati | Come si vota, sondaggi e seggi per Governo: Feijoo sfida Sanchez",
+      "testo": "Elezioni Spagna 2026, diretta risultati | Come si vota, sondaggi e seggi per Governo: Feijoo sfida Sanchez IlSussidiario.net"
+    },
+    {
+      "ora": "18:48",
+      "tag": "DIRETTA · MINISTERIO / AGENZIE",
+      "titolo": "Resultados Elecciones Generales 2026: consulta el escrutinio en cada Comunidad Autónoma, provincia o municipio",
+      "testo": "Resultados Elecciones Generales 2026: consulta el escrutinio en cada Comunidad Autónoma, provincia o municipio Antena 3 Noticias"
+    },
     {
       "ora": "18:47",
       "tag": "DIRETTA · ITALIA",
