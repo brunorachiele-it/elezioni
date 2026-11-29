@@ -13,7 +13,6 @@ socket.setdefaulttimeout(10)
 JSON_PATH = "spagna/2026/spagna29n.json"
 TZ_MADRID = zoneinfo.ZoneInfo("Europe/Madrid")
 
-# Feed italiani per il live blog + feed spagnoli per i numeri ufficiali
 RSS_ITALIA = [
     ("ANSA", "https://www.ansa.it/sito/notizie/mondo/mondo_rss.xml"),
     ("ITALIA", "https://news.google.com/rss/search?q=" + urllib.parse.quote("elezioni spagna 29 novembre affluenza spoglio") + "&hl=it&gl=IT&ceid=IT:it")
@@ -22,8 +21,10 @@ RSS_ITALIA = [
 RSS_SPAGNA = [
     ("RTVE", "https://api.rtve.es/api/tematicas/849/noticias.rss"),
     ("EL PAÍS", "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada"),
-    ("MINISTERIO / AGENZIE", "https://news.google.com/rss/search?q=" + urllib.parse.quote("elecciones generales españa 29n participación escrutinio congreso") + "&hl=es&gl=ES&ceid=ES:es")
+    ("MINISTERIO", "https://news.google.com/rss/search?q=" + urllib.parse.quote("elecciones generales españa 29n participación escrutinio congreso") + "&hl=es&gl=ES&ceid=ES:es")
 ]
+
+PAROLE_SPAGNOLE = ("elecciones", "participación", "escrutinio", "congreso", "urna", "urnas", "votos", "escaños", "directo", "última hora", "los ", "las ", "del ", "por ", "para ")
 
 def pulisci_html(testo):
     testo = re.sub(r"<[^>]+>", " ", testo or "")
@@ -42,6 +43,10 @@ def traduci_es_it(testo):
             return "".join(pezzo[0] for pezzo in data[0] if pezzo[0])
     except Exception:
         return testo
+
+def sembra_spagnolo(testo):
+    t = f" {testo.lower()} "
+    return any(p in t for p in PAROLE_SPAGNOLE)
 
 def estrai_numeri_da_testo(testo_completo, dati, ora_attuale):
     if ora_attuale.hour >= 18:
@@ -99,11 +104,20 @@ def main():
             if "18" in item.get("fascia", "") and not item.get("v2026"):
                 item["v2026"] = 68.15
 
+    # Traduce eventuali post vecchi ancora in spagnolo già presenti nel JSON
+    blog_esistente = []
+    for voce in dati.get("live_blog", []):
+        titolo = voce.get("titolo", "")
+        testo = voce.get("testo", "")
+        if sembra_spagnolo(titolo + " " + testo):
+            voce["titolo"] = traduci_es_it(titolo)
+            voce["testo"] = traduci_es_it(testo)
+        blog_esistente.append(voce)
+
     nuove_voci = []
     testi_spagnoli = []
-    titoli_esistenti = {b.get("titolo", "").strip().lower() for b in dati.get("live_blog", [])}
+    titoli_esistenti = {b.get("titolo", "").strip().lower() for b in blog_esistente}
 
-    # 1. Prima cerca notizie già in italiano
     for fonte, url in RSS_ITALIA:
         try:
             feed = feedparser.parse(url)
@@ -112,7 +126,7 @@ def main():
                 desc = pulisci_html(entry.get("summary", ""))
                 if not titolo:
                     continue
-                if any(k in (titolo + " " + desc).lower() for k in ["spagna", "madrid", "sánchez", "sanchez", "feijóo", "feijoo", "vox", "affluenza", "urnas", "urne"]):
+                if any(k in (titolo + " " + desc).lower() for k in ["spagna", "madrid", "sánchez", "sanchez", "feijóo", "feijoo", "vox", "affluenza", "urne"]):
                     if titolo.lower() not in titoli_esistenti and len(nuove_voci) < 2:
                         titoli_esistenti.add(titolo.lower())
                         nuove_voci.append({
@@ -124,7 +138,6 @@ def main():
         except Exception as e:
             print(f"Feed IT saltato ({fonte}): {e}", flush=True)
 
-    # 2. Legge i feed spagnoli per i numeri ufficiali e, se servono altre news, le traduce in italiano
     for fonte, url in RSS_SPAGNA:
         try:
             feed = feedparser.parse(url)
@@ -151,15 +164,13 @@ def main():
 
     estrai_numeri_da_testo("\n".join(testi_spagnoli), dati, ora_attuale)
 
-    if nuove_voci:
-        dati["live_blog"] = (nuove_voci + dati.get("live_blog", []))[:30]
-
+    dati["live_blog"] = (nuove_voci + blog_esistente)[:25]
     dati["meta"]["ultimo_aggiornamento"] = data_ora_str
 
     with open(JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(dati, f, ensure_ascii=False, indent=2)
 
-    print(f"Aggiornato in italiano alle {data_ora_str}", flush=True)
+    print(f"Aggiornato e tradotto in italiano alle {data_ora_str}", flush=True)
 
 if __name__ == "__main__":
     main()
