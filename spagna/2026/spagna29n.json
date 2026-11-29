@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 19:07",
+    "ultimo_aggiornamento": "29/11/2026 - 19:08",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -110,10 +110,22 @@
   ],
   "live_blog": [
     {
-      "ora": "19:07",
+      "ora": "19:08",
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
       "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
+    },
+    {
+      "ora": "19:08",
+      "tag": "DIRETTA · EL PAÍS",
+      "titolo": "Le lunghe file ai seggi elettorali fin dalla prima ora segnano la giornata di questo 29-N",
+      "testo": "Tutti i candidati alla presidenza del governo hanno già votato alle urne. Il primo è stato Pedro Sánchez e l'ultimo, Santiago Abascal"
+    },
+    {
+      "ora": "19:07",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
+      "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
     },
     {
       "ora": "19:07",
@@ -125,7 +137,7 @@
       "ora": "19:06",
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
-      "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
+      "testo": "Adesso mancano solo 14,8 punti in tempo per tutte le elezioni del 2023"
     },
     {
       "ora": "19:06",
@@ -143,7 +155,7 @@
       "ora": "19:05",
       "tag": "DIRETTA · ITALIA",
       "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e a tutto e asciutto",
-      "testo": "Elezioni in Spagna del 29 novembre 2026, guida ai partiti e a tutti i partiti El Itagnol"
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guida a tutti i partiti e tutti i partiti El Itagnol"
     },
     {
       "ora": "19:04",
@@ -191,7 +203,7 @@
       "ora": "19:00",
       "tag": "DIRETTA · ITALIA",
       "titolo": "Elezioni in Spagna del 29 novembre 2026, guida tutte le parti e tutte le informazioni",
-      "testo": "Elezioni in Spagna dal 29 novembre 2026, guidate a tutti e parti e tutti parti e parti L'Itagnol"
+      "testo": "Elezioni in Spagna del 29 novembre 2026, guidati a tutti e parti e tutti parti e parti L'Itagnol"
     },
     {
       "ora": "18:59",
@@ -245,19 +257,7 @@
       "ora": "18:53",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
       "titolo": "Risultati delle elezioni del 29N in Spagna: ecco come sono distribuiti e 350 seggi del Congresso",
-      "testo": "Risultati delle elezioni del 29N in Spagna: quali sono le distribuzioni ed i 350 secondi del Congresso El Periódico de España"
-    },
-    {
-      "ora": "18:52",
-      "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Risultati delle elezioni generali del 2026 in Cantabria: chi vince i suoi 29N e quanti voti riceve a partito",
-      "testo": "Risultati delle elezioni generali del 2026 in Cantabria: chi vince il suo 29N e quanti voti riceve sono partito El Periódico de España"
-    },
-    {
-      "ora": "18:52",
-      "tag": "DIRETTA · MINISTERIO / AGENZIE",
-      "titolo": "Dieci numeri per seguire lo scrutinio delle elezioni di questo 29-N",
-      "testo": "Dieci numeri per seguire lo scrutinio delle elezioni di questo 29-N EL PAÍS"
+      "testo": "Risultati delle elezioni del 29N in Spagna: quali sono le distribuzioni e i 350 secondi del Congresso El Periódico de España"
     }
   ]
 }
