@@ -18,7 +18,7 @@ URL_RTVE_LIVE = "https://resultados-elecciones.rtve.es/generales/2026/congreso"
 RSS_SPAGNA = [
     "https://api.rtve.es/api/tematicas/849/noticias.rss",
     "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada",
-    "https://news.google.com/rss/search?q=" + urllib.parse.quote("elecciones generales 29n sondeo sigma dos rtve escrutinio escaños") + "&hl=es&gl=ES&ceid=ES:es"
+    "https://news.google.com/rss/search?q=" + urllib.parse.quote("elecciones generales 29n escrutinio escaños psoe pp vox sumar") + "&hl=es&gl=ES&ceid=ES:es"
 ]
 
 MAPPA_PARTITI = {
@@ -41,7 +41,7 @@ def scarica_pagina(url):
     try:
         req = urllib.request.Request(
             url,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; BrunoRachieleBot/1.0)"}
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
         )
         with urllib.request.urlopen(req, timeout=10) as resp:
             return resp.read().decode("utf-8", errors="ignore")
@@ -49,32 +49,43 @@ def scarica_pagina(url):
         print(f"Errore download {url}: {e}", flush=True)
         return ""
 
-def estrai_seggi_da_testo(testo, dati, usa_media_forchetta=False):
+def estrai_exit_poll(testo, dati):
     aggiornato = False
     for p in dati.get("partiti", []):
         sigla = p.get("sigla", "").upper()
         if sigla not in MAPPA_PARTITI:
             continue
         pat = MAPPA_PARTITI[sigla]
-
-        # Se exit poll, cerca prima forchette tipo "PP (145-150)" o "PP 145-150"
-        if usa_media_forchetta:
-            m_range = re.search(pat + r"[^0-9]{0,25}(\d{1,3})\s*[-–]\s*(\d{1,3})", testo, re.IGNORECASE)
-            if m_range:
-                s1, s2 = int(m_range.group(1)), int(m_range.group(2))
-                if 0 <= s1 <= 220 and 0 <= s2 <= 220:
-                    p["seggi"] = round((s1 + s2) / 2)
-                    aggiornato = True
-                    continue
-
-        # Dato singolo (es. "PP 145 escaños" o tabella scrutinio)
-        m_sing = re.search(pat + r"[^0-9]{0,25}(\d{1,3})(?!\s*[\.,]\d)", testo, re.IGNORECASE)
-        if m_sing:
-            val = int(m_sing.group(1))
-            if 0 <= val <= 220:
-                p["seggi"] = val
+        # Cerca solo forchette esplicite tipo "PP 145-150" o "PSOE (115-120)"
+        m_range = re.search(pat + r"[^0-9]{0,20}(\d{1,3})\s*[-–]\s*(\d{1,3})", testo, re.IGNORECASE)
+        if m_range:
+            s1, s2 = int(m_range.group(1)), int(m_range.group(2))
+            if 0 <= s1 <= 210 and 0 <= s2 <= 210 and abs(s1 - s2) <= 25:
+                p["seggi"] = round((s1 + s2) / 2)
                 aggiornato = True
     return aggiornato
+
+def estrai_scrutinio_reale(testo_rtve, testo_rss, dati):
+    fonte = f"{testo_rtve}\n{testo_rss}"
+    for p in dati.get("partiti", []):
+        sigla = p.get("sigla", "").upper()
+        if sigla not in MAPPA_PARTITI:
+            continue
+        pat = MAPPA_PARTITI[sigla]
+
+        # 1. Cerca nel testo esplicito "SIGLA ... N escaños / diputados" (escludendo 176 maggioranza)
+        m_esc = re.search(pat + r"[^0-9\.]{0,25}(\d{1,3})\s*(?:esca[nñ]os|diputados)", fonte, re.IGNORECASE)
+        if m_esc:
+            val = int(m_esc.group(1))
+            if 0 <= val <= 210:
+                p["seggi"] = val
+
+        # 2. Cerca la percentuale voti "SIGLA ... XX,XX %"
+        m_voti = re.search(pat + r"[^%\d]{0,35}(\d{1,2}[,\.]\d{1,2})\s*%", fonte, re.IGNORECASE)
+        if m_voti:
+            v = float(m_voti.group(1).replace(",", "."))
+            if 0.1 <= v <= 60.0:
+                p["voti_perc"] = v
 
 def main():
     with open(JSON_PATH, "r", encoding="utf-8") as f:
@@ -90,7 +101,7 @@ def main():
     for url in RSS_SPAGNA:
         try:
             feed = feedparser.parse(url)
-            for entry in feed.entries[:12]:
+            for entry in feed.entries[:15]:
                 t = pulisci_html(entry.get("title", ""))
                 d = pulisci_html(entry.get("summary", ""))
                 if t:
@@ -101,45 +112,31 @@ def main():
     testo_rss_unico = "\n".join(testi_rss)
     fonte_totale = f"{testo_rtve}\n{testo_rss_unico}"
 
-    # 1. Controlla percentuale di scrutinio reale su RTVE
+    # 1. Controlla percentuale di scrutinio reale (escrutado)
     scrutinio_reale = 0.0
-    m_scrut = re.search(r"escrutad[oa]\s*(?:el\s*)?(\d{1,3}[,\.]\d{1,2})\s*%", testo_rtve, re.IGNORECASE)
+    m_scrut = re.search(r"escrutad[oa]\s*(?:el\s*)?(\d{1,3}[,\.]\d{1,2})\s*%", fonte_totale, re.IGNORECASE)
     if not m_scrut:
-        m_scrut = re.search(r"(\d{1,3}[,\.]\d{1,2})\s*%\s*escrutad[oa]", testo_rtve, re.IGNORECASE)
+        m_scrut = re.search(r"(\d{1,3}[,\.]\d{1,2})\s*%\s*escrutad[oa]", fonte_totale, re.IGNORECASE)
     if m_scrut:
         scrutinio_reale = float(m_scrut.group(1).replace(",", "."))
 
-    # 2. FASE A: Exit Poll / Proiezioni se scrutinio reale è ancora 0%
+    # 2. FASE A: Exit Poll se scrutinio ancora a 0%
     if scrutinio_reale == 0.0 and ora_attuale.hour >= 20:
-        dati["meta"]["scrutinio_perc"] = 0.0
-        # Filtra solo frasi che parlano di sondeo / encuesta / Sigma Dos / GAD3
         frasi_exit = [
             riga for riga in testo_rss_unico.split("\n")
             if re.search(r"sondeo|encuesta|sigma\s*dos|gad3|pie\s*de\s*urna", riga, re.IGNORECASE)
         ]
-        if frasi_exit:
-            if estrai_seggi_da_testo("\n".join(frasi_exit), dati, usa_media_forchetta=True):
-                dati["meta"]["stato"] = "PROIEZIONI / EXIT POLL"
+        if frasi_exit and estrai_exit_poll("\n".join(frasi_exit), dati):
+            dati["meta"]["stato"] = "PROIEZIONI / EXIT POLL"
 
-    # 3. FASE B: Scrutinio Reale appena escrutado > 0% (sovrascrive gli exit poll)
+    # 3. FASE B: Scrutinio Reale appena escrutado > 0%
     elif scrutinio_reale > 0.0:
         dati["meta"]["scrutinio_perc"] = scrutinio_reale
         dati["meta"]["stato"] = "RISULTATI DEFINITIVI" if scrutinio_reale >= 99.0 else "SPOGLIO IN CORSO"
-
-        # Estrae seggi e % voti reali solo dalla pagina RTVE (ignorando i vecchi exit poll RSS)
-        estrai_seggi_da_testo(testo_rtve, dati, usa_media_forchetta=False)
-
-        for p in dati.get("partiti", []):
-            sigla = p.get("sigla", "").upper()
-            if sigla in MAPPA_PARTITI:
-                m_voti = re.search(MAPPA_PARTITI[sigla] + r"[^%\d]{0,35}(\d{1,2}[,\.]\d{1,2})\s*%", testo_rtve, re.IGNORECASE)
-                if m_voti:
-                    v = float(m_voti.group(1).replace(",", "."))
-                    if 0.1 <= v <= 60.0:
-                        p["voti_perc"] = v
+        estrai_scrutinio_reale(testo_rtve, testo_rss_unico, dati)
 
         # Affluenza Finale durante lo spoglio
-        m_fin = re.search(r"participaci[oó]n[^%\d]{0,40}(\d{2}[,\.]\d{1,2})\s*%", testo_rtve, re.IGNORECASE)
+        m_fin = re.search(r"participaci[oó]n[^%\d]{0,40}(\d{2}[,\.]\d{1,2})\s*%", fonte_totale, re.IGNORECASE)
         if m_fin:
             val_fin = float(m_fin.group(1).replace(",", "."))
             if 55.0 <= val_fin <= 85.0:
