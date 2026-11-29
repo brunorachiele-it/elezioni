@@ -2,10 +2,10 @@
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 · 29-N",
     "stato": "SPOGLIO IN CORSO",
-    "scrutinio_perc": 91.7,
+    "scrutinio_perc": 92.55,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 22:57"
+    "ultimo_aggiornamento": "29/11/2026 - 22:58"
   },
   "affluenza": [
     {
@@ -30,9 +30,9 @@
       "nome": "Partido Popular",
       "colore": "#0055A5",
       "blocco": "destra",
-      "seggi": 132,
+      "seggi": 133,
       "seggi_2023": 137,
-      "voti_perc": 32.49
+      "voti_perc": 32.5
     },
     {
       "sigla": "PSOE",
@@ -41,16 +41,16 @@
       "blocco": "sinistra",
       "seggi": 115,
       "seggi_2023": 121,
-      "voti_perc": 28.94
+      "voti_perc": 28.92
     },
     {
       "sigla": "VOX",
       "nome": "Vox",
       "colore": "#5BB51C",
       "blocco": "destra",
-      "seggi": 53,
+      "seggi": 52,
       "seggi_2023": 33,
-      "voti_perc": 16.01
+      "voti_perc": 16.02
     },
     {
       "sigla": "F. AMPLIO",
@@ -59,7 +59,7 @@
       "blocco": "sinistra",
       "seggi": 11,
       "seggi_2023": 31,
-      "voti_perc": 5.07
+      "voti_perc": 5.08
     },
     {
       "sigla": "ERC",
@@ -77,7 +77,7 @@
       "blocco": "altro",
       "seggi": 7,
       "seggi_2023": 6,
-      "voti_perc": 1.94
+      "voti_perc": 1.93
     },
     {
       "sigla": "JUNTS",
@@ -95,7 +95,7 @@
       "blocco": "altro",
       "seggi": 3,
       "seggi_2023": 5,
-      "voti_perc": 0.97
+      "voti_perc": 0.96
     },
     {
       "sigla": "ALTRI",
