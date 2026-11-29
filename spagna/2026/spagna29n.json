@@ -5,7 +5,7 @@
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 19:44"
+    "ultimo_aggiornamento": "29/11/2026 - 19:45"
   },
   "affluenza": [
     {
@@ -109,10 +109,22 @@
   ],
   "live_blog": [
     {
-      "ora": "19:44",
+      "ora": "19:45",
       "tag": "DIRETTA · ANSA",
       "titolo": "In Spagna alle 18 affluenza al 68%, record storico",
       "testo": "È di oltre 14,8 punti superiore alle elezioni del 2023 alla stessa ora"
+    },
+    {
+      "ora": "19:45",
+      "tag": "DIRETTA · ITALIA",
+      "titolo": "Spagna al voto, affluenza al 45,5%. Sanchez: \"Mobilitazione storica\". Feijóo: \"Votate senza paura\"",
+      "testo": "Spagna al voto, affluenza al 45,5%. Sanchez: \"Mobilitazione storica\". Feijóo: \"Votate senza paura\" Agenzia Dire"
+    },
+    {
+      "ora": "19:44",
+      "tag": "DIRETTA · ANSA",
+      "titolo": "In Spagna alle 18 l'affluenza al 68%, record storico",
+      "testo": "Adesso solo 14,8 punti in più rispetto alle elezioni del 2023"
     },
     {
       "ora": "19:44",
