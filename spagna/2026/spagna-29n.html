@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Diretta Elezioni Spagna 29-N — brunorachiele.it</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --live: #dc2626;
+      --accent: #1d4ed8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 12px;
+    }
+    .br-wrap { max-width: 860px; margin: 0 auto; }
+
+    /* Header Live */
+    .live-header {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .live-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--live);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      animation: pulse 1.3s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+    .update-time { font-size: 12px; color: #94a3b8; font-weight: 600; }
+    .scrutinio-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      width: 100%; height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #2563eb);
+      transition: width 0.6s ease;
+    }
+
+    /* Card Sezioni */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+
+    /* Termometro Maggioranza */
+    .blocchi-bar {
+      display: flex;
+      height: 34px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #e2e8f0;
+      position: relative;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .blocco-seg {
+      display: flex; align-items: center; justify-content: center;
+      transition: width 0.6s ease;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .maj-line {
+      position: absolute;
+      left: 50%; top: 0; bottom: 0;
+      width: 2px;
+      background: #0f172a;
+      z-index: 3;
+    }
+    .blocchi-legend {
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: var(--muted); font-weight: 700;
+      margin-top: 6px;
+    }
+
+    /* Grid Grafici */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .chart-box { position: relative; width: 100%; height: 240px; }
+    .emiciclo-center {
+      position: absolute;
+      bottom: 18px; left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+    }
+    .emiciclo-center strong { display: block; font-size: 26px; line-height: 1; }
+    .emiciclo-center span { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    /* Tabella Risultati */
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
+    th {
+      text-align: left; font-size: 11px; text-transform: uppercase;
+      color: var(--muted); border-bottom: 2px solid var(--border); padding: 8px 6px;
+    }
+    td { padding: 9px 6px; border-bottom: 1px solid var(--border); font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .party-dot {
+      display: inline-block; width: 10px; height: 10px;
+      border-radius: 50%; margin-right: 7px;
+    }
+    .diff-pos { color: #16a34a; font-size: 12px; }
+    .diff-neg { color: #dc2626; font-size: 12px; }
+
+    /* Live Blog Feed */
+    .feed-item {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 14px 14px;
+      margin-left: 6px;
+      position: relative;
+    }
+    .feed-item::before {
+      content: "";
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: absolute;
+      left: -6.5px; top: 6px;
+    }
+    .feed-meta {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 4px;
+    }
+    .feed-ora { font-weight: 800; font-size: 13px; color: var(--accent); }
+    .feed-tag {
+      font-size: 10px; font-weight: 800;
+      background: #dbeafe; color: #1e40af;
+      padding: 2px 7px; border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .feed-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .feed-text { font-size: 13.5px; color: #334155; }
+
+    .watermark {
+      text-align: right;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+<div class="br-wrap">
+
+  <!-- BARRA STATO LIVE -->
+  <div class="live-header">
+    <div class="live-top">
+      <span class="badge-live"><span class="dot"></span> <span id="stato-label">IN DIRETTA</span></span>
+      <span class="update-time" id="agg-label">Caricamento dati...</span>
+    </div>
+    <div class="scrutinio-row">
+      <span>Avanzamento scrutinio (Congreso)</span>
+      <span id="scrutinio-perc">0,0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="scrutinio-bar"></div>
+    </div>
+  </div>
+
+  <!-- TERMOMETRO BLOCCHI (MAGGIORANZA 176) -->
+  <div class="card">
+    <div class="card-title">
+      <span>Termometro Maggioranza (Soglia 176 seggi)</span>
+    </div>
+    <div class="card-sub">Confronto tra blocco Centrodestra (PP + Vox) e blocco Progressista/Alleati parlamentari</div>
+    <div class="blocchi-bar">
+      <div class="maj-line" title="Maggioranza assoluta: 176 seggi"></div>
+      <div class="blocco-seg" id="bar-destra" style="background:#0056A7; width:0%;"></div>
+      <div class="blocco-seg" id="bar-altri" style="background:#94a3b8; width:0%;"></div>
+      <div class="blocco-seg" id="bar-sinistra" style="background:#E30613; width:0%;"></div>
+    </div>
+    <div class="blocchi-legend">
+      <span id="leg-destra">PP + Vox: 0 seggi</span>
+      <span>▲ Maggioranza: 176</span>
+      <span id="leg-sinistra">PSOE + Sumar + Alleati: 0 seggi</span>
+    </div>
+  </div>
+
+  <!-- EMICICLO + AFFLUENZA -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Emiciclo Congreso (350 seggi)</div>
+      <div class="card-sub">Distribuzione provvisoria dei seggi in tempo reale</div>
+      <div class="chart-box">
+        <canvas id="chartEmiciclo"></canvas>
+        <div class="emiciclo-center">
+          <strong id="tot-seggi-label">0</strong>
+          <span>SU 350 SEGGI</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Affluenza alle urne (%)</div>
+      <div class="card-sub">Confronto rilevamenti 29-N 2026 vs 23-J 2023</div>
+      <div class="chart-box">
+        <canvas id="chartAffluenza"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABELLA DETTAGLIO PARTITI -->
+  <div class="card">
+    <div class="card-title">Risultati per Partito (Congreso de los Diputados)</div>
+    <div class="card-sub">Voti percentuali, seggi assegnati e variazione rispetto alle elezioni del 2023</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Partito</th>
+          <th class="num">Voti %</th>
+          <th class="num">Seggi 2026</th>
+          <th class="num">vs 2023</th>
+        </tr>
+      </thead>
+      <tbody id="tabella-partiti"></tbody>
+    </table>
+    <div class="watermark" id="fonte-label">Elaborazione brunorachiele.it</div>
+  </div>
+
+  <!-- LIVE BLOG CRONOLOGICO -->
+  <div class="card">
+    <div class="card-title">Live Blog — Cronaca in tempo reale</div>
+    <div class="card-sub">Aggiornamenti automatici da Madrid e dalle circoscrizioni spagnole</div>
+    <div id="live-feed-container"></div>
+  </div>
+
+</div>
+
+<script>
+  const DATA_URL = "spagna29n.json";
+  let emicicloChart = null;
+  let affluenzaChart = null;
+
+  function fmt(num) {
+    return Number(num).toFixed(2).replace(".", ",");
+  }
+
+  async function caricaDati() {
+    try {
+      const res = await fetch(DATA_URL + "?t=" + Date.now());
+      if (!res.ok) return;
+      const d = await res.json();
+
+      // Header
+      document.getElementById("stato-label").textContent = d.meta.stato;
+      document.getElementById("agg-label").textContent = "Aggiornato: " + d.meta.ultimo_aggiornamento;
+      document.getElementById("scrutinio-perc").textContent = fmt(d.meta.scrutinio_perc) + "%";
+      document.getElementById("scrutinio-bar").style.width = Math.min(100, d.meta.scrutinio_perc) + "%";
+      document.getElementById("fonte-label").textContent = "Fonte: " + d.meta.fonte + " | Elaborazione brunorachiele.it";
+
+      // Calcolo Blocchi
+      let destra = 0, sinistra = 0, altri = 0, totSeggi = 0;
+      d.partiti.forEach(p => {
+        totSeggi += p.seggi;
+        if (p.blocco === "destra") destra += p.seggi;
+        else if (p.blocco === "sinistra") sinistra += p.seggi;
+        else altri += p.seggi;
+      });
+
+      document.getElementById("tot-seggi-label").textContent = totSeggi;
+      document.getElementById("bar-destra").style.width = ((destra / 350) * 100) + "%";
+      document.getElementById("bar-destra").textContent = destra > 15 ? destra : "";
+      document.getElementById("bar-altri").style.width = ((altri / 350) * 100) + "%";
+      document.getElementById("bar-sinistra").style.width = ((sinistra / 350) * 100) + "%";
+      document.getElementById("bar-sinistra").textContent = sinistra > 15 ? sinistra : "";
+
+      document.getElementById("leg-destra").textContent = `PP + Vox: ${destra} seggi`;
+      document.getElementById("leg-sinistra").textContent = `PSOE + Sumar + Alleati: ${sinistra} seggi`;
+
+      // Emiciclo Chart
+      const nonAssegnati = Math.max(0, 350 - totSeggi);
+      const labelsEmi = d.partiti.map(p => p.sigla).concat(nonAssegnati > 0 ? ["Da assegnare"] : []);
+      const dataEmi = d.partiti.map(p => p.seggi).concat(nonAssegnati > 0 ? [nonAssegnati] : []);
+      const colorsEmi = d.partiti.map(p => p.colore).concat(nonAssegnati > 0 ? ["#e2e8f0"] : []);
+
+      if (!emicicloChart) {
+        emicicloChart = new Chart(document.getElementById("chartEmiciclo"), {
+          type: "doughnut",
+          data: { labels: labelsEmi, datasets: [{ data: dataEmi, backgroundColor: colorsEmi, borderWidth: 1 }] },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            rotation: -90, circumference: 180, cutout: "62%",
+            plugins: { legend: { display: false } }
+          }
+        });
+      } else {
+        emicicloChart.data.labels = labelsEmi;
+        emicicloChart.data.datasets[0].data = dataEmi;
+        emicicloChart.data.datasets[0].backgroundColor = colorsEmi;
+        emicicloChart.update();
+      }
+
+      // Affluenza Chart
+      const labelsAff = d.affluenza.map(a => a.fascia);
+      const d2026 = d.affluenza.map(a => a.v2026);
+      const d2023 = d.affluenza.map(a => a.v2023);
+
+      if (!affluenzaChart) {
+        affluenzaChart = new Chart(document.getElementById("chartAffluenza"), {
+          type: "bar",
+          data: {
+            labels: labelsAff,
+            datasets: [
+              { label: "29-N 2026", data: d2026, backgroundColor: "#1d4ed8", borderRadius: 6 },
+              { label: "23-J 2023", data: d2023, backgroundColor: "#94a3b8", borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, max: 85 } },
+            plugins: { legend: { position: "bottom" } }
+          }
+        });
+      } else {
+        affluenzaChart.data.datasets[0].data = d2026;
+        affluenzaChart.update();
+      }
+
+      // Tabella Partiti
+      const tbody = document.getElementById("tabella-partiti");
+      tbody.innerHTML = d.partiti.map(p => {
+        const diff = p.seggi - p.seggi_2023;
+        const diffStr = totSeggi === 0 ? "—" : (diff > 0 ? `<span class="diff-pos">+${diff}</span>` : (diff < 0 ? `<span class="diff-neg">${diff}</span>` : "0"));
+        return `
+          <tr>
+            <td><span class="party-dot" style="background:${p.colore}"></span><strong>${p.sigla}</strong> <span style="color:#64748b;font-weight:400;font-size:12px;">(${p.nome})</span></td>
+            <td class="num">${fmt(p.voti_perc)}%</td>
+            <td class="num"><strong>${p.seggi}</strong></td>
+            <td class="num">${diffStr}</td>
+          </tr>
+        `;
+      }).join("");
+
+      // Live Blog Feed
+      const feedBox = document.getElementById("live-feed-container");
+      feedBox.innerHTML = d.live_blog.map(item => `
+        <div class="feed-item">
+          <div class="feed-meta">
+            <span class="feed-ora">${item.ora}</span>
+            <span class="feed-tag">${item.tag}</span>
+          </div>
+          <div class="feed-title">${item.titolo}</div>
+          <div class="feed-text">${item.testo}</div>
+        </div>
+      `).join("");
+
+    } catch (err) {
+      console.error("Errore aggiornamento live:", err);
+    }
+  }
+
+  caricaDati();
+  setInterval(caricaDati, 45000);
+</script>
+</body>
+</html>
