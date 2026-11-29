@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 (29-N) — Diretta Dati",
-    "ultimo_aggiornamento": "29/11/2026 - 18:52",
+    "ultimo_aggiornamento": "29/11/2026 - 18:53",
     "stato": "URNE APERTE",
     "scrutinio_perc": 0.0,
     "seggi_totali": 350,
@@ -109,6 +109,12 @@
     }
   ],
   "live_blog": [
+    {
+      "ora": "18:53",
+      "tag": "DIRETTA · MINISTERIO / AGENZIE",
+      "titolo": "Resultados de las elecciones 29N en España: así se reparten los 350 escaños del Congreso",
+      "testo": "Resultados de las elecciones 29N en España: así se reparten los 350 escaños del Congreso El Periódico de España"
+    },
     {
       "ora": "18:52",
       "tag": "DIRETTA · MINISTERIO / AGENZIE",
