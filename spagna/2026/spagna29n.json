@@ -2,10 +2,10 @@
   "meta": {
     "titolo": "Elezioni Generali Spagna 2026 · 29-N",
     "stato": "SPOGLIO IN CORSO",
-    "scrutinio_perc": 89.0,
+    "scrutinio_perc": 89.97,
     "seggi_totali": 350,
     "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "29/11/2026 - 22:49"
+    "ultimo_aggiornamento": "29/11/2026 - 22:50"
   },
   "affluenza": [
     {
@@ -21,7 +21,7 @@
     {
       "fascia": "Attuale / Finale",
       "v2023": 66.59,
-      "v2026": 79.6
+      "v2026": 79.59
     }
   ],
   "partiti": [
@@ -32,14 +32,14 @@
       "blocco": "destra",
       "seggi": 132,
       "seggi_2023": 137,
-      "voti_perc": 32.46
+      "voti_perc": 32.47
     },
     {
       "sigla": "PSOE",
       "nome": "Partido Socialista Obrero Español",
       "colore": "#E30613",
       "blocco": "sinistra",
-      "seggi": 117,
+      "seggi": 116,
       "seggi_2023": 121,
       "voti_perc": 28.97
     },
@@ -57,9 +57,9 @@
       "nome": "Frente Amplio (ex Sumar)",
       "colore": "#E51C55",
       "blocco": "sinistra",
-      "seggi": 10,
+      "seggi": 11,
       "seggi_2023": 31,
-      "voti_perc": 5.05
+      "voti_perc": 5.06
     },
     {
       "sigla": "ERC",
@@ -77,7 +77,7 @@
       "blocco": "altro",
       "seggi": 7,
       "seggi_2023": 6,
-      "voti_perc": 1.98
+      "voti_perc": 1.96
     },
     {
       "sigla": "JUNTS",
@@ -95,7 +95,7 @@
       "blocco": "altro",
       "seggi": 3,
       "seggi_2023": 5,
-      "voti_perc": 0.99
+      "voti_perc": 0.98
     },
     {
       "sigla": "ALTRI",
