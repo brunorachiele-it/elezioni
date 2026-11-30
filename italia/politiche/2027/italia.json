@@ -1,1 +1,70 @@
 
+{
+  "meta": {
+    "titolo": "Elezioni Politiche Italia",
+    "stato": "SPOGLIO LIVE",
+    "ultimo_aggiornamento": "16:45",
+    "sezioni_scrutinate_camera": 38420,
+    "sezioni_totali_camera": 61591,
+    "sezioni_scrutinate_senato": 36110,
+    "sezioni_totali_senato": 61591
+  },
+  "affluenza": [
+    { "fascia": "Dom 12:00", "v2022": 19.21, "v_attuale": 20.45 },
+    { "fascia": "Dom 19:00", "v2022": 51.16, "v_attuale": 53.10 },
+    { "fascia": "Dom 23:00", "v2022": 63.91, "v_attuale": 65.80 },
+    { "fascia": "Lun 15:00", "v2022": 63.91, "v_attuale": 68.40 }
+  ],
+  "camera": {
+    "seggi_totali": 400,
+    "maggioranza": 201,
+    "partiti": [
+      { "sigla": "FdI", "nome": "Fratelli d'Italia", "colore": "#003366", "coalizione": "cdx", "voti": 5120400, "perc": 28.4, "seggi": 128, "seggi_2022": 119 },
+      { "sigla": "PD", "nome": "Partito Democratico", "colore": "#E30613", "coalizione": "csx", "voti": 4146800, "perc": 23.0, "seggi": 94, "seggi_2022": 69 },
+      { "sigla": "M5S", "nome": "Movimento 5 Stelle", "colore": "#F59E0B", "coalizione": "altro", "voti": 2434400, "perc": 13.5, "seggi": 46, "seggi_2022": 52 },
+      { "sigla": "FI", "nome": "Forza Italia", "colore": "#0088CC", "coalizione": "cdx", "voti": 1766900, "perc": 9.8, "seggi": 44, "seggi_2022": 45 },
+      { "sigla": "LEGA", "nome": "Lega", "colore": "#008037", "coalizione": "cdx", "voti": 1532500, "perc": 8.5, "seggi": 38, "seggi_2022": 66 },
+      { "sigla": "AVS", "nome": "Alleanza Verdi e Sinistra", "colore": "#16A34A", "coalizione": "csx", "voti": 1189900, "perc": 6.6, "seggi": 22, "seggi_2022": 12 },
+      { "sigla": "AZ", "nome": "Azione", "colore": "#2563EB", "coalizione": "terzo", "voti": 757200, "perc": 4.2, "seggi": 14, "seggi_2022": 21 },
+      { "sigla": "IV", "nome": "Italia Viva", "colore": "#D946EF", "coalizione": "terzo", "voti": 540800, "perc": 3.0, "seggi": 8, "seggi_2022": 9 },
+      { "sigla": "ALTRI", "nome": "Noi Moderati, +Europa, SVP", "colore": "#64748B", "coalizione": "altro", "voti": 540800, "perc": 3.0, "seggi": 6, "seggi_2022": 7 }
+    ]
+  },
+  "senato": {
+    "seggi_totali": 200,
+    "maggioranza": 101,
+    "partiti": [
+      { "sigla": "FdI", "nome": "Fratelli d'Italia", "colore": "#003366", "coalizione": "cdx", "voti": 4890100, "perc": 28.2, "seggi": 66, "seggi_2022": 65 },
+      { "sigla": "PD", "nome": "Partito Democratico", "colore": "#E30613", "coalizione": "csx", "voti": 3988400, "perc": 23.0, "seggi": 48, "seggi_2022": 40 },
+      { "sigla": "M5S", "nome": "Movimento 5 Stelle", "colore": "#F59E0B", "coalizione": "altro", "voti": 2323600, "perc": 13.4, "seggi": 22, "seggi_2022": 28 },
+      { "sigla": "FI", "nome": "Forza Italia", "colore": "#0088CC", "coalizione": "cdx", "voti": 1716700, "perc": 9.9, "seggi": 22, "seggi_2022": 18 },
+      { "sigla": "LEGA", "nome": "Lega", "colore": "#008037", "coalizione": "cdx", "voti": 1491200, "perc": 8.6, "seggi": 20, "seggi_2022": 30 },
+      { "sigla": "AVS", "nome": "Alleanza Verdi e Sinistra", "colore": "#16A34A", "coalizione": "csx", "voti": 1127100, "perc": 6.5, "seggi": 11, "seggi_2022": 4 },
+      { "sigla": "AZ", "nome": "Azione", "colore": "#2563EB", "coalizione": "terzo", "voti": 710900, "perc": 4.1, "seggi": 6, "seggi_2022": 4 },
+      { "sigla": "IV", "nome": "Italia Viva", "colore": "#D946EF", "coalizione": "terzo", "voti": 520200, "perc": 3.0, "seggi": 3, "seggi_2022": 5 },
+      { "sigla": "ALTRI", "nome": "Noi Moderati, +Europa, SVP", "colore": "#64748B", "coalizione": "altro", "voti": 572200, "perc": 3.3, "seggi": 2, "seggi_2022": 6 }
+    ]
+  },
+  "regioni": {
+    "VDA": { "nome": "Valle d'Aosta", "leader": "FdI", "colore": "#003366", "perc": 34.2, "dettaglio": "FdI 34,2% · PD 26,1% · Lega 12,4%" },
+    "PIE": { "nome": "Piemonte", "leader": "FdI", "colore": "#003366", "perc": 30.1, "dettaglio": "FdI 30,1% · PD 23,5% · FI 10,8% · Lega 9,4%" },
+    "LIG": { "nome": "Liguria", "leader": "FdI", "colore": "#003366", "perc": 29.4, "dettaglio": "FdI 29,4% · PD 25,2% · M5S 11,8% · Lega 8,9%" },
+    "LOM": { "nome": "Lombardia", "leader": "FdI", "colore": "#003366", "perc": 31.8, "dettaglio": "FdI 31,8% · PD 22,1% · Lega 13,2% · FI 9,5%" },
+    "TAA": { "nome": "Trentino-Alto Adige", "leader": "ALTRI", "colore": "#64748B", "perc": 27.5, "dettaglio": "SVP/Aut. 27,5% · FdI 24,8% · PD 19,4%" },
+    "VEN": { "nome": "Veneto", "leader": "FdI", "colore": "#003366", "perc": 34.6, "dettaglio": "FdI 34,6% · Lega 16,5% · PD 18,9% · FI 8,2%" },
+    "FVG": { "nome": "Friuli-Venezia Giulia", "leader": "FdI", "colore": "#003366", "perc": 33.9, "dettaglio": "FdI 33,9% · PD 20,4% · Lega 12,1% · FI 8,7%" },
+    "EMR": { "nome": "Emilia-Romagna", "leader": "PD", "colore": "#E30613", "perc": 33.8, "dettaglio": "PD 33,8% · FdI 26,4% · AVS 8,4% · M5S 8,9%" },
+    "TOS": { "nome": "Toscana", "leader": "PD", "colore": "#E30613", "perc": 32.5, "dettaglio": "PD 32,5% · FdI 27,1% · AVS 8,8% · M5S 9,2%" },
+    "UMB": { "nome": "Umbria", "leader": "FdI", "colore": "#003366", "perc": 30.8, "dettaglio": "FdI 30,8% · PD 27,9% · M5S 10,4% · FI 8,9%" },
+    "MAR": { "nome": "Marche", "leader": "FdI", "colore": "#003366", "perc": 31.4, "dettaglio": "FdI 31,4% · PD 25,6% · M5S 11,5% · FI 8,4%" },
+    "LAZ": { "nome": "Lazio", "leader": "FdI", "colore": "#003366", "perc": 32.2, "dettaglio": "FdI 32,2% · PD 23,8% · M5S 13,1% · FI 8,6%" },
+    "ABR": { "nome": "Abruzzo", "leader": "FdI", "colore": "#003366", "perc": 31.0, "dettaglio": "FdI 31,0% · PD 21,4% · M5S 15,2% · FI 11,3%" },
+    "MOL": { "nome": "Molise", "leader": "FdI", "colore": "#003366", "perc": 27.8, "dettaglio": "FdI 27,8% · M5S 21,6% · PD 19,8% · FI 12,4%" },
+    "CAM": { "nome": "Campania", "leader": "M5S", "colore": "#F59E0B", "perc": 29.5, "dettaglio": "M5S 29,5% · FdI 21,8% · PD 20,4% · FI 11,2%" },
+    "PUG": { "nome": "Puglia", "leader": "FdI", "colore": "#003366", "perc": 27.6, "dettaglio": "FdI 27,6% · M5S 23,4% · PD 20,1% · FI 10,9%" },
+    "BAS": { "nome": "Basilicata", "leader": "FdI", "colore": "#003366", "perc": 26.9, "dettaglio": "FdI 26,9% · PD 22,3% · M5S 21,8% · FI 10,5%" },
+    "CAL": { "nome": "Calabria", "leader": "FdI", "colore": "#003366", "perc": 25.4, "dettaglio": "FdI 25,4% · M5S 23,1% · FI 16,8% · PD 17,5%" },
+    "SIC": { "nome": "Sicilia", "leader": "FdI", "colore": "#003366", "perc": 26.1, "dettaglio": "FdI 26,1% · M5S 24,5% · FI 13,9% · PD 15,2%" },
+    "SAR": { "nome": "Sardegna", "leader": "PD", "colore": "#E30613", "perc": 26.8, "dettaglio": "PD 26,8% · FdI 25,9% · M5S 20,4% · FI 8,5%" }
+  }
+}
