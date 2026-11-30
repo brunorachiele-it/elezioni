@@ -1,1 +1,460 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diretta Elezioni Politiche Italia · brunorachiele.it</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: transparent;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
 
+    /* FASCIA 1: AFFLUENZA & STATO IN ALTO */
+    .top-bar {
+      background: #07285b;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 99px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #fff;
+      border-radius: 50%;
+      animation: pulse 1.3s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.3); }
+    }
+    .tabs {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: #dbeafe;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: #07285b;
+    }
+
+    .aff-strip {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(4, 1fr);
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .aff-box {
+      padding: 10px 12px;
+      border-right: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .aff-box:last-child { border-right: 0; }
+    .aff-box.highlight { background: #eff6ff; }
+    .aff-lbl { font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px; }
+    .aff-val { font-size: 19px; font-weight: 900; color: #0f172a; margin: 1px 0; }
+    .aff-sub { font-size: 11px; color: #475569; }
+    .pos { color: #15803d; font-weight: 800; }
+    .neg { color: #dc2626; font-weight: 800; }
+
+    /* FASCIA 2: PRIMA PAGINA 3 COLONNE */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.95fr;
+      gap: 16px;
+      padding: 16px;
+      align-items: start;
+    }
+    .col-title {
+      font-size: 11px;
+      font-weight: 900;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Coalizioni pillole */
+    .coal-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 11px;
+    }
+    .coal-pill {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    /* Tabella centrale stile quotidiano */
+    table.res-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    table.res-table th {
+      text-align: right;
+      font-size: 10px;
+      font-weight: 800;
+      color: #64748b;
+      text-transform: uppercase;
+      padding: 4px 5px 6px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    table.res-table th:first-child { text-align: left; }
+    table.res-table td {
+      padding: 6px 5px;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: right;
+      vertical-align: middle;
+    }
+    table.res-table td:first-child { text-align: left; }
+    .p-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .p-sigla { font-weight: 900; color: #0f172a; }
+    .p-seggi { font-weight: 900; font-size: 14px; color: #0f172a; }
+
+    /* Mappa Italia 20 Regioni */
+    .map-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .reg-tile {
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .reg-tile:hover { opacity: 0.82; }
+    .reg-info {
+      margin-top: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 11px;
+      text-align: left;
+      min-height: 46px;
+    }
+
+    .footer-bar {
+      background: #f1f5f9;
+      padding: 9px 16px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #475569;
+    }
+    .footer-bar a {
+      color: #07285b;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    @media (max-width: 860px) {
+      .aff-strip { grid-template-columns: repeat(2, 1fr); }
+      .aff-box:first-child { grid-column: span 2; border-bottom: 1px solid #e2e8f0; }
+      .main-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app"></div>
+
+  <script>
+    let DATA = null;
+    let RAMO = "camera";
+    let REG_SELEZIONATA = "LOM";
+
+    // Mappa stilizzata topografica delle 20 Regioni Italiane (SVG leggero, preciso e toccabile)
+    const GRIGLIA_REGIONI = [
+      { id: "VDA", x: 18, y: 18 }, { id: "PIE", x: 18, y: 46 }, { id: "LOM", x: 52, y: 34 },
+      { id: "TAA", x: 86, y: 14 }, { id: "VEN", x: 86, y: 42 }, { id: "FVG", x: 120, y: 34 },
+      { id: "LIG", x: 22, y: 74 }, { id: "EMR", x: 64, y: 68 },
+      { id: "TOS", x: 56, y: 96 }, { id: "UMB", x: 88, y: 98 }, { id: "MAR", x: 118, y: 92 },
+      { id: "LAZ", x: 84, y: 126 }, { id: "ABR", x: 116, y: 120 }, { id: "MOL", x: 132, y: 146 },
+      { id: "CAM", x: 114, y: 166 }, { id: "PUG", x: 158, y: 162 }, { id: "BAS", x: 146, y: 188 },
+      { id: "CAL", x: 148, y: 218 },
+      { id: "SAR", x: 20, y: 164 }, { id: "SIC", x: 112, y: 244 }
+    ];
+
+    function creaArco(cx, cy, r, angStart, angEnd) {
+      const rad1 = (Math.PI / 180) * angStart;
+      const rad2 = (Math.PI / 180) * angEnd;
+      const x1 = cx + r * Math.cos(rad1);
+      const y1 = cy - r * Math.sin(rad1);
+      const x2 = cx + r * Math.cos(rad2);
+      const y2 = cy - r * Math.sin(rad2);
+      const large = Math.abs(angEnd - angStart) > 180 ? 1 : 0;
+      return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+    }
+
+    // Doppio Arco Concentrico (Oggi esterno vs 2022 interno) stile El Mundo
+    function renderDoppioArco(partiti, totSeggi, magg) {
+      const ordine = ["AVS", "PD", "M5S", "AZ", "IV", "ALTRI", "FI", "LEGA", "FdI"];
+      const ordinati = ordine
+        .map(s => partiti.find(p => p.sigla === s))
+        .filter(Boolean);
+
+      const cx = 175, cy = 168;
+      let angAttuale = 180;
+      let ang2022 = 180;
+      let archiEsterni = "";
+      let archiInterni = "";
+      let etichette = "";
+
+      ordinati.forEach(p => {
+        const spanNow = (p.seggi / totSeggi) * 180;
+        const spanOld = (p.seggi_2022 / totSeggi) * 180;
+
+        if (spanNow > 0.4) {
+          archiEsterni += `<path d="${creaArco(cx, cy, 134, angAttuale, angAttuale - spanNow)}" fill="none" stroke="${p.colore}" stroke-width="34" />`;
+          if (spanNow >= 15) {
+            const mid = ((angAttuale + (angAttuale - spanNow)) / 2) * (Math.PI / 180);
+            const tx = cx + 134 * Math.cos(mid);
+            const ty = cy - 134 * Math.sin(mid);
+            etichette += `
+              <text x="${tx.toFixed(1)}" y="${(ty - 3).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffffff">${p.sigla}</text>
+              <text x="${tx.toFixed(1)}" y="${(ty + 8).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#f8fafc">${p.seggi}</text>`;
+          }
+        }
+
+        if (spanOld > 0.4) {
+          archiInterni += `<path d="${creaArco(cx, cy, 92, ang2022, ang2022 - spanOld)}" fill="none" stroke="${p.colore}" stroke-width="24" opacity="0.88" />`;
+          if (spanOld >= 18) {
+            const midOld = ((ang2022 + (ang2022 - spanOld)) / 2) * (Math.PI / 180);
+            const txo = cx + 92 * Math.cos(midOld);
+            const tyo = cy - 92 * Math.sin(midOld);
+            etichette += `<text x="${txo.toFixed(1)}" y="${(tyo + 3).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">${p.seggi_2022}</text>`;
+          }
+        }
+
+        angAttuale -= spanNow;
+        ang2022 -= spanOld;
+      });
+
+      return `
+        <svg viewBox="0 0 350 182" style="width:100%;max-width:360px;display:block;margin:0 auto;">
+          ${archiEsterni}
+          ${archiInterni}
+          ${etichette}
+          <!-- Linea centrale maggioranza assoluta -->
+          <line x1="${cx}" y1="12" x2="${cx}" y2="112" stroke="#0f172a" stroke-width="2.2" />
+          <text x="${cx}" y="138" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f172a">2022 vs OGGI</text>
+          <text x="${cx}" y="152" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">Magg. assoluta: ${magg}</text>
+          <text x="${cx}" y="168" text-anchor="middle" font-size="13" font-weight="900" fill="#07285b">${totSeggi} SEGGI</text>
+        </svg>`;
+    }
+
+    function renderMappaItalia(regioni) {
+      const tiles = GRIGLIA_REGIONI.map(g => {
+        const r = regioni[g.id];
+        if (!r) return "";
+        const sel = REG_SELEZIONATA === g.id;
+        return `
+          <g class="reg-tile" onclick="selezionaRegione('${g.id}')">
+            <rect x="${g.x}" y="${g.y}" width="30" height="24" rx="5" fill="${r.colore}" stroke="${sel ? '#0f172a' : '#ffffff'}" stroke-width="${sel ? '2.5' : '1.2'}" />
+            <text x="${g.x + 15}" y="${g.y + 15}" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffffff">${g.id}</text>
+          </g>`;
+      }).join("");
+
+      const regAttiva = regioni[REG_SELEZIONATA] || regioni["LOM"];
+      return `
+        <div class="map-box">
+          <svg viewBox="0 0 205 278" style="width:100%;max-width:210px;display:block;margin:0 auto;">
+            ${tiles}
+          </svg>
+          <div class="reg-info">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
+              <strong style="color:#0f172a;">${regAttiva.nome}</strong>
+              <span style="background:${regAttiva.colore};color:#fff;font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:4px;">1° ${regAttiva.leader} (${regAttiva.perc}%)</span>
+            </div>
+            <div style="color:#475569;font-size:10.5px;">${regAttiva.dettaglio}</div>
+          </div>
+        </div>`;
+    }
+
+    window.cambiaRamo = function(nuovo) {
+      RAMO = nuovo;
+      renderApp();
+    };
+
+    window.selezionaRegione = function(id) {
+      REG_SELEZIONATA = id;
+      renderApp();
+    };
+
+    function renderApp() {
+      if (!DATA) return;
+      const ramoData = DATA[RAMO];
+      const sezScrut = RAMO === "camera" ? DATA.meta.sezioni_scrutinate_camera : DATA.meta.sezioni_scrutinate_senato;
+      const sezTot = RAMO === "camera" ? DATA.meta.sezioni_totali_camera : DATA.meta.sezioni_totali_senato;
+      const percScrut = ((sezScrut / sezTot) * 100).toFixed(2);
+
+      const cdx = ramoData.partiti.filter(p => p.coalizione === "cdx").reduce((s, p) => s + p.seggi, 0);
+      const csx = ramoData.partiti.filter(p => p.coalizione === "csx").reduce((s, p) => s + p.seggi, 0);
+      const altriSeggi = ramoData.seggi_totali - cdx - csx;
+
+      const affBoxes = DATA.affluenza.map((a, idx) => {
+        const diff = a.v_attuale != null ? (a.v_attuale - a.v2022).toFixed(2) : null;
+        const isLast = idx === DATA.affluenza.length - 1;
+        return `
+          <div class="aff-box ${isLast ? 'highlight' : ''}">
+            <div class="aff-lbl">${a.fascia}</div>
+            <div class="aff-val">${a.v_attuale != null ? a.v_attuale.toFixed(2).replace('.', ',') + '%' : '—'}</div>
+            <div class="aff-sub">2022: ${a.v2022.toFixed(2).replace('.', ',')}% ${diff != null ? `<span class="${diff >= 0 ? 'pos' : 'neg'}">(${diff >= 0 ? '+' : ''}${diff.replace('.', ',')}%)</span>` : ''}</div>
+          </div>`;
+      }).join("");
+
+      const righeTabella = ramoData.partiti.map(p => `
+        <tr>
+          <td><span class="p-dot" style="background:${p.colore};"></span><span class="p-sigla">${p.sigla}</span></td>
+          <td style="color:#475569;">${p.voti.toLocaleString("it-IT")}</td>
+          <td style="font-weight:700;">${p.perc.toFixed(1).replace('.', ',')}%</td>
+          <td class="p-seggi">${p.seggi}</td>
+        </tr>`).join("");
+
+      document.getElementById("app").innerHTML = `
+        <!-- BARRA SUPERIORE -->
+        <div class="top-bar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge-live"><span class="dot"></span> ${DATA.meta.stato}</span>
+            <strong style="font-size:15px;">${DATA.meta.titolo}</strong>
+            <span style="font-size:11px;color:#93c5fd;">Agg. ${DATA.meta.ultimo_aggiornamento}</span>
+          </div>
+          <div class="tabs">
+            <button class="tab-btn ${RAMO === 'camera' ? 'active' : ''}" onclick="cambiaRamo('camera')">CAMERA (400)</button>
+            <button class="tab-btn ${RAMO === 'senato' ? 'active' : ''}" onclick="cambiaRamo('senato')">SENATO (200)</button>
+          </div>
+        </div>
+
+        <!-- FASCIA 1: AFFLUENZA IN ALTO -->
+        <div class="aff-strip">
+          <div class="aff-box">
+            <div class="aff-lbl">Sezioni Scrutinate</div>
+            <div class="aff-val" style="color:#07285b;">${percScrut.replace('.', ',')}%</div>
+            <div class="aff-sub">${sezScrut.toLocaleString("it-IT")} su ${sezTot.toLocaleString("it-IT")}</div>
+          </div>
+          ${affBoxes}
+        </div>
+
+        <!-- FASCIA 2: INFOGRAFICA PRIMA PAGINA 3 COLONNE -->
+        <div class="main-grid">
+          <!-- Colonna 1: Doppio Arco Concentrico -->
+          <div>
+            <div class="col-title">
+              <span>Seggi ${RAMO.toUpperCase()} · Esterno: Oggi / Interno: 2022</span>
+            </div>
+            ${renderDoppioArco(ramoData.partiti, ramoData.seggi_totali, ramoData.maggioranza)}
+            <div class="coal-row">
+              <div class="coal-pill" style="background:#eff6ff;color:#003366;border:1px solid #bfdbfe;">CDX: ${cdx}</div>
+              <div class="coal-pill" style="background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;">CSX: ${csx}</div>
+              <div class="coal-pill" style="background:#f8fafc;color:#334155;border:1px solid #cbd5e1;">Altri: ${altriSeggi}</div>
+            </div>
+          </div>
+
+          <!-- Colonna 2: Tabella Compatta -->
+          <div>
+            <div class="col-title"><span>Voti, Percentuali e Seggi</span></div>
+            <table class="res-table">
+              <thead>
+                <tr>
+                  <th>Lista</th>
+                  <th>Voti</th>
+                  <th>%</th>
+                  <th>Seggi</th>
+                </tr>
+              </thead>
+              <tbody>${righeTabella}</tbody>
+            </table>
+          </div>
+
+          <!-- Colonna 3: Mappa 20 Regioni -->
+          <div>
+            <div class="col-title"><span>Primo partito per Regione (tocca)</span></div>
+            ${renderMappaItalia(DATA.regioni)}
+          </div>
+        </div>
+
+        <div class="footer-bar">
+          <span>Fonte dati: Ministero dell'Interno (Eligendo) · Elaborazione <strong>brunorachiele.it</strong></span>
+          <a href="https://www.brunorachiele.it" target="_top">Diretta completa e analisi →</a>
+        </div>
+      `;
+    }
+
+    async function carica() {
+      try {
+        const res = await fetch("italia.json?t=" + Date.now());
+        DATA = await res.json();
+        renderApp();
+      } catch (e) {
+        console.error("Errore caricamento italia.json", e);
+      }
+    }
+
+    carica();
+    setInterval(carica, 20000);
+  </script>
+</body>
+</html>
