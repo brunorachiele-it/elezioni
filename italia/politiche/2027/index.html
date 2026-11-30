@@ -448,6 +448,10 @@
         const res = await fetch("italia.json?t=" + Date.now());
         DATA = await res.json();
         renderApp();
+        const wrapEl = document.querySelector(".wrap");
+if (wrapEl && window.parent) {
+  window.parent.postMessage({ brFullDashboardHeight: wrapEl.offsetHeight + 8 }, "*");
+}
       } catch (e) {
         console.error("Errore caricamento italia.json", e);
       }
