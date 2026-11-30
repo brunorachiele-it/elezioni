@@ -1,0 +1,33 @@
+{
+  "coverageStartTime": "2027-05-30T11:30:00+02:00",
+  "coverageEndTime": "2027-06-01T02:00:00+02:00",
+  "updates": [
+    {
+      "id": "upd-3",
+      "ora": "15:10",
+      "data_iso": "2027-05-31T15:10:00+02:00",
+      "tag": "SPOGLIO LIVE",
+      "colore_tag": "#dc2626",
+      "titolo": "Prime sezioni scrutinate alla Camera: testa a testa nei collegi chiave",
+      "testo": "Arrivano dal Viminale i primi dati reali dello scrutinio. Affluenza definitiva in crescita rispetto al 2022, mentre si delineano i primi equilibri tra coalizioni nelle regioni del Nord e del Centro."
+    },
+    {
+      "id": "upd-2",
+      "ora": "15:00",
+      "data_iso": "2027-05-31T15:00:00+02:00",
+      "tag": "URNE CHIUSE",
+      "colore_tag": "#07285b",
+      "titolo": "Chiusi i seggi in tutta Italia: al via lo spoglio di Camera e Senato",
+      "testo": "Si sono concluse le operazioni di voto su tutto il territorio nazionale. Inizia lo scrutinio delle schede per l'elezione dei 400 deputati e dei 200 senatori."
+    },
+    {
+      "id": "upd-1",
+      "ora": "12:00",
+      "data_iso": "2027-05-31T12:00:00+02:00",
+      "tag": "AFFLUENZA",
+      "colore_tag": "#15803d",
+      "titolo": "Primo dato sull'affluenza alle 12:00: partecipazione sopra la media del 2022",
+      "testo": "Il Ministero dell'Interno ha diffuso la prima rilevazione dell'affluenza alle urne: il dato nazionale segna un incremento rispetto alla stessa fascia oraria delle Politiche 2022."
+    }
+  ]
+}
