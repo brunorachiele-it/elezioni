@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAIT · Archivio e Dirette Elettorali · brunorachiele.it</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER ISTITUZIONALE */
+    .topbar {
+      background: #041b3d;
+      color: #93c5fd;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: 0.4px;
+    }
+    .topbar a { color: #ffffff; text-decoration: none; }
+    .topbar a:hover { text-decoration: underline; }
+
+    header {
+      background: linear-gradient(135deg, #07285b 0%, #0d47a1 100%);
+      color: #ffffff;
+      padding: 28px 20px 32px;
+      border-bottom: 4px solid #dc2626;
+    }
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+    }
+    .subtitle {
+      font-size: 13.5px;
+      color: #dbeafe;
+      margin-top: 6px;
+      max-width: 600px;
+    }
+    .clock-box {
+      background: rgba(4, 27, 61, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: right;
+      min-width: 160px;
+    }
+    .clock-time { font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .clock-date { font-size: 11px; color: #93c5fd; text-transform: capitalize; }
+
+    /* CONTAINER PRINCIPALE */
+    main {
+      max-width: 1040px;
+      width: 100%;
+      margin: -18px auto 32px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 900;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #cbd5e1;
+    }
+
+    /* GRIGLIA TORNATE ELETTORALI */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    }
+    .card-top {
+      padding: 14px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+    }
+    .country-badge {
+      font-size: 11px;
+      font-weight: 900;
+      color: #07285b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-pill {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .st-ready { background: #dbeafe; color: #1e40af; }
+    .st-live { background: #fee2e2; color: #b91c1c; }
+    .st-done { background: #dcfce7; color: #15803d; }
+
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .meta-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .meta-k { font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase; }
+    .meta-v { font-weight: 800; color: #0f172a; margin-top: 1px; }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .btn-primary { background: #07285b; color: #ffffff; }
+    .btn-primary:hover { background: #0d47a1; }
+    .btn-secondary { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    /* STRUMENTI RAPIDI REPO */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .tool-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .tool-card:hover { border-color: #07285b; background: #f8fafc; }
+    .tool-title { font-size: 13px; font-weight: 800; color: #07285b; }
+    .tool-sub { font-size: 11.5px; color: #64748b; }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      padding: 14px 20px;
+      font-size: 12px;
+      color: #64748b;
+      text-align: center;
+    }
+    footer strong { color: #0f172a; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <span>SISTEMA ELETTORALE CENTRALIZZATO · DAIT.BRUNORACHIELE.IT</span>
+    <a href="https://www.brunorachiele.it" target="_blank">← Torna su brunorachiele.it</a>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand-tag">Dipartimento Dati &amp; Dirette Elettorali</div>
+        <h1>Osservatorio Elezioni e Scrutini</h1>
+        <p class="subtitle">Archivio centralizzato dei flussi dati, delle plance interattive e delle dirette minuto per minuto per <strong>brunorachiele.it</strong>.</p>
+      </div>
+      <div class="clock-box">
+        <div class="clock-time" id="ora-live">--:--:--</div>
+        <div class="clock-date" id="data-live">Caricamento...</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-label" style="margin-top: 28px;">Tornate Elettorali in Archivio e Predisposte</div>
+
+    <div class="grid">
+      <!-- SCHEDA 1: ITALIA POLITICHE -->
+      <article class="card">
+        <div class="card-top">
+          <span class="country-badge">🇮🇹 ITALIA · NAZIONALI</span>
+          <span class="status-pill st-ready" id="it-stato">PREDISPOSTA</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h2 class="card-title">Elezioni Politiche (Camera e Senato)</h2>
+            <p class="card-desc">Plancia completa con affluenza oraria vs 2022, doppio arco concentrico (400 deputati / 200 senatori), mappa delle 20 Regioni e feed Live Blog.</p>
+            <div class="meta-box">
+              <div>
+                <div class="meta-k">Percorso</div>
+                <div class="meta-v">/italia/politiche/2027/</div>
+              </div>
+              <div>
+                <div class="meta-k">Ultimo Sync JSON</div>
+                <div class="meta-v" id="it-agg">--:--</div>
+              </div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="italia/politiche/2027/">Apri Plancia Completa</a>
+            <a class="btn btn-secondary" href="italia/politiche/2027/widget-home.html">Widget Home</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- SCHEDA 2: SPAGNA 29-N 2026 -->
+      <article class="card">
+        <div class="card-top">
+          <span class="country-badge">🇪🇸 SPAGNA · GENERALI</span>
+          <span class="status-pill st-done" id="es-stato">ARCHIVIO 2026</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h2 class="card-title">Elezioni Generali Spagna 29-N 2026</h2>
+            <p class="card-desc">Emiciclo del Congreso de los Diputados (350 seggi, maggioranza 176), affluenza alle 14:00 e alle 18:00 e cronaca dal seggio di Málaga.</p>
+            <div class="meta-box">
+              <div>
+                <div class="meta-k">Percorso</div>
+                <div class="meta-v">/spagna/2026/</div>
+              </div>
+              <div>
+                <div class="meta-k">Stato</div>
+                <div class="meta-v" id="es-agg">Scrutinio concluso</div>
+              </div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="spagna/2026/">Apri Plancia Spagna</a>
+            <a class="btn btn-secondary" href="spagna/2026/spagna29n.json">Vedi JSON</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-label">Endpoint Dati &amp; File di Controllo</div>
+    <div class="tools-grid">
+      <a class="tool-card" href="italia/politiche/2027/italia.json" target="_blank">
+        <span class="tool-title">italia.json</span>
+        <span class="tool-sub">Dataset affluenza, seggi Camera/Senato e 20 Regioni</span>
+      </a>
+      <a class="tool-card" href="italia/politiche/2027/liveblog.json" target="_blank">
+        <span class="tool-title">liveblog.json</span>
+        <span class="tool-sub">Flusso cronologico minuto per minuto + SEO Schema</span>
+      </a>
+      <a class="tool-card" href="https://elezioni.interno.gov.it/" target="_blank" rel="noopener">
+        <span class="tool-title">Eligendo · Viminale ↗</span>
+        <span class="tool-sub">Portale ufficiale Ministero dell'Interno</span>
+      </a>
+      <a class="tool-card" href="https://www.brunorachiele.it" target="_blank">
+        <span class="tool-title">brunorachiele.it ↗</span>
+        <span class="tool-sub">Testata giornalistica principale</span>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <strong>dait.brunorachiele.it</strong> · Infrastruttura dati elettorali di <strong>Bruno Rachiele</strong> · Tutti i dati ufficiali appartengono ai rispettivi Ministeri dell'Interno.
+  </footer>
+
+  <script>
+    function aggiornaOrologio() {
+      const now = new Date();
+      document.getElementById("ora-live").textContent = now.toLocaleTimeString("it-IT");
+      document.getElementById("data-live").textContent = now.toLocaleDateString("it-IT", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+    }
+    aggiornaOrologio();
+    setInterval(aggiornaOrologio, 1000);
+
+    // Verifica stato live da italia.json
+    fetch("italia/politiche/2027/italia.json?t=" + Date.now())
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d || !d.meta) return;
+        const badge = document.getElementById("it-stato");
+        badge.textContent = d.meta.stato || "PREDISPOSTA";
+        if (d.meta.stato === "SPOGLIO LIVE") {
+          badge.className = "status-pill st-live";
+        }
+        document.getElementById("it-agg").textContent = d.meta.ultimo_aggiornamento || "--:--";
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
