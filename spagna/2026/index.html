@@ -3,267 +3,270 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Regia Live 29-N · brunorachiele.it</title>
+  <title>Elezioni Generali Spagna 29-N 2026 · dait.brunorachiele.it</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 14px; }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
-    h1 { font-size: 18px; margin: 0 0 12px 0; display: flex; justify-content: space-between; align-items: center; }
-    h2 { font-size: 14px; text-transform: uppercase; color: #94a3b8; margin: 0 0 12px 0; letter-spacing: 0.5px; }
-    label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }
-    input, select, textarea { width: 100%; background: #0f172a; border: 1px solid #475569; color: #fff; padding: 10px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
-    textarea { min-height: 85px; resize: vertical; }
-    .row { display: flex; gap: 10px; }
-    .row > div { flex: 1; }
-    .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .btn-red { background: #dc2626; color: #fff; }
-    .btn-blue { background: #2563eb; color: #fff; }
-    .btn-dark { background: #334155; color: #fff; width: auto; padding: 7px 12px; font-size: 12px; }
-    .chip { display: inline-block; background: #334155; color: #e2e8f0; font-size: 11px; padding: 5px 9px; border-radius: 6px; margin: 0 5px 6px 0; cursor: pointer; }
-    .partito-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #334155; font-size: 13px; }
-    .partito-row input { width: 70px; margin: 0; text-align: center; padding: 6px; }
-    .post-item { background: #0f172a; border-left: 3px solid #dc2626; padding: 10px; border-radius: 6px; margin-bottom: 8px; font-size: 13px; position: relative; }
-    .del-btn { position: absolute; top: 8px; right: 8px; background: #991b1b; color: #fff; border: none; border-radius: 4px; padding: 2px 7px; font-size: 11px; cursor: pointer; }
-    #status { font-size: 12px; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; display: none; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 16px;
+      line-height: 1.35;
+    }
+    .nav-back {
+      max-width: 1000px;
+      margin: 0 auto 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .nav-back a { color: #07285b; text-decoration: none; }
+    .nav-back a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .top-bar {
+      background: #7f1d1d;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge-stato {
+      background: #facc15;
+      color: #0f172a;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 99px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .aff-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .aff-box {
+      padding: 10px 12px;
+      border-right: 1px solid #e2e8f0;
+    }
+    .aff-box:last-child { border-right: 0; background: #fef2f2; }
+    .aff-lbl { font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase; }
+    .aff-val { font-size: 18px; font-weight: 900; color: #0f172a; margin: 1px 0; }
+    .aff-sub { font-size: 11px; color: #475569; }
+    .pos { color: #15803d; font-weight: 800; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+      padding: 18px;
+      align-items: start;
+    }
+    .col-title {
+      font-size: 11px;
+      font-weight: 900;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .coal-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 11.5px;
+      text-align: center;
+    }
+    .coal-pill {
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    table.res-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    table.res-table th {
+      text-align: right;
+      font-size: 10px;
+      font-weight: 800;
+      color: #64748b;
+      text-transform: uppercase;
+      padding: 4px 5px 6px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    table.res-table th:first-child { text-align: left; }
+    table.res-table td {
+      padding: 5.5px 5px;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: right;
+    }
+    table.res-table td:first-child { text-align: left; }
+    .p-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+    .footer-bar {
+      background: #f1f5f9;
+      padding: 9px 16px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #475569;
+    }
+
+    @media (max-width: 780px) {
+      .aff-strip { grid-template-columns: repeat(2, 1fr); }
+      .main-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>
-    <span>🇪🇸 Regia Live 29-N</span>
-    <button class="btn btn-dark" onclick="toggleToken()">⚙️ Token GitHub</button>
-  </h1>
-
-  <div id="status"></div>
-
-  <div id="tokenBox" class="card" style="display:none;">
-    <h2>Connessione GitHub (brunorachiele-it/elezioni)</h2>
-    <label>Personal Access Token (ghp_... / github_pat_...)</label>
-    <input type="password" id="ghToken" placeholder="Incolla il token GitHub" />
-    <button class="btn btn-blue" onclick="salvaToken()">Salva Token e Carica JSON</button>
+  <div class="nav-back">
+    <a href="../../">← Indice Generale DAIT</a>
+    <a href="https://www.brunorachiele.it" target="_blank">brunorachiele.it ↗</a>
   </div>
+  <div class="wrap" id="app"></div>
 
-  <!-- INVIO RAPIDO DAL SEGGIO -->
-  <div class="card">
-    <h2>📍 Nuovo Lancio dal Seggio (Málaga · Calle Héroes de Sostoa)</h2>
-    <div>
-      <span class="chip" onclick="preset('20:00', 'Chiusura urne a Málaga: al via lo spoglio pubblico', 'Il presidente del seggio di Calle Héroes de Sostoa ha appena dichiarato chiusa la votazione. Inserite le buste del voto per corrispondenza: inizia ora lo scrutinio a porte aperte per Congreso e Senado.')">20:00 Chiusura urne</span>
-      <span class="chip" onclick="preset('20:15', 'Spoglio in corso a portes aperte: come funziona in Spagna', 'In diretta dall\'aula di Calle Héroes de Sostoa a Málaga: a differenza dell\'Italia, qui i cittadini possono assistere direttamente allo spoglio mentre il presidente legge ogni singola scheda ad alta voce.')">20:15 Spoglio pubblico</span>
-      <span class="chip" onclick="preset('20:45', 'Risultato reale del nostro seggio a Málaga (Huelin)', 'Terminato lo scrutinio delle schede per il Congreso nella nostra mesa elettorale di Calle Héroes de Sostoa a Málaga. Ecco i voti reali registrati nel seggio.')">20:45 Dati seggio Málaga</span>
-    </div>
-    <div class="row">
-      <div style="max-width:110px;">
-        <label>Ora (Madrid)</label>
-        <input type="text" id="postOra" />
-      </div>
-      <div>
-        <label>Etichetta</label>
-        <input type="text" id="postTag" value="DAL SEGGIO · MÁLAGA" />
-      </div>
-    </div>
-    <label>Titolo aggiornamento</label>
-    <input type="text" id="postTitolo" placeholder="Es. Urne chiuse a Calle Héroes de Sostoa..." />
-    <label>Cronaca dal campo</label>
-    <textarea id="postTesto" placeholder="Scrivi qui cosa succede al seggio..."></textarea>
-    <button class="btn btn-red" onclick="pubblicaLancio()">🚀 Pubblica subito sul Live Blog</button>
-  </div>
+  <script>
+    function creaArco(cx, cy, r, a1, a2) {
+      const r1 = (Math.PI / 180) * a1, r2 = (Math.PI / 180) * a2;
+      const x1 = cx + r * Math.cos(r1), y1 = cy - r * Math.sin(r1);
+      const x2 = cx + r * Math.cos(r2), y2 = cy - r * Math.sin(r2);
+      return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    }
 
-  <!-- DATI NAZIONALI RAPIDI -->
-  <div class="card">
-    <h2>📊 Dati Nazionali & Seggi (Spagna)</h2>
-    <div class="row">
-      <div>
-        <label>Stato Diretta</label>
-        <select id="metaStato">
-          <option value="URNE APERTE">URNE APERTE</option>
-          <option value="SPOGLIO IN CORSO">SPOGLIO IN CORSO</option>
-          <option value="RISULTATI DEFINITIVI">RISULTATI DEFINITIVI</option>
-        </select>
-      </div>
-      <div>
-        <label>Scrutinio (%)</label>
-        <input type="number" step="0.01" id="metaScrutinio" value="0" />
-      </div>
-      <div>
-        <label>Affluenza Finale (%)</label>
-        <input type="number" step="0.01" id="affFinale" placeholder="es. 71.40" />
-      </div>
-    </div>
-    <div id="partitiList"></div>
-    <button class="btn btn-blue" style="margin-top:12px;" onclick="salvaSuGitHub()">💾 Aggiorna Dati su GitHub</button>
-  </div>
+    async function init() {
+      const res = await fetch("spagna29n.json?t=" + Date.now());
+      const d = await res.json();
 
-  <!-- CRONOLOGIA POST PUBBLICATI -->
-  <div class="card">
-    <h2>🗂️ Post attivi nel Live Blog</h2>
-    <div id="blogList"></div>
-  </div>
-</div>
+      const ordine = ["FA", "COMP-FV", "AA", "EH BILDU", "ERC", "BNG", "PSOE", "PNV", "JUNTS", "CCa", "UPN-PP", "PP", "VOX"];
+      const ordinati = ordine.map(s => d.partiti.find(p => p.sigla === s)).filter(Boolean);
 
-<script>
-const REPO = "brunorachiele-it/elezioni";
-const FILE_PATH = "spagna/2026/spagna29n.json";
-let currentData = null;
-let currentSha = null;
+      const cx = 180, cy = 168;
+      let aNow = 180, aOld = 180, pNow = "", pOld = "", lbls = "";
 
-function oraMadrid() {
-  return new Date().toLocaleTimeString("it-IT", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit" });
-}
-function dataOraMadrid() {
-  const now = new Date();
-  const d = now.toLocaleDateString("it-IT", { timeZone: "Europe/Madrid" });
-  return `${d} - ${oraMadrid()}`;
-}
+      ordinati.forEach(p => {
+        const s1 = (p.seggi / 350) * 180;
+        const s2 = (p.seggi_2023 / 350) * 180;
+        if (s1 > 0.3) {
+          pNow += `<path d="${creaArco(cx, cy, 134, aNow, aNow - s1)}" fill="none" stroke="${p.colore}" stroke-width="32"/>`;
+          if (s1 >= 14) {
+            const m = ((aNow + aNow - s1) / 2) * (Math.PI / 180);
+            lbls += `<text x="${(cx + 134 * Math.cos(m)).toFixed(1)}" y="${(cy - 134 * Math.sin(m) - 2).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">${p.sigla}</text>
+                     <text x="${(cx + 134 * Math.cos(m)).toFixed(1)}" y="${(cy - 134 * Math.sin(m) + 8).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">${p.seggi}</text>`;
+          }
+        }
+        if (s2 > 0.3) {
+          pOld += `<path d="${creaArco(cx, cy, 94, aOld, aOld - s2)}" fill="none" stroke="${p.colore}" stroke-width="22" opacity="0.88"/>`;
+        }
+        aNow -= s1; aOld -= s2;
+      });
 
-function showMsg(txt, ok = true) {
-  const el = document.getElementById("status");
-  el.style.display = "block";
-  el.style.background = ok ? "#065f46" : "#991b1b";
-  el.textContent = txt;
-  setTimeout(() => { el.style.display = "none"; }, 4000);
-}
+      const destra = d.partiti.filter(p => p.blocco === "destra").reduce((s, p) => s + p.seggi, 0);
+      const sinistra = d.partiti.filter(p => p.blocco === "sinistra").reduce((s, p) => s + p.seggi, 0);
+      const altri = 350 - destra - sinistra;
 
-function toggleToken() {
-  const box = document.getElementById("tokenBox");
-  box.style.display = box.style.display === "none" ? "block" : "none";
-}
+      const rows = d.partiti.map(p => {
+        const diff = p.seggi - p.seggi_2023;
+        return `
+          <tr>
+            <td><span class="p-dot" style="background:${p.colore};"></span><strong>${p.sigla}</strong></td>
+            <td style="color:#475569;">${p.voti.toLocaleString("it-IT")}</td>
+            <td style="font-weight:700;">${p.perc.toFixed(2).replace(".", ",")}%</td>
+            <td style="font-weight:900;font-size:13.5px;">${p.seggi}</td>
+            <td style="font-size:11px;font-weight:800;color:${diff > 0 ? '#15803d' : diff < 0 ? '#dc2626' : '#64748b'};">${diff > 0 ? '+' + diff : diff}</td>
+          </tr>`;
+      }).join("");
 
-function salvaToken() {
-  const t = document.getElementById("ghToken").value.trim();
-  if (!t) return;
-  localStorage.setItem("gh_pat_29n", t);
-  document.getElementById("tokenBox").style.display = "none";
-  caricaDaGitHub();
-}
+      document.getElementById("app").innerHTML = `
+        <div class="top-bar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge-stato">${d.meta.stato}</span>
+            <strong style="font-size:15px;">${d.meta.titolo} · Congreso de los Diputados</strong>
+          </div>
+          <span style="font-size:11px;color:#fecaca;">${d.meta.aggiornamento}</span>
+        </div>
 
-function preset(ora, titolo, testo) {
-  document.getElementById("postOra").value = ora;
-  document.getElementById("postTitolo").value = titolo;
-  document.getElementById("postTesto").value = testo;
-}
+        <div class="aff-strip">
+          <div class="aff-box">
+            <div class="aff-lbl">Escrutado</div>
+            <div class="aff-val" style="color:#7f1d1d;">${d.meta.scrutinato.toFixed(2).replace(".", ",")}%</div>
+            <div class="aff-sub">350 escaños totales</div>
+          </div>
+          ${d.partecipazione.map(a => {
+            const diff = (a.v2026 - a.v2023).toFixed(2);
+            return `
+              <div class="aff-box">
+                <div class="aff-lbl">${a.fascia}</div>
+                <div class="aff-val">${a.v2026.toFixed(2).replace(".", ",")}%</div>
+                <div class="aff-sub">2023: ${a.v2023.toFixed(2).replace(".", ",")}% <span class="pos">(+${diff.replace(".", ",")}%)</span></div>
+              </div>`;
+          }).join("")}
+        </div>
 
-async function caricaDaGitHub() {
-  const token = localStorage.getItem("gh_pat_29n");
-  if (!token) {
-    document.getElementById("tokenBox").style.display = "block";
-    return;
-  }
-  document.getElementById("ghToken").value = token;
-  try {
-    const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE_PATH}?t=${Date.now()}`, {
-      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
-    });
-    if (!res.ok) throw new Error("Errore lettura GitHub (" + res.status + ")");
-    const json = await res.json();
-    currentSha = json.sha;
-    const decoded = decodeURIComponent(escape(atob(json.content.replace(/\n/g, ""))));
-    currentData = JSON.parse(decoded);
-    popolaUI();
-    showMsg("✅ Dati sincronizzati da GitHub");
-  } catch (e) {
-    showMsg("❌ " + e.message, false);
-  }
-}
+        <div class="main-grid">
+          <div>
+            <div class="col-title">Congreso · Esterno: 2026 / Interno: 2023</div>
+            <svg viewBox="0 0 360 182" style="width:100%;max-width:360px;display:block;margin:0 auto;">
+              ${pNow}${pOld}${lbls}
+              <line x1="${cx}" y1="14" x2="${cx}" y2="112" stroke="#0f172a" stroke-width="2.2"/>
+              <text x="${cx}" y="138" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f172a">2023 vs 2026</text>
+              <text x="${cx}" y="152" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">Mayoría absoluta: 176</text>
+              <text x="${cx}" y="168" text-anchor="middle" font-size="13" font-weight="900" fill="#7f1d1d">350 ESCAÑOS</text>
+            </svg>
+            <div class="coal-row">
+              <div class="coal-pill" style="background:#eff6ff;color:#0055A5;border:1px solid #bfdbfe;">PP+Vox+UPN: ${destra}</div>
+              <div class="coal-pill" style="background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;">Bloque Izq.: ${sinistra}</div>
+              <div class="coal-pill" style="background:#f8fafc;color:#334155;border:1px solid #cbd5e1;">Otros: ${altri}</div>
+            </div>
+          </div>
 
-function popolaUI() {
-  if (!currentData) return;
-  document.getElementById("postOra").value = oraMadrid();
-  document.getElementById("metaStato").value = currentData.meta.stato || "URNE APERTE";
-  document.getElementById("metaScrutinio").value = currentData.meta.scrutinio_perc || 0;
-  const fin = (currentData.affluenza || []).find(a => a.fascia.toLowerCase().includes("finale"));
-  if (fin && fin.v2026 != null) document.getElementById("affFinale").value = fin.v2026;
+          <div>
+            <div class="col-title">Resultados por candidatura</div>
+            <table class="res-table">
+              <thead>
+                <tr>
+                  <th>Partido</th>
+                  <th>Votos</th>
+                  <th>%</th>
+                  <th>Esc.</th>
+                  <th>vs 23</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
 
-  document.getElementById("partitiList").innerHTML = (currentData.partiti || []).map((p, idx) => `
-    <div class="partito-row">
-      <span><strong style="color:${p.colore};">■</strong> ${p.sigla}</span>
-      <input type="number" id="seggi_${idx}" value="${p.seggi || 0}" />
-    </div>
-  `).join("");
-
-  document.getElementById("blogList").innerHTML = (currentData.live_blog || []).map((b, idx) => `
-    <div class="post-item">
-      <button class="del-btn" onclick="eliminaPost(${idx})">Elimina</button>
-      <div style="color:#f87171;font-weight:700;font-size:11px;">ORE ${b.ora} · ${b.tag}</div>
-      <div style="font-weight:700;margin:2px 0;">${b.titolo}</div>
-      <div style="color:#cbd5e1;">${b.testo}</div>
-    </div>
-  `).join("");
-}
-
-function pubblicaLancio() {
-  if (!currentData) return showMsg("⚠️ Carica prima i dati da GitHub", false);
-  const ora = document.getElementById("postOra").value.trim() || oraMadrid();
-  const tag = document.getElementById("postTag").value.trim() || "DAL SEGGIO · MÁLAGA";
-  const titolo = document.getElementById("postTitolo").value.trim();
-  const testo = document.getElementById("postTesto").value.trim();
-  if (!titolo || !testo) return showMsg("⚠️ Inserisci titolo e testo", false);
-
-  currentData.live_blog = currentData.live_blog || [];
-  currentData.live_blog.unshift({ ora, tag, titolo, testo });
-  document.getElementById("postTitolo").value = "";
-  document.getElementById("postTesto").value = "";
-  salvaSuGitHub();
-}
-
-function eliminaPost(idx) {
-  currentData.live_blog.splice(idx, 1);
-  salvaSuGitHub();
-}
-
-async function salvaSuGitHub() {
-  const token = localStorage.getItem("gh_pat_29n");
-  if (!token || !currentData) return;
-
-  currentData.meta.stato = document.getElementById("metaStato").value;
-  currentData.meta.scrutinio_perc = parseFloat(document.getElementById("metaScrutinio").value) || 0;
-  currentData.meta.ultimo_aggiornamento = dataOraMadrid();
-
-  const affVal = parseFloat(document.getElementById("affFinale").value);
-  if (!isNaN(affVal)) {
-    const fin = currentData.affluenza.find(a => a.fascia.toLowerCase().includes("finale"));
-    if (fin) fin.v2026 = affVal;
-  }
-
-  currentData.partiti.forEach((p, idx) => {
-    const inp = document.getElementById(`seggi_${idx}`);
-    if (inp) p.seggi = parseInt(inp.value, 10) || 0;
-  });
-
-  try {
-    // Rilegge SHA fresco per evitare conflitti con il bot
-    const check = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE_PATH}?t=${Date.now()}`, {
-      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
-    });
-    const checkJson = await check.json();
-    currentSha = checkJson.sha;
-
-    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(currentData, null, 2))));
-    const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE_PATH}`, {
-      method: "PUT",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/vnd.github+json",
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: "Live blog dal seggio di Málaga · " + oraMadrid(),
-        content: encoded,
-        sha: currentSha
-      })
-    });
-    if (!res.ok) throw new Error("Errore salvataggio (" + res.status + ")");
-    const out = await res.json();
-    currentSha = out.content.sha;
-    popolaUI();
-    showMsg("🚀 Pubblicato! Tra 30 sec è online su brunorachiele.it");
-  } catch (e) {
-    showMsg("❌ " + e.message, false);
-  }
-}
-
-caricaDaGitHub();
-</script>
+        <div class="footer-bar">
+          <span>Fuente: Ministerio del Interior (España) · Archivo <strong>dait.brunorachiele.it</strong></span>
+          <span>Málaga · 29N 2026</span>
+        </div>
+      `;
+    }
+    init();
+  </script>
 </body>
 </html>
