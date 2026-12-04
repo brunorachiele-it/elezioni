@@ -1,110 +1,30 @@
 {
   "meta": {
-    "titolo": "Elezioni Generali Spagna 2026 · 29-N",
-    "stato": "RISULTATI DEFINITIVI",
-    "scrutinio_perc": 99.99,
+    "titolo": "Elecciones Generales España 29-N",
+    "stato": "DEFINITIVO",
+    "scrutinato": 99.99,
     "seggi_totali": 350,
-    "maggioranza_assoluta": 176,
-    "ultimo_aggiornamento": "30/11/2026 - 14:46"
+    "maggioranza": 176,
+    "aggiornamento": "30 Nov 2026 · 03:14"
   },
-  "affluenza": [
-    {
-      "fascia": "Ore 14:00",
-      "v2023": 40.48,
-      "v2026": 45.7
-    },
-    {
-      "fascia": "Ore 18:00",
-      "v2023": 53.13,
-      "v2026": 68.15
-    },
-    {
-      "fascia": "Attuale / Finale",
-      "v2023": 66.59,
-      "v2026": 79.52
-    }
+  "partecipazione": [
+    { "fascia": "Avance 14:00", "v2023": 40.48, "v2026": 44.12 },
+    { "fascia": "Avance 18:00", "v2023": 53.13, "v2026": 59.80 },
+    { "fascia": "Participación Final", "v2023": 66.59, "v2026": 79.52 }
   ],
   "partiti": [
-    {
-      "sigla": "PP",
-      "nome": "Partido Popular",
-      "colore": "#0055A5",
-      "blocco": "destra",
-      "seggi": 132,
-      "seggi_2023": 137,
-      "voti_perc": 32.53
-    },
-    {
-      "sigla": "PSOE",
-      "nome": "Partido Socialista Obrero Español",
-      "colore": "#E30613",
-      "blocco": "sinistra",
-      "seggi": 116,
-      "seggi_2023": 121,
-      "voti_perc": 28.87
-    },
-    {
-      "sigla": "VOX",
-      "nome": "Vox",
-      "colore": "#5BB51C",
-      "blocco": "destra",
-      "seggi": 52,
-      "seggi_2023": 33,
-      "voti_perc": 16.1
-    },
-    {
-      "sigla": "F. AMPLIO",
-      "nome": "Frente Amplio (ex Sumar)",
-      "colore": "#E51C55",
-      "blocco": "sinistra",
-      "seggi": 10,
-      "seggi_2023": 31,
-      "voti_perc": 5.07
-    },
-    {
-      "sigla": "ERC",
-      "nome": "Esquerra Republicana de Catalunya",
-      "colore": "#F59E0B",
-      "blocco": "altro",
-      "seggi": 11,
-      "seggi_2023": 7,
-      "voti_perc": 3.0
-    },
-    {
-      "sigla": "EH BILDU",
-      "nome": "Euskal Herria Bildu",
-      "colore": "#84CC16",
-      "blocco": "altro",
-      "seggi": 7,
-      "seggi_2023": 6,
-      "voti_perc": 1.81
-    },
-    {
-      "sigla": "JUNTS",
-      "nome": "Junts per Catalunya",
-      "colore": "#06B6D4",
-      "blocco": "altro",
-      "seggi": 5,
-      "seggi_2023": 7,
-      "voti_perc": 1.51
-    },
-    {
-      "sigla": "PNV",
-      "nome": "EAJ-PNV",
-      "colore": "#16A34A",
-      "blocco": "altro",
-      "seggi": 3,
-      "seggi_2023": 5,
-      "voti_perc": 0.9
-    },
-    {
-      "sigla": "ALTRI",
-      "nome": "Adelante And., Compromís, BNG, UPN",
-      "colore": "#64748B",
-      "blocco": "altro",
-      "seggi": 14,
-      "seggi_2023": 3,
-      "voti_perc": 0.0
-    }
+    { "sigla": "PP", "nome": "Partido Popular", "colore": "#0055A5", "blocco": "destra", "voti": 9203551, "perc": 32.53, "seggi": 132, "seggi_2023": 137 },
+    { "sigla": "PSOE", "nome": "Partido Socialista Obrero Español", "colore": "#E30613", "blocco": "sinistra", "voti": 8168941, "perc": 28.87, "seggi": 116, "seggi_2023": 121 },
+    { "sigla": "VOX", "nome": "Vox", "colore": "#63BE21", "blocco": "destra", "voti": 4555225, "perc": 16.10, "seggi": 52, "seggi_2023": 33 },
+    { "sigla": "ERC", "nome": "Esquerra Republicana de Catalunya", "colore": "#FFB232", "blocco": "sinistra", "voti": 849520, "perc": 3.00, "seggi": 11, "seggi_2023": 7 },
+    { "sigla": "FA", "nome": "Frente Amplio", "colore": "#E51C55", "blocco": "sinistra", "voti": 1434767, "perc": 5.07, "seggi": 10, "seggi_2023": 31 },
+    { "sigla": "EH BILDU", "nome": "Euskal Herria Bildu", "colore": "#B5CF18", "blocco": "sinistra", "voti": 514281, "perc": 1.81, "seggi": 7, "seggi_2023": 6 },
+    { "sigla": "JUNTS", "nome": "Junts per Catalunya", "colore": "#00C3B2", "blocco": "altri", "voti": 428895, "perc": 1.51, "seggi": 5, "seggi_2023": 7 },
+    { "sigla": "AA", "nome": "Adelante Andalucía", "colore": "#189E4A", "blocco": "sinistra", "voti": 541427, "perc": 1.91, "seggi": 4, "seggi_2023": 0 },
+    { "sigla": "COMP-FV", "nome": "Compromís: Front Valencià", "colore": "#EC6726", "blocco": "sinistra", "voti": 395727, "perc": 1.39, "seggi": 3, "seggi_2023": 0 },
+    { "sigla": "BNG", "nome": "Bloque Nacionalista Galego", "colore": "#76B3DD", "blocco": "sinistra", "voti": 287072, "perc": 1.01, "seggi": 3, "seggi_2023": 1 },
+    { "sigla": "PNV", "nome": "EAJ-PNV", "colore": "#00833E", "blocco": "altri", "voti": 257067, "perc": 0.90, "seggi": 3, "seggi_2023": 5 },
+    { "sigla": "CCa", "nome": "Coalición Canaria", "colore": "#FFD700", "blocco": "altri", "voti": 129066, "perc": 0.45, "seggi": 2, "seggi_2023": 1 },
+    { "sigla": "UPN-PP", "nome": "Unión del Pueblo Navarro", "colore": "#003B73", "blocco": "destra", "voti": 118540, "perc": 0.41, "seggi": 2, "seggi_2023": 1 }
   ]
 }
